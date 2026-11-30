@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.41.0";
+window.GH_VER = "v1.42.0";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -603,9 +603,9 @@ a.nav-item{text-decoration:none;color:inherit}
       <h2>GitHub 中文发现器</h2>
       <p>不懂英文，也能轻松逛 GitHub</p>
     </div>
-    <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="copyFavBtn">📋 复制清单</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
+    <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="copyFavBtn">📋 复制清单</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
     <div id="favList"></div>
-    <div class="fav-tools"><span class="fav-tools-hint">导出/导入可在换电脑、换浏览器时备份收藏</span></div>
+    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里。换设备：点「🔗 生成链接」把清单变成一条地址带走，或「导出」成文件</span></div>
     <div class="sec-title">📖 新手词典</div>
     <button class="dict-entry" id="dictEntry">GitHub 黑话大白话速查（Repository / PR / Fork…）<span class="dict-arrow">→</span></button>
     <div class="sec-title">ℹ️ 关于</div>
@@ -615,7 +615,7 @@ a.nav-item{text-decoration:none;color:inherit}
       · 📂 <a class="repo-link" href="list.html" target="_blank" rel="noopener">全部精选项目（网页版）</a>——每页都有中文介绍和国内镜像直达<br>
       · 星标等数据由 GitHub Actions <b>定时自动抓取真实值</b>（间隔约数小时，页面会显示数据时间），不靠手填数字<br>
       · 搜索时会同时查询 <b>GitHub 官方接口</b>，网络不通时自动只展示本地精选<br>
-      · 收藏保存在你的浏览器本地，不会被上传<br>
+      · 收藏保存在你的浏览器本地（不跨设备），不会被上传；换设备用「🔗 生成链接」或「导出」带走<br>
       · 访问统计：本站使用百度统计记录匿名访问数据（页面浏览、来源渠道），用于了解内容受欢迎程度；不会读取你的收藏和搜索内容<br>
       · 📮 联系/合作：<b class="contact-mail" id="contactMail">11589839@qq.com</b>（点一下复制）<br>
       · 🌐 项目主页：<a class="repo-link" href="https://github.com/P0w3rD1n8/github-cn-finder" target="_blank" rel="noopener">GitHub 仓库</a>（点⭐支持 / 反馈问题）<br>
@@ -808,17 +808,89 @@ const $ = s => document.querySelector(s);
 const fmt = n => n>=10000 ? (n/10000).toFixed(1).replace(/\.0$/,"")+" 万" : n>=1000 ? (n/1000).toFixed(1).replace(/\.0$/,"")+" k" : n;
 const esc = s => String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
-/* 收藏（localStorage）：favs 存名字，favSnap 存项目快照（防"我的"页丢信息） */
-let favs;
-try{ favs = new Set(JSON.parse(localStorage.getItem("gh_favs")||"[]")); }
-catch(e){ favs = new Set(); localStorage.removeItem("gh_favs"); }   // 坏数据兜底：不白屏、自动清掉
-let favSnap = {};
-try{ favSnap = JSON.parse(localStorage.getItem("gh_favs_snap")||"{}")||{}; }
-catch(e){ favSnap = {}; localStorage.removeItem("gh_favs_snap"); }   // 坏数据兜底：不白屏、自动清掉
-function saveFavs(){
-  localStorage.setItem("gh_favs", JSON.stringify([...favs]));
-  localStorage.setItem("gh_favs_snap", JSON.stringify(favSnap));
+/* 收藏（localStorage）：favs 存名字，favSnap 存项目快照（防"我的"页丢信息）
+   v1.42.0：解析失败先把坏值备份再重建（以前直接删=永久丢）；写入失败给提示（以前静默丢） */
+const FAV_KEY = "gh_favs", SNAP_KEY = "gh_favs_snap";
+function readFavJSON(key, fallback){
+  const raw = localStorage.getItem(key);
+  if(!raw) return fallback;
+  try{
+    const v = JSON.parse(raw);
+    return (v === null || v === undefined) ? fallback : v;
+  }catch(e){
+    try{ localStorage.setItem(key + "_bak_" + Date.now(), raw); }catch(_){}
+    console.warn("[收藏] " + key + " 内容损坏，已备份坏值后重建");
+    return fallback;
+  }
 }
+let favs = new Set();
+try{
+  const arr = readFavJSON(FAV_KEY, []);
+  if(Array.isArray(arr)) favs = new Set(arr.filter(x=>typeof x === "string"));
+}catch(e){ favs = new Set(); }
+let favSnap = {};
+try{
+  const o = readFavJSON(SNAP_KEY, {});
+  if(o && typeof o === "object" && !Array.isArray(o)) favSnap = o;
+}catch(e){ favSnap = {}; }
+let favWriteWarned = false;
+function saveFavs(){
+  try{
+    localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+    localStorage.setItem(SNAP_KEY, JSON.stringify(favSnap));
+    return true;
+  }catch(e){
+    if(!favWriteWarned){
+      favWriteWarned = true;
+      alert("收藏没能存到本机：可能是浏览器隐私模式，或存储空间已满。\n建议先点「导出」把清单备份出来。");
+    }
+    return false;
+  }
+}
+
+/* 多标签页同步：另一个标签改了收藏，这边跟着更新（v1.42.0） */
+window.addEventListener("storage", ev=>{
+  if(ev.key === SNAP_KEY && ev.newValue){
+    try{
+      const o = JSON.parse(ev.newValue);
+      if(o && typeof o === "object" && !Array.isArray(o)) favSnap = o;
+    }catch(e){}
+    return;
+  }
+  if(ev.key !== FAV_KEY) return;
+  try{
+    const arr = JSON.parse(ev.newValue || "[]");
+    if(!Array.isArray(arr)) return;
+    favs = new Set(arr.filter(x=>typeof x === "string"));
+  }catch(e){ return; }
+  document.querySelectorAll("[data-fav]").forEach(b=>{
+    const n = b.getAttribute("data-fav");
+    b.classList.toggle("on", favs.has(n));
+    b.textContent = favs.has(n) ? "❤️" : "🤍";
+  });
+  renderFavs();
+});
+
+/* 从分享链接恢复收藏：?ids=owner/repo,owner/repo2（v1.42.0）
+   只做合并、不覆盖本机已有；恢复后把 ids 从地址栏抹掉，避免误转发时重复导入 */
+(function restoreFavsFromUrl(){
+  let raw = "";
+  try{ raw = new URLSearchParams(location.search).get("ids") || ""; }catch(e){ return; }
+  if(!raw) return;
+  const names = raw.split(",").map(s=>s.trim()).filter(n=>/^[^\/\s]+\/[^\/\s]+$/.test(n));
+  if(!names.length) return;
+  let added = 0;
+  names.forEach(n=>{ if(!favs.has(n)){ favs.add(n); added++; } });
+  if(added) saveFavs();
+  try{
+    const u = new URL(location.href);
+    u.searchParams.delete("ids");
+    history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+  }catch(e){}
+  if(added){
+    setTimeout(()=>{ alert("已从链接恢复 " + added + " 个收藏" + (added < names.length ? "（另有 " + (names.length - added) + " 个本机已有）" : "")); }, 400);
+  }
+})();
 function toggleFav(name, el){
   if(favs.has(name)){
     favs.delete(name); delete favSnap[name];
@@ -1997,6 +2069,38 @@ function importFavsText(text, btn){
   renderFavs();
   done(true, added.length ? `✅ 导入 ${added.length} 个（跳过 ${names.length-added.length} 个已有）` : "ℹ️ 全部已存在，无新增");
 }
+/* 生成收藏链接（v1.42.0）：把收藏拼成 ?ids=… 一条地址，存书签或发给自己，换设备打开即可恢复 */
+$("#linkFavBtn").addEventListener("click", ()=>{
+  const btn = $("#linkFavBtn");
+  const reset = ()=>{ btn.textContent = "🔗 生成链接"; };
+  if(!favs.size){
+    btn.textContent = "🤍 还没有收藏";
+    setTimeout(reset, 1500);
+    return;
+  }
+  const u = new URL(location.href);
+  u.hash = "";
+  u.search = "";
+  u.searchParams.set("ids", [...favs].join(","));
+  const url = u.href;
+  if(url.length > 8000){
+    btn.textContent = "⚠️ 收藏太多";
+    setTimeout(reset, 2000);
+    alert("收藏有 " + favs.size + " 个，链接会很长（" + url.length + " 字符），有些 App 会截断。\n建议改用「导出」备份成文件。");
+    return;
+  }
+  const fallback = ()=>{ prompt("复制这条地址（存书签或发给自己，另一台设备打开即可恢复）：", url); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url)
+      .then(()=>{ btn.textContent = "✅ 链接已复制"; setTimeout(reset, 2000); })
+      .catch(()=>{ btn.textContent = "📋 手动复制"; fallback(); setTimeout(reset, 2000); });
+  }else{
+    btn.textContent = "📋 手动复制";
+    fallback();
+    setTimeout(reset, 2000);
+  }
+});
+
 /* 收藏清单一键复制（v1.19 升级为带链接的 Markdown，方便分享给别人） */
 $("#copyFavBtn").addEventListener("click", ()=>{
   const btn = $("#copyFavBtn");

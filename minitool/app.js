@@ -1,11 +1,12 @@
-/* 开源项目速查 · 离线小工具 v1.1
- * 纯前端、无网络请求；数据来自内置 tool-data.js（截至 2026-11-24）。
+﻿/* 开源项目速查 · 离线小工具 v1.1.3
+ * 纯前端、无网络请求；数据来自内置 tool-data.js（截至 2026-11-28）。
  * v1.1 新增：用途筛选、收藏（本地缓存）、四段详情。
+ * v1.1.3 修：收藏改用异步 getStorage（之前同步取值拿到 Promise，读不到历史收藏）。
  */
 (function () {
   'use strict';
 
-  var NOW = Date.parse('2026-11-24T00:00:00+08:00');
+  var NOW = Date.parse('2026-11-28T00:00:00+08:00');
   var DAY = 86400000;
   var PAGE = 20;
   var STORE_KEY = 'fav:v1';
@@ -54,47 +55,76 @@
   /* ---------------- 收藏（本地缓存） ---------------- */
 
   // 容器内用平台 Storage（客户端 9.46+）；浏览器预览时退化为内存，不读写任何浏览器存储。
+  // v1.1.3 修：容器 Storage 是异步的（success 回调 / Promise）。
+  // 之前直接同步取返回值，拿到的是 Promise，r.data 永远 undefined → 每次打开都读不到收藏。
   var memStore = '';
 
-  function storeGet() {
-    try {
-      if (window.xhs && window.xhs.miniTool && window.xhs.miniTool.getStorage) {
-        var r = window.xhs.miniTool.getStorage({ key: STORE_KEY });
-        if (r && typeof r.data === 'string') return r.data;
-        return '';
-      }
-    } catch (e) {}
-    return memStore;
+  function storeLoad(done) {
+    var mt = window.xhs && window.xhs.miniTool;
+    var settled = false;
+    function finish(v) {
+      if (settled) return;
+      settled = true;
+      done(v);
+    }
+    if (mt && typeof mt.getStorage === 'function') {
+      try {
+        mt.getStorage({
+          key: STORE_KEY,
+          success: function (res) { finish(res && typeof res.data === 'string' ? res.data : ''); },
+          fail: function () { finish(null); },
+          complete: function () {}
+        });
+        setTimeout(function () { finish(''); }, 1500);   // 老客户端既不成功也不失败时兜底
+        return;
+      } catch (e) {}
+    }
+    finish('');   // 浏览器预览：不写浏览器存储，当空处理
   }
 
-  function storeSet(value) {
-    try {
-      if (window.xhs && window.xhs.miniTool && window.xhs.miniTool.setStorage) {
-        window.xhs.miniTool.setStorage({ key: STORE_KEY, data: value });
-        return;
-      }
-    } catch (e) {}
-    memStore = value;
+  function storeSave(value) {
+    var mt = window.xhs && window.xhs.miniTool;
+    if (mt && typeof mt.setStorage === 'function') {
+      try { mt.setStorage({ key: STORE_KEY, data: value }); return; } catch (e) {}
+    }
+    memStore = value;   // 预览环境：仅本次会话有效
   }
 
   var favs = [];
-  (function loadFavs() {
-    try {
-      var arr = JSON.parse(storeGet() || '[]');
-      if (arr && arr.length) {
-        for (var i = 0; i < arr.length; i++) {
-          if (BY_NAME[arr[i]]) favs.push(arr[i]);
-        }
-      }
-    } catch (e) { favs = []; }
-  })();
 
   function isFav(name) { return favs.indexOf(name) >= 0; }
+
+  function syncFavButtons() {
+    var nodes = document.querySelectorAll('[data-fav]');
+    for (var i = 0; i < nodes.length; i++) {
+      var on = isFav(nodes[i].getAttribute('data-fav'));
+      nodes[i].className = 'row-fav' + (on ? ' is-on' : '');
+      nodes[i].textContent = on ? '★' : '☆';
+    }
+  }
+
+  // 异步读收藏：读完再渲染；项目下架/改名不影响已有收藏（不再按当前数据过滤）
+  function loadFavs(done) {
+    storeLoad(function (raw) {
+      if (raw) {
+        try {
+          var arr = JSON.parse(raw);
+          if (arr && arr.length) {
+            for (var i = 0; i < arr.length; i++) {
+              var n = arr[i];
+              if (typeof n === 'string' && favs.indexOf(n) < 0) favs.push(n);
+            }
+          }
+        } catch (e) {}
+      }
+      if (typeof done === 'function') done();
+    });
+  }
 
   function toggleFav(name) {
     var i = favs.indexOf(name);
     if (i >= 0) favs.splice(i, 1); else favs.push(name);
-    storeSet(JSON.stringify(favs));
+    storeSave(JSON.stringify(favs));
   }
 
   /* ---------------- 判断规则 ---------------- */
@@ -549,7 +579,7 @@
     items.forEach(function (it) { list.appendChild(rowOf(it)); });
     $('favEmpty').className = items.length ? 'empty is-hide' : 'empty';
     $('favLead').textContent = items.length
-      ? '已收藏 ' + items.length + ' 个。收藏存在手机本地，换设备不会同步。'
+      ? '已收藏 ' + favs.length + ' 个' + (favs.length > items.length ? '（其中 ' + (favs.length - items.length) + ' 个已从精选库下架，仍保留）' : '') + '。收藏存在手机本地，换设备不会同步。'
       : '收藏是存在你手机本地的，换设备不会同步。';
   }
 
@@ -684,8 +714,13 @@
   renderQuestions();
   renderUses();
   renderCats();
-  renderFavs();
   applyFilter();
+  renderFavs();
   show('check');
   tabOn('check');
+
+  loadFavs(function () {
+    renderFavs();
+    syncFavButtons();
+  });
 })();
