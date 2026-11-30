@@ -1,4 +1,4 @@
-﻿/* GitHub 中文发现器 · 离线小工具 v1.0.2
+/* GitHub 中文发现器 · 离线小工具 v1.0.2
  * 纯前端、无网络请求；数据来自内置 tool-data.js（截至 2026-11-28）。
  * 功能：榜单、分类/用途筛选、搜索、四段详情、收藏（本地缓存）。
  * v1.0.2 修：收藏改用异步 getStorage（之前同步取值拿到 Promise，读不到历史收藏）。
@@ -75,7 +75,7 @@
           fail: function () { finish(null); },
           complete: function () {}
         });
-        setTimeout(function () { finish(''); }, 1500);   // 老客户端既不成功也不失败时兜底
+        setTimeout(function () { finish(null); }, 3000);   // 老客户端既不成功也不失败：标记"未知"，不能当成空
         return;
       } catch (e) {}
     }
@@ -91,6 +91,8 @@
   }
 
   var favs = [];
+  var favsLoaded = false;      // 是否确实读到过存储（false = 还不知道云端有什么）
+  var pendingRemove = [];      // 读取失败期间用户取消掉的收藏，合并时不能再被加回来
 
   function isFav(name) { return favs.indexOf(name) >= 0; }
 
@@ -103,28 +105,70 @@
     }
   }
 
+  function mergeNames(raw, local) {
+    var out = local.slice();
+    if (raw) {
+      try {
+        var arr = JSON.parse(raw);
+        if (arr && arr.length) {
+          for (var i = 0; i < arr.length; i++) {
+            var n = arr[i];
+            if (typeof n !== 'string') continue;
+            if (pendingRemove.indexOf(n) >= 0) continue;
+            if (out.indexOf(n) < 0) out.push(n);
+          }
+        }
+      } catch (e) {}
+    }
+    return out;
+  }
+
   // 异步读收藏：读完再渲染；项目下架/改名不影响已有收藏（不再按当前数据过滤）
   function loadFavs(done) {
     storeLoad(function (raw) {
-      if (raw) {
-        try {
-          var arr = JSON.parse(raw);
-          if (arr && arr.length) {
-            for (var i = 0; i < arr.length; i++) {
-              var n = arr[i];
-              if (typeof n === 'string' && favs.indexOf(n) < 0) favs.push(n);
+      if (raw !== null) {
+        favsLoaded = true;
+        if (raw) {
+          try {
+            var arr = JSON.parse(raw);
+            if (arr && arr.length) {
+              for (var i = 0; i < arr.length; i++) {
+                var n = arr[i];
+                if (typeof n === 'string' && favs.indexOf(n) < 0) favs.push(n);
+              }
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }
       }
       if (typeof done === 'function') done();
     });
   }
 
+  // 写之前必须确认"已经读到过存储"，否则会把云端已有的收藏覆盖成 1 个
+  function persistFavs() {
+    if (favsLoaded) { storeSave(JSON.stringify(favs)); return; }
+    storeLoad(function (raw) {
+      if (raw === null) {
+        alert('读取收藏失败，为避免覆盖已有的收藏，这次没有保存。请稍后重试。');
+        return;
+      }
+      favs = mergeNames(raw, favs);
+      favsLoaded = true;
+      storeSave(JSON.stringify(favs));
+      renderFavs();
+      syncFavButtons();
+    });
+  }
+
   function toggleFav(name) {
     var i = favs.indexOf(name);
-    if (i >= 0) favs.splice(i, 1); else favs.push(name);
-    storeSave(JSON.stringify(favs));
+    if (i >= 0) {
+      favs.splice(i, 1);
+      if (!favsLoaded) pendingRemove.push(name);
+    } else {
+      favs.push(name);
+    }
+    persistFavs();
   }
 
   /* ---------------- 「值不值得装」判断 ---------------- */

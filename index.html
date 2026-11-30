@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.43.1";
+window.GH_VER = "v1.43.2";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -605,7 +605,7 @@ a.nav-item{text-decoration:none;color:inherit}
     </div>
     <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="codeFavBtn">📋 收藏码</button><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
     <div id="favList"></div>
-    <div class="fav-tools"><span class="fav-tools-hint">换设备首选「📋 收藏码」：复制一段文字发给自己的微信/备忘录，另一台点「导入」粘贴即可（不依赖打开网站）。「🔗 生成链接」适合存书签，但国内网络可能打不开。</span></div>
+    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里，不会上传。换设备用「📋 收藏码」：复制一段文字发给自己，另一台点「导入」粘贴整段即可（不依赖打开网站）。⚠️ 两个已知边界：收藏超过 30 个时只输出纯收藏码（微信长文本会折叠）；收藏码少一个字符就解不出来，会提示「认不出收藏码」，别手抄。</span></div>
     <div class="sec-title">📖 新手词典</div>
     <button class="dict-entry" id="dictEntry">GitHub 黑话大白话速查（Repository / PR / Fork…）<span class="dict-arrow">→</span></button>
     <div class="sec-title">ℹ️ 关于</div>
@@ -615,7 +615,8 @@ a.nav-item{text-decoration:none;color:inherit}
       · 📂 <a class="repo-link" href="list.html" target="_blank" rel="noopener">全部精选项目（网页版）</a>——每页都有中文介绍和国内镜像直达<br>
       · 星标等数据由 GitHub Actions <b>定时自动抓取真实值</b>（间隔约数小时，页面会显示数据时间），不靠手填数字<br>
       · 搜索时会同时查询 <b>GitHub 官方接口</b>，网络不通时自动只展示本地精选<br>
-      · 收藏保存在你的浏览器本地（不跨设备），不会被上传；换设备用「🔗 生成链接」或「导出」带走<br>
+      · 收藏保存在你的浏览器本地（不跨设备），不会被上传；换设备用「📋 收藏码」或「📤 导出」带走。<br>
+      · 手机上也可以在小工具里收藏：容器存储不随浏览器清缓存而丢，但同样**不跨设备**，而且小工具暂时没有导出功能 —— 两边各留一份最稳。<br>
       · 访问统计：本站使用百度统计记录匿名访问数据（页面浏览、来源渠道），用于了解内容受欢迎程度；不会读取你的收藏和搜索内容<br>
       · 📮 联系/合作：<b class="contact-mail" id="contactMail">11589839@qq.com</b>（点一下复制）<br>
       · 🌐 项目主页：<a class="repo-link" href="https://github.com/P0w3rD1n8/github-cn-finder" target="_blank" rel="noopener">GitHub 仓库</a>（点⭐支持 / 反馈问题）<br>
