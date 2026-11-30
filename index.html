@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.43.0";
+window.GH_VER = "v1.43.1";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -2054,15 +2054,19 @@ $("#importFavBtn").addEventListener("click", ()=>{
 function parseFavsInput(text){
   const s = String(text || "").trim();
   if(!s) return null;
-  // 1) 收藏码：GCF1:<base64url>
-  if(s.indexOf("GCF1:") === 0){
-    try{
-      let b = s.slice(5).replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
-      while(b.length % 4) b += "=";
-      const raw = decodeURIComponent(escape(atob(b)));
-      const names = raw.split(",").map(x=>x.trim()).filter(Boolean);
-      return names.length ? { names, snap:{} } : null;
-    }catch(e){ return null; }
+  // 1) 收藏码：GCF1:<base64url>（允许夹在一段可读文字里，取匹配到的那一段）
+  const gi = s.indexOf("GCF1:");
+  if(gi >= 0){
+    const hit = s.slice(gi).match(/GCF1:[A-Za-z0-9_-]+/);
+    if(hit){
+      try{
+        let b = hit[0].slice(5).replace(/-/g, "+").replace(/_/g, "/");
+        while(b.length % 4) b += "=";
+        const raw = decodeURIComponent(escape(atob(b)));
+        const names = raw.split(",").map(x=>x.trim()).filter(Boolean);
+        if(names.length) return { names, snap:{} };
+      }catch(e){}
+    }
   }
   // 2) JSON（导出文件内容）
   if(s.charAt(0) === "{" || s.charAt(0) === "["){
@@ -2108,10 +2112,22 @@ $("#codeFavBtn").addEventListener("click", ()=>{
     const b64 = btoa(unescape(encodeURIComponent([...favs].join(","))));
     code = "GCF1:" + b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }catch(e){ alert("生成收藏码失败，请改用「导出」"); return; }
-  const fallback = ()=>{ prompt("复制这串收藏码（发给自己的微信/备忘录，另一台设备导入时粘贴）：", code); };
+  // ≤30 个：给「人看得懂 + 机器能认」的一段文字；更多只给收藏码（微信长文本容易被折叠）
+  let payload = code;
+  if(favs.size <= 30){
+    const lines = [...favs].map((name, i)=>{
+      const r = REPOS_MAP.get(name) || favSnap[name];
+      const zh = (r && typeof repoZh === "function" && repoZh(name)) ? repoZh(name) : name.split("/")[1];
+      return (i + 1) + ". " + zh + "  " + name;
+    });
+    payload = "GitHub 中文发现器 · 我的收藏（" + favs.size + " 个）\n" +
+      lines.join("\n") +
+      "\n\n换设备：打开网站 → 我的收藏 → 导入 → 粘贴整段文字。\n收藏码：" + code;
+  }
+  const fallback = ()=>{ prompt("复制下面这段（发给自己的微信/备忘录，另一台设备导入时粘贴整段）：", payload); };
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code)
-      .then(()=>{ btn.textContent = "✅ 收藏码已复制"; setTimeout(reset, 2200); })
+    navigator.clipboard.writeText(payload)
+      .then(()=>{ btn.textContent = "✅ 已复制"; setTimeout(reset, 2200); })
       .catch(()=>{ btn.textContent = "📋 手动复制"; fallback(); setTimeout(reset, 2200); });
   }else{
     btn.textContent = "📋 手动复制";
