@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.43.2";
+window.GH_VER = "v1.43.3";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -2007,7 +2007,7 @@ async function loadNewStars(){
 function renderFavs(){
   const box = $("#favList");
   $("#favCount").textContent = favs.size ? `共 ${favs.size} 个` : "";
-  if(!favs.size){ box.innerHTML = `<div class="empty" style="padding:24px"><span class="big">🤍</span>还没有收藏<br>点项目卡片右上角的心形即可收藏</div>`; return; }
+  if(!favs.size){ box.innerHTML = `<div class="empty" style="padding:24px"><span class="big">🤍</span>还没有收藏<br>点项目卡片右上角的心形即可收藏<div style="margin-top:14px;font-size:12px;color:#9a9a9a;line-height:1.8;text-align:left">从别的 App 打开过？<b>微信、小红书、Safari、桌面图标，各自存各自的收藏，互不相通</b>。<br>在原来那个入口点「📋 收藏码」，回到这里点「📥 导入」粘贴，就能把收藏搬过来。</div></div>`; return; }
   box.innerHTML = [...favs].map(name=>{
     const snap = favSnap[name];
     const r = REPOS_MAP.get(name)
