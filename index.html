@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.42.0";
+window.GH_VER = "v1.43.0";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -603,9 +603,9 @@ a.nav-item{text-decoration:none;color:inherit}
       <h2>GitHub 中文发现器</h2>
       <p>不懂英文，也能轻松逛 GitHub</p>
     </div>
-    <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="copyFavBtn">📋 复制清单</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
+    <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="codeFavBtn">📋 收藏码</button><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
     <div id="favList"></div>
-    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里。换设备：点「🔗 生成链接」把清单变成一条地址带走，或「导出」成文件</span></div>
+    <div class="fav-tools"><span class="fav-tools-hint">换设备首选「📋 收藏码」：复制一段文字发给自己的微信/备忘录，另一台点「导入」粘贴即可（不依赖打开网站）。「🔗 生成链接」适合存书签，但国内网络可能打不开。</span></div>
     <div class="sec-title">📖 新手词典</div>
     <button class="dict-entry" id="dictEntry">GitHub 黑话大白话速查（Repository / PR / Fork…）<span class="dict-arrow">→</span></button>
     <div class="sec-title">ℹ️ 关于</div>
@@ -2036,6 +2036,9 @@ $("#exportFavBtn").addEventListener("click", ()=>{
 });
 /* 导入：隐藏 file input 读文件 + 粘贴文本兜底 */
 $("#importFavBtn").addEventListener("click", ()=>{
+  const pasted = prompt("把「收藏码」或导出的 JSON 粘到这里（留空点确定＝从文件选）：", "");
+  if(pasted === null) return;
+  if(pasted.trim()){ importFavsText(pasted, $("#importFavBtn")); return; }
   const inp = document.createElement("input");
   inp.type = "file"; inp.accept = ".json,application/json";
   inp.onchange = ()=>{
@@ -2048,27 +2051,75 @@ $("#importFavBtn").addEventListener("click", ()=>{
   };
   inp.click();
 });
+function parseFavsInput(text){
+  const s = String(text || "").trim();
+  if(!s) return null;
+  // 1) 收藏码：GCF1:<base64url>
+  if(s.indexOf("GCF1:") === 0){
+    try{
+      let b = s.slice(5).replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+      while(b.length % 4) b += "=";
+      const raw = decodeURIComponent(escape(atob(b)));
+      const names = raw.split(",").map(x=>x.trim()).filter(Boolean);
+      return names.length ? { names, snap:{} } : null;
+    }catch(e){ return null; }
+  }
+  // 2) JSON（导出文件内容）
+  if(s.charAt(0) === "{" || s.charAt(0) === "["){
+    try{
+      const data = JSON.parse(s);
+      const arr = Array.isArray(data) ? data : (data && Array.isArray(data.favs) ? data.favs : null);
+      if(!arr) return null;
+      const names = arr.map(x=> typeof x === "string" ? x.trim() : (x && x.n ? x.n : "")).filter(Boolean);
+      return { names, snap:(data && data.snap) || {} };
+    }catch(e){ return null; }
+  }
+  // 3) 任意文本里抓 owner/repo（复制清单、聊天记录都行；先把 GitHub 链接的前缀去掉，免得抓成 github.com/owner）
+  const cleaned = s.replace(/https?:\/\/(?:www\.)?github\.com\//gi, "").replace(/github\.com\//gi, "");
+  const m = cleaned.match(/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/g);
+  return m && m.length ? { names:m, snap:{} } : null;
+}
 function importFavsText(text, btn){
   const done = (ok, msg)=>{ if(!btn) return; btn.textContent = ok?msg:msg; setTimeout(()=>{ btn.textContent = "📥 导入"; }, 2600); };
   if(!text || !text.trim()){ done(false,"❌ 内容为空"); return; }
-  let data = null;
-  try{ data = JSON.parse(text); }catch(e){ done(false,"❌ 不是有效的 JSON"); return; }
-  const arr = Array.isArray(data) ? data : (data && Array.isArray(data.favs) ? data.favs : null);
-  if(!arr || !arr.length){ done(false,"❌ 没有可导入的收藏"); return; }
-  const names = arr.map(x=>typeof x==="string" ? x.trim() : (x && x.n ? x.n : "")).filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
-  if(!names.length){ done(false,"❌ 收藏格式不对（应为 owner/repo 列表）"); return; }
+  const parsed = parseFavsInput(text);
+  if(!parsed || !parsed.names.length){ done(false,"❌ 认不出收藏码/JSON"); return; }
+  const names = parsed.names.filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
+  if(!names.length){ done(false,"❌ 收藏格式不对（应为 owner/repo）"); return; }
   const added = [];
   names.forEach(n=>{
     if(!favs.has(n)){
       favs.add(n); added.push(n);
-      const snap = data && data.snap && data.snap[n];
-      if(snap && typeof snap==="object") favSnap[n] = snap;
+      const snap = parsed.snap && parsed.snap[n];
+      if(snap && typeof snap === "object") favSnap[n] = snap;
     }
   });
   saveFavs();
   renderFavs();
   done(true, added.length ? `✅ 导入 ${added.length} 个（跳过 ${names.length-added.length} 个已有）` : "ℹ️ 全部已存在，无新增");
 }
+/* 收藏码：GCF1:<base64url>，一行纯文本，微信发给自己 / 备忘录都行，不依赖能打开网站（v1.43.0） */
+$("#codeFavBtn").addEventListener("click", ()=>{
+  const btn = $("#codeFavBtn");
+  const reset = ()=>{ btn.textContent = "📋 收藏码"; };
+  if(!favs.size){ btn.textContent = "🤍 还没有收藏"; setTimeout(reset, 1500); return; }
+  let code = "";
+  try{
+    const b64 = btoa(unescape(encodeURIComponent([...favs].join(","))));
+    code = "GCF1:" + b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }catch(e){ alert("生成收藏码失败，请改用「导出」"); return; }
+  const fallback = ()=>{ prompt("复制这串收藏码（发给自己的微信/备忘录，另一台设备导入时粘贴）：", code); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code)
+      .then(()=>{ btn.textContent = "✅ 收藏码已复制"; setTimeout(reset, 2200); })
+      .catch(()=>{ btn.textContent = "📋 手动复制"; fallback(); setTimeout(reset, 2200); });
+  }else{
+    btn.textContent = "📋 手动复制";
+    fallback();
+    setTimeout(reset, 2200);
+  }
+});
+
 /* 生成收藏链接（v1.42.0）：把收藏拼成 ?ids=… 一条地址，存书签或发给自己，换设备打开即可恢复 */
 $("#linkFavBtn").addEventListener("click", ()=>{
   const btn = $("#linkFavBtn");
@@ -2101,8 +2152,9 @@ $("#linkFavBtn").addEventListener("click", ()=>{
   }
 });
 
-/* 收藏清单一键复制（v1.19 升级为带链接的 Markdown，方便分享给别人） */
-$("#copyFavBtn").addEventListener("click", ()=>{
+/* 收藏清单一键复制（v1.19；v1.43 起界面上并入「收藏码」，入口判空保留，日后放回也不会报错） */
+const copyFavEl = $("#copyFavBtn");
+if(copyFavEl) copyFavEl.addEventListener("click", ()=>{
   const btn = $("#copyFavBtn");
   if(!favs.size){
     btn.textContent = "🤍 还没有收藏";
