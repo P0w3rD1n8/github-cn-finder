@@ -31,6 +31,12 @@ PICKS = [
     "NVIDIA/SkillSpector",
 ]
 
+SRC = {
+    "official": ("◆", "官方", "s-off"),
+    "bigco": ("▲", "大厂", "s-big"),
+    "community": ("●", "社区", "s-com"),
+}
+
 AI_CSS = """
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
 .nav2{display:flex;gap:16px;font-size:13px;padding:14px 0 0}
@@ -66,6 +72,13 @@ h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 .tag.u{background:rgba(240,180,41,.12);color:var(--star);margin-left:auto}
 .tag.m{background:rgba(63,185,80,.14);color:#3fb950}
 .card .tags .fit{font-size:11px;color:var(--text2);margin-right:2px;line-height:1.9}
+.src{font-size:10.5px;padding:1px 7px;border-radius:4px;line-height:1.6;white-space:nowrap;vertical-align:2px}
+.s-off{background:rgba(88,166,255,.16);color:#58a6ff}
+.s-big{background:rgba(163,113,247,.16);color:#a371f7}
+.s-com{background:rgba(139,148,158,.14);color:var(--text2)}
+.card .w{font-size:13.5px;line-height:1.65;margin:7px 0 0;color:var(--text)}
+.card .x{font-size:12px;color:#d29922;line-height:1.6;margin:6px 0 0}
+.legend{font-size:11.5px;color:var(--text2);margin:6px 0 0;display:flex;gap:12px;flex-wrap:wrap}
 .card .how{font-size:12px;color:var(--text2);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--border);line-height:1.6}
 .card .how b{color:var(--text);font-weight:500}
 .card .x{font-size:12px;color:#d29922;line-height:1.6;margin:5px 0 0}
@@ -140,15 +153,19 @@ def build():
         tags = "".join(f'<span class="tag">{esc(plats[p])}</span>' for p in it["p"])
         use_tag = f'<span class="tag u">{esc(uses[it["u"]])}</span>'
         mine = '<span class="tag m">作者在用</span>' if it.get("mine") else ""
+        glyph, label, cls = SRC.get(it.get("src", "community"), SRC["community"])
+        src_badge = f'<span class="src {cls}" title="来源：{esc(label)}">{glyph} {esc(label)}</span>'
+        note = f'<p class="x">注意：{esc(it["x"])}</p>' if it.get("x") else ""
         cards.append(
             f'<article class="card" id="{esc(it["n"])}" data-p="{esc(" ".join(it["p"]))}" data-u="{esc(it["u"])}">'
-            f'<div class="top"><span class="zh">{esc(it["zh"])}</span>'
+            f'<div class="top"><span class="zh">{esc(it["zh"])}</span>{src_badge}'
             f'<a class="rn" href="https://github.com/{esc(it["n"])}" target="_blank" rel="noopener">{esc(it["n"])}</a>'
             f'<span class="st">★ {fmt_star(it["s"])}</span></div>'
             f'<p class="w">{esc(it["w"])}</p>'
             f'<p class="who">适合：{esc(it["who"])}</p>'
             f'<div class="tags"><span class="fit">适配</span>{tags}{use_tag}{mine}</div>'
             f'<p class="how"><b>怎么装：</b>{esc(hows.get(it["h"], ""))}</p>'
+            f'{note}'
             f'</article>'
         )
 
@@ -169,6 +186,9 @@ def build():
  <div class="filters">
   <div class="frow"><span class="lab">平台</span>{chips("plat", plats)}</div>
   <div class="frow"><span class="lab">用途</span>{chips("use", uses)}</div>
+  <div class="legend"><span><span class="src s-off">◆ 官方</span> 平台厂商自己出的</span>
+   <span><span class="src s-big">▲ 大厂</span> 公司团队出品</span>
+   <span><span class="src s-com">● 社区</span> 个人开发者</span></div>
  </div>
  <div class="count" id="cnt">共 {len(items)} 个</div>
  <div class="cards" id="cards">{''.join(cards)}</div>
