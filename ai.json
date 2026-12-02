@@ -89,8 +89,10 @@
    ],
    "u": "code",
    "h": "skill-dir",
+   "x": "装完前几分钟会误以为它变慢了——它在先读方法论、再动手。",
    "s": 331098,
-   "d": "2026-11-28"
+   "d": "2026-11-28",
+   "src": "community"
   },
   {
    "n": "anthropics/skills",
@@ -103,8 +105,10 @@
    ],
    "u": "code",
    "h": "skill-dir",
+   "x": "这是样板间不是套装，多数人装两三个就够，别整个搬。",
    "s": 203517,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "official"
   },
   {
    "n": "wshobson/agents",
@@ -119,8 +123,10 @@
    ],
    "u": "code",
    "h": "cc-plugin",
+   "x": "一次装全会往上下文里塞很多描述，先挑三个。",
    "s": 43141,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "davila7/claude-code-templates",
@@ -132,8 +138,10 @@
    ],
    "u": "code",
    "h": "cc-plugin",
+   "x": "模板体积大，装完先看它往你目录里写了什么。",
    "s": 34691,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "SuperClaude-Org/SuperClaude_Framework",
@@ -145,8 +153,10 @@
    ],
    "u": "code",
    "h": "cc-plugin",
+   "x": "它改的是全局配置，出问题先备份 ~/.claude。",
    "s": 23979,
-   "d": "2026-11-27"
+   "d": "2026-11-27",
+   "src": "community"
   },
   {
    "n": "eyaltoledano/claude-task-master",
@@ -160,8 +170,10 @@
    ],
    "u": "code",
    "h": "mcp",
+   "x": "拆出来的任务要人扫一眼，它自己拆也会拆歪。",
    "s": 28595,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "revfactory/harness",
@@ -174,8 +186,10 @@
    ],
    "u": "code",
    "h": "skill-dir",
+   "x": "先想清楚任务边界，不然设计出来的团队会互相踩。",
    "s": 9426,
-   "d": "2026-09-28"
+   "d": "2026-09-28",
+   "src": "community"
   },
   {
    "n": "garrytan/gstack",
@@ -189,8 +203,10 @@
    ],
    "u": "review",
    "h": "skill-dir",
+   "x": "拦截规则要按自己项目调，默认规则会误伤一些正常命令。",
    "s": 143248,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "affaan-m/ECC",
@@ -203,8 +219,10 @@
    ],
    "u": "code",
    "h": "cc-plugin",
+   "x": "概念多，别一次全开，否则不知道是哪一项起了作用。",
    "s": 314989,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "community"
   },
   {
    "n": "NVIDIA/SkillSpector",
@@ -217,8 +235,10 @@
    ],
    "u": "review",
    "h": "tool",
+   "x": "它不是给你写代码的，是给你「装之前先看一眼」的。",
    "s": 28545,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "alibaba/open-code-review",
@@ -231,8 +251,10 @@
    ],
    "u": "review",
    "h": "tool",
+   "x": "它是独立工具，属于「给项目装」而不是「给 AI 装」。",
    "s": 57843,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "sirmalloc/ccstatusline",
@@ -244,8 +266,10 @@
    ],
    "u": "review",
    "h": "tool",
+   "x": "纯显示，不改行为；装完记得重启终端。",
    "s": 13723,
-   "d": "2026-11-30"
+   "d": "2026-11-30",
+   "src": "community"
   },
   {
    "n": "farion1231/cc-switch",
@@ -259,8 +283,10 @@
    ],
    "u": "tool",
    "h": "dsh-market",
+   "x": "它管的是配置文件的读写，切换前确认没在跑长任务。",
    "s": 158721,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "oraios/serena",
@@ -274,8 +300,10 @@
    ],
    "u": "debug",
    "h": "mcp",
+   "x": "首次索引要等，大仓库别指望立刻可用。",
    "s": 31903,
-   "d": "2026-11-27"
+   "d": "2026-11-27",
+   "src": "community"
   },
   {
    "n": "zilliztech/claude-context",
@@ -288,8 +316,10 @@
    ],
    "u": "debug",
    "h": "mcp",
+   "x": "要额外跑一个向量库，机器弱的会明显卡。",
    "s": 12752,
-   "d": "2026-11-24"
+   "d": "2026-11-24",
+   "src": "bigco"
   },
   {
    "n": "DeusData/codebase-memory-mcp",
@@ -302,8 +332,10 @@
    ],
    "u": "debug",
    "h": "mcp",
+   "x": "索引是一次性的，代码大改后要重建。",
    "s": 49502,
-   "d": "2026-11-29"
+   "d": "2026-11-29",
+   "src": "community"
   },
   {
    "n": "ChromeDevTools/chrome-devtools-mcp",
@@ -317,8 +349,10 @@
    ],
    "u": "debug",
    "h": "mcp",
+   "x": "它开的是你自己的浏览器，登录态在，小心它乱点。",
    "s": 60169,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "official"
   },
   {
    "n": "microsoft/playwright-mcp",
@@ -332,8 +366,10 @@
    ],
    "u": "debug",
    "h": "mcp",
+   "x": "跑起来比你手动点慢，适合验证不适合探索。",
    "s": 40430,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "bigco"
   },
   {
    "n": "Graphify-Labs/graphify",
@@ -346,8 +382,10 @@
    ],
    "u": "debug",
    "h": "skill-dir",
+   "x": "图谱质量取决于仓库结构，乱的仓库出来也乱。",
    "s": 156143,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "Leonxlnx/taste-skill",
@@ -361,8 +399,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "它会先跟你确认风格，别嫌啰嗦，跳过这步就白装了。",
    "s": 124479,
-   "d": "2026-11-26"
+   "d": "2026-11-26",
+   "src": "community"
   },
   {
    "n": "pbakaus/impeccable",
@@ -376,8 +416,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "要先有东西可改，空页面用它没意义。",
    "s": 120728,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "cathrynlavery/diagram-design",
@@ -392,8 +434,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "它管的是设计不是数据，数据错了照样错。",
    "s": 77614,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "community"
   },
   {
    "n": "Nutlope/hallmark",
@@ -407,8 +451,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "风格偏克制，做花哨页面要另找。",
    "s": 64813,
-   "d": "2026-11-11"
+   "d": "2026-11-11",
+   "src": "community"
   },
   {
    "n": "emilkowalski/skills",
@@ -422,8 +468,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "偏 Web 前端，原生 App 用不上。",
    "s": 62063,
-   "d": "2026-11-29"
+   "d": "2026-11-29",
+   "src": "community"
   },
   {
    "n": "Manavarya09/design-extract",
@@ -436,8 +484,10 @@
    ],
    "u": "design",
    "h": "skill-dir",
+   "x": "只提取样式不提取版权，别整站照搬。",
    "s": 5253,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "blader/humanizer",
@@ -451,8 +501,10 @@
    ],
    "u": "docs",
    "h": "skill-dir",
+   "x": "它改语气不改事实，事实错了照样错。",
    "s": 76165,
-   "d": "2026-11-19"
+   "d": "2026-11-19",
+   "src": "community"
   },
   {
    "n": "ayghri/i-have-adhd",
@@ -466,8 +518,10 @@
    ],
    "u": "docs",
    "h": "skill-dir",
+   "x": "适合读，不适合当正式文档模板。",
    "s": 63507,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "community"
   },
   {
    "n": "microsoft/markitdown",
@@ -479,8 +533,10 @@
    ],
    "u": "docs",
    "h": "tool",
+   "x": "扫描版 PDF 转出来是空的，它不做 OCR。",
    "s": 199429,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "virgiliojr94/book-to-skill",
@@ -492,8 +548,10 @@
    ],
    "u": "docs",
    "h": "skill-dir",
+   "x": "只对有清晰结构的书有效，散文类的会拆碎。",
    "s": 39518,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "community"
   },
   {
    "n": "obsidianmd/obsidian-skills",
@@ -506,8 +564,10 @@
    ],
    "u": "docs",
    "h": "skill-dir",
+   "x": "先备份库，代理误删不好恢复。",
    "s": 55778,
-   "d": "2026-11-26"
+   "d": "2026-11-26",
+   "src": "official"
   },
   {
    "n": "Imbad0202/academic-research-skills",
@@ -520,8 +580,10 @@
    ],
    "u": "research",
    "h": "skill-dir",
+   "x": "它给流程不给你数据，实验还得自己做。",
    "s": 59386,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "K-Dense-AI/scientific-agent-skills",
@@ -534,8 +596,10 @@
    ],
    "u": "research",
    "h": "skill-dir",
+   "x": "装之前先确认它调的工具你都装了。",
    "s": 59289,
-   "d": "2026-11-30"
+   "d": "2026-11-30",
+   "src": "community"
   },
   {
    "n": "Orchestra-Research/AI-Research-SKILLs",
@@ -547,8 +611,10 @@
    ],
    "u": "research",
    "h": "skill-dir",
+   "x": "偏研究向，工程团队用不到一半。",
    "s": 14979,
-   "d": "2026-10-11"
+   "d": "2026-10-11",
+   "src": "community"
   },
   {
    "n": "mvanhorn/last30days-skill",
@@ -561,8 +627,10 @@
    ],
    "u": "research",
    "h": "skill-dir",
+   "x": "依赖外部接口，抓不到时会静默少几条。",
    "s": 79345,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "thedotmack/claude-mem",
@@ -575,8 +643,10 @@
    ],
    "u": "memory",
    "h": "cc-plugin",
+   "x": "记忆会越攒越多，定期清理，不然反而拖慢。",
    "s": 121318,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "zilliztech/memsearch",
@@ -590,9 +660,11 @@
    ],
    "u": "memory",
    "h": "dsh-market",
+   "x": "要先起一个本地服务，纯网页用户用不上。",
    "s": 2979,
    "d": "2026-11-30",
-   "mine": true
+   "mine": true,
+   "src": "bigco"
   },
   {
    "n": "upstash/context7",
@@ -606,8 +678,10 @@
    ],
    "u": "memory",
    "h": "mcp",
+   "x": "文档覆盖有盲区，冷门库查不到。",
    "s": 65789,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "MemTensor/MemOS",
@@ -619,8 +693,10 @@
    ],
    "u": "memory",
    "h": "tool",
+   "x": "概念重，是平台不是插件，别当小工具装。",
    "s": 12561,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "xerj-org/xerj",
@@ -632,8 +708,10 @@
    ],
    "u": "memory",
    "h": "tool",
+   "x": "单机工具，团队协作要各自建索引。",
    "s": 23331,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "firecrawl/firecrawl-mcp-server",
@@ -647,8 +725,10 @@
    ],
    "u": "tool",
    "h": "mcp",
+   "x": "要 API key，免费额度有限。",
    "s": 7975,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "exa-labs/exa-mcp-server",
@@ -662,8 +742,10 @@
    ],
    "u": "tool",
    "h": "mcp",
+   "x": "同样要 key，中文内容覆盖一般。",
    "s": 5290,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "bigco"
   },
   {
    "n": "czlonkowski/n8n-mcp",
@@ -677,8 +759,10 @@
    ],
    "u": "tool",
    "h": "mcp",
+   "x": "改工作流前先导出备份。",
    "s": 23335,
-   "d": "2026-11-30"
+   "d": "2026-11-30",
+   "src": "community"
   },
   {
    "n": "kajisho5/ffmpeg-skill",
@@ -691,8 +775,10 @@
    ],
    "u": "tool",
    "h": "skill-dir",
+   "x": "本机得先装 ffmpeg。",
    "s": 13591,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "sooperset/mcp-atlassian",
@@ -705,8 +791,10 @@
    ],
    "u": "tool",
    "h": "mcp",
+   "x": "权限跟着账号走，别拿生产环境的 token 试。",
    "s": 6182,
-   "d": "2026-11-23"
+   "d": "2026-11-23",
+   "src": "community"
   },
   {
    "n": "deepseek-ai/deepseek-harness",
@@ -718,8 +806,10 @@
    ],
    "u": "tool",
    "h": "tool",
+   "x": "装插件前先看清它要什么权限。",
    "s": 290062,
-   "d": "2026-11-28"
+   "d": "2026-11-28",
+   "src": "official"
   },
   {
    "n": "dsh-market/dsh-market",
@@ -731,8 +821,10 @@
    ],
    "u": "tool",
    "h": "tool",
+   "x": "社区插件质量参差，先看更新日期。",
    "s": 14010,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "liustack/modlens",
@@ -744,8 +836,10 @@
    ],
    "u": "tool",
    "h": "dsh-market",
+   "x": "识图效果取决于接的后端模型。",
    "s": 5135,
-   "d": "2026-11-25"
+   "d": "2026-11-25",
+   "src": "community"
   },
   {
    "n": "bowenliang123/dsh-context",
@@ -757,9 +851,11 @@
    ],
    "u": "memory",
    "h": "dsh-market",
+   "x": "官方推荐插件，纯诊断不改行为。",
    "s": 5669,
    "d": "2026-12-02",
-   "mine": true
+   "mine": true,
+   "src": "community"
   },
   {
    "n": "xmanrui/dsh-im",
@@ -771,8 +867,10 @@
    ],
    "u": "tool",
    "h": "dsh-market",
+   "x": "等于把电脑暴露给聊天软件，权限要收紧。",
    "s": 3952,
-   "d": "2026-11-26"
+   "d": "2026-11-26",
+   "src": "community"
   },
   {
    "n": "dataelement/dsh-desktop",
@@ -784,8 +882,10 @@
    ],
    "u": "tool",
    "h": "dsh-market",
+   "x": "第三方封装，大版本升级可能跟不上。",
    "s": 19168,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "hesreallyhim/awesome-claude-code",
@@ -797,8 +897,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "清单类只能当索引，别指望它帮你判断好坏。",
    "s": 59237,
-   "d": "2026-12-02"
+   "d": "2026-12-02",
+   "src": "community"
   },
   {
    "n": "punkpeye/awesome-mcp-servers",
@@ -810,8 +912,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "收录门槛低，里面有大量半成品。",
    "s": 98735,
-   "d": "2026-12-01"
+   "d": "2026-12-01",
+   "src": "community"
   },
   {
    "n": "ComposioHQ/awesome-claude-skills",
@@ -823,8 +927,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "同上，自己再筛一遍。",
    "s": 80847,
-   "d": "2026-09-18"
+   "d": "2026-09-18",
+   "src": "bigco"
   },
   {
    "n": "VoltAgent/awesome-agent-skills",
@@ -836,8 +942,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "体量大但同质化严重。",
    "s": 37723,
-   "d": "2026-11-29"
+   "d": "2026-11-29",
+   "src": "bigco"
   },
   {
    "n": "yzfly/Awesome-MCP-ZH",
@@ -849,8 +957,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "更新比英文清单慢。",
    "s": 7882,
-   "d": "2026-11-14"
+   "d": "2026-11-14",
+   "src": "community"
   },
   {
    "n": "liyupi/ai-guide",
@@ -862,8 +972,10 @@
    ],
    "u": "list",
    "h": "list",
+   "x": "偏教程，不是工具索引。",
    "s": 22610,
-   "d": "2026-11-25"
+   "d": "2026-11-25",
+   "src": "community"
   },
   {
    "n": "ranxianglei/billion-context",
@@ -877,7 +989,9 @@
    "h": "dsh-market",
    "s": 8919,
    "d": "2026-12-02",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "它会重写历史消息，第一次发现对话变短别慌——那是压缩生效了。"
   },
   {
    "n": "Ebony-Vinyl/dsh-our-free-model",
@@ -891,7 +1005,9 @@
    "h": "dsh-market",
    "s": 92765,
    "d": "2026-11-30",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "免费渠道是别人的池子，空闲时很快，排队时别指望它。"
   },
   {
    "n": "omdsh-dev/DSH-better-sidebar",
@@ -905,7 +1021,9 @@
    "h": "dsh-market",
    "s": 5408,
    "d": "2026-11-29",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "改了默认布局，不习惯记得留意怎么调回去。"
   },
   {
    "n": "kenryu42/cc-safety-net",
@@ -921,7 +1039,9 @@
    "h": "dsh-market",
    "s": 2155,
    "d": "2026-12-01",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "拦截按它的判断走，误伤正常命令时看提示里给的放行办法。"
   },
   {
    "n": "Han-1413141/dsh-cost-meter",
@@ -935,7 +1055,9 @@
    "h": "dsh-market",
    "s": 786,
    "d": "2026-12-02",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "金额按它的价格表算，和真实账单会有几毛到几块的差。"
   },
   {
    "n": "SAOS-3624/dsh-video-storyboard",
@@ -949,7 +1071,9 @@
    "h": "dsh-market",
    "s": 625,
    "d": "2026-11-29",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "抽帧要把整段视频读一遍，长视频等得久。"
   },
   {
    "n": "MJorgin/dsh-media-skills",
@@ -963,7 +1087,9 @@
    "h": "dsh-market",
    "s": 29,
    "d": "2026-11-06",
-   "mine": true
+   "mine": true,
+   "src": "community",
+   "x": "走免费渠道，排队时慢；生成的图存在本地目录，别乱删。"
   }
  ]
 }
