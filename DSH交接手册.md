@@ -41,9 +41,13 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `annual.json` | **人工策展**：年度精选的年份/标题/分组/每个项目的「为什么选它」，改这里换榜 |
 | `build_annual.py` | 生成 `annual/<year>.html` + `og/annual-<year>.png`；首页顶部横幅指向它 |
 | `annual/` | 自动产物：年度精选页（index.html 自动跳当年） |
-| `p/` | 152 个静态项目页（v1.24.1 现状） |
+| `ai.json` | **v1.45.0 新增 · 人工策展**：AI 技能库数据（`items` 每条 `{n,zh,w,who,p,u,h,x,s,d,mine,src}`）。**增删技能改这里**，再跑 `build_ai.py` |
+| `build_ai.py` | **v1.45.0 新增**：`ai.json` → `ai/index.html`（含平台/用途筛选、来源徽章、`?u=&p=` 直达）。复用 `build_pages.PAGE_CSS` |
+| `refresh_ai_stars.py` | **v1.45.0 新增**：只刷新 `ai.json` 的 `s`（star）和 `d`（最后提交日），不动人工文字；CI 每小时跑 |
+| `ai/` | 自动产物：AI 技能库子页（`index.html`），不要手改 |
+| `p/` | 183 个静态项目页（v1.45.0 现状） |
 | `index.html` | 首页全部前端逻辑：分页、分类、搜索、收藏、海报、主题；版本号在 `window.GH_VER` |
-| `sw.js` | Service Worker，缓存名 `gh-cn-v16`；**每次发版必须升级缓存名**，否则用户端不更新 |
+| `sw.js` | Service Worker，缓存名 `gh-cn-v59`；**每次发版必须升级缓存名**，否则用户端不更新 |
 | `README.md` | 对外 README：当前版本 + 版本历史（发版时同步） |
 | `docs_summary.json` | README 摘要缓存（AI 文档摘要用） |
 | `validate-data.js` | 数据校验脚本（CI 用） |
@@ -390,12 +394,54 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
 
 **自测脚本（上线后必跑一遍）**：收藏 3 个 → 刷新还在 → 点生成链接 → 无痕窗口打开 → 提示"已从链接恢复 3 个"。
 
+### 5.12 AI 技能库子页（v1.45.0，2026-12-02 上线）
+
+**为什么单独一页**：主站 183 个项目是「装给自己的软件」，分类轴是「干什么用」；skill / 插件 / MCP 是「装给 AI 的」，分类轴是「装给哪个 AI + 解决什么问题」。混在一起两头都搜不到。
+
+**数据模型（`ai.json`）**
+
+| 字段 | 含义 | 取值 |
+|---|---|---|
+| `n` | 仓库 | `owner/repo`，同时用于生成 GitHub 链接 |
+| `zh` | 中文名 | 卡片标题 |
+| `w` | 干什么 | 一句话，**不要写「强大的…」**，写它改变什么行为 |
+| `who` | 适合谁 | 场景，不是人群标签 |
+| `p` | 适配平台 | 数组：`cc` / `codex` / `cursor` / `gemini` / `dsh` / `mcp` / `any` |
+| `u` | 用途 | `code` / `review` / `debug` / `design` / `docs` / `research` / `memory` / `tool` / `list` |
+| `h` | 装法 | `cc-plugin` / `skill-dir` / `mcp` / `tool` / `list` / `dsh-market`（文案在 `hows`） |
+| `x` | 注意 | 一句实话，专写「装了会发现什么 / 别指望它什么」 |
+| `s` / `d` | star / 最后提交日 | **CI 自动刷新，不要手改** |
+| `mine` | 作者自用 | `true` 会在卡片上出绿色「作者在用」徽章 |
+| `src` | 来源 | `official`（平台厂商）/ `bigco`（公司团队）/ `community`（个人），渲染成 ◆▲● 三色徽章 |
+
+**加一条新技能**：编辑 `ai.json` 的 `items` 数组 → `python build_ai.py` → `python build_extra.py`（重建 sitemap）→ 提交。文字部分不许偷懒复制仓库英文描述，要写「装完会发生什么」。
+
+**收录门槛**：能装在至少一个主流代理上 · **最近三个月有提交**（`refresh_ai_stars.py` 会自动打印超期警告）· 清单类单列，不和工具混排。
+
+**四个已踩的坑**
+
+1. **构建顺序**：`build_pages.py` 会整份重写 `sitemap.xml`，**`build_extra.py` 必须最后跑**，否则 `ai/` 条目被抹掉。CI 里的顺序是 build_pages → build_ai → build_extra → build_annual → build_timeline。
+2. **别做「精选/推荐」区块**：第一版顶部做过「先装这几个」，被用户否掉——6 个里 5 个是 Claude Code，等于一边说不按模型分一边又单独捧一栏，观感像推广。**列表页不要推荐位。**
+3. **别按模型拆独立子页**：用户明确说「只要在简介里写清楚适合什么大模型就行了」，用平台筛选 chips 表达，不要 `ai/claude-code/` 这种目录。
+4. **「注意」行删了又加回**：一度按「用户会直接丢给 AI 装」删掉，用户后来说「加回去，看上去比较严谨」。**结论：这一行留着，它也是这页跟别的清单的区别。**
+
+**视觉校验（本机没 playwright）**：用系统自带的 Edge 无头截图：
+```
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu ^
+  --hide-scrollbars --window-size=820,1500 --screenshot=".tmp-pw\shot.png" "file:///C:/work/github-cn-finder/ai/index.html"
+```
+注意 `--window-size=430` 时实际 viewport 是 489（Edge 有最小宽度），**截图右侧被裁不是页面 bug**，要验窄屏请用 500 以上再加 `--force-device-scale-factor`。
+
+**当前分布（2026-12-02）**：63 条；Claude Code 43 / 通用 40 / Codex 12 / Cursor 11 / DSH 15 / MCP 2。**Claude Code 一栏明显偏重，是生态密度造成的，不是推荐偏向**；若要更中立，应该补 Codex 和 Cursor，而不是再往 Claude Code 塞。
+
+
+
 ## 6. 当前状态与待办
 
-> **最新状态（2026-11-30 核对）**：线上 **v1.42.0**，**177 个项目**，9 个分类：
-> AI 26 / 实用工具 33 / 学编程 20 / 手机 App 19 / 游戏娱乐 16 / 开发者工具 16 / 网页界面 16 / 后台服务 14 / 影音与直播 12（分类数随收录变动，以 `data.js` 为准）。
-> 首页每页 24 个 → 8 页（末页 9 卡）；sitemap 179 条（177 项目 + 首页 + list.html）。
-> **数字随收录变动**：项目数数 `data.js` 里的 `{n:"`；sitemap = 项目数 + 2；末页卡数 = 项目数 − 24×(页数−1)。
+> **最新状态（2026-12-02 核对）**：线上 **v1.45.0**，**183 个项目 / 14 个分类**，外加子页 **`ai/` AI 技能库（63 条）**。
+> 分类：开发者工具 21 / 学编程 20 / 手机 App 18 / 网页界面 17 / 游戏娱乐 16 / 后台服务 15 / 影音与直播 14 / AI 对话与写作 12 / 办公与效率 12 / 文件与系统 9 / AI 生成与图像 8 / AI 模型与框架 8 / 网络与下载 7 / 安全与隐私 6。
+> 首页每页 24 个 → 8 页（末页 15 卡）；**sitemap 200 条** = 183 项目 + 首页 + list.html + 合辑 5 + 周刊 4 + timeline/subscribe/annual/ai 等附加页。
+> **数字随收录变动**：项目数数 `data.js` 里的 `{n:"`；sitemap = 项目数 + 2 + 附加页；末页卡数 = 项目数 − 24×(页数−1)。
 > 明细以 **README 的版本历史** 为准。下面这段是历史记录，数字都是当时快照，**别拿它当选值**。
 
 ### 历史快照（v1.25.0，仅供参考）
