@@ -21,16 +21,6 @@ OUT_DIR = os.path.join(ROOT, "ai")
 BASE = bp.BASE_URL
 SITE = "GitHub 中文发现器"
 
-# 先装这几个（首页精选，按顺序）
-PICKS = [
-    "obra/superpowers",
-    "ChromeDevTools/chrome-devtools-mcp",
-    "Leonxlnx/taste-skill",
-    "microsoft/markitdown",
-    "upstash/context7",
-    "NVIDIA/SkillSpector",
-]
-
 SRC = {
     "official": ("◆", "官方", "s-off"),
     "bigco": ("▲", "大厂", "s-big"),
@@ -82,13 +72,6 @@ h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 .card .how{font-size:12px;color:var(--text2);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--border);line-height:1.6}
 .card .how b{color:var(--text);font-weight:500}
 .card .x{font-size:12px;color:#d29922;line-height:1.6;margin:5px 0 0}
-.pick{display:grid;gap:8px;margin:8px 0 0}
-.pick a{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--border);
-  border-left:3px solid var(--accent);border-radius:9px;padding:10px 13px;text-decoration:none;color:var(--text)}
-.pick a:hover{border-color:var(--accent)}
-.pick .i{font-size:12px;color:var(--accent);font-weight:700;flex:none}
-.pick .t{display:block;font-size:13.5px}
-.pick .d{display:block;font-size:12px;color:var(--text2);margin-top:3px;line-height:1.55}
 .empty{color:var(--text2);font-size:13px;padding:20px 0}
 .guide{font-size:13px;line-height:1.9;color:var(--text2);margin:8px 0 0}
 .guide code{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:12px;color:var(--text)}
@@ -117,18 +100,6 @@ def build():
     uses = {u["id"]: u["zh"] for u in d["uses"]}
     hows = d["hows"]
     by_n = {i["n"]: i for i in items}
-
-    # ---- 精选 ----
-    pick_html = []
-    for idx, n in enumerate(PICKS, 1):
-        it = by_n.get(n)
-        if not it:
-            continue
-        pick_html.append(
-            f'<a href="#{esc(it["n"])}"><span class="i">{idx:02d}</span><span>'
-            f'<span class="t">{esc(it["zh"])} · {esc(plats[it["p"][0]])}</span>'
-            f'<span class="d">{esc(it["w"])}</span></span></a>'
-        )
 
     # ---- 筛选条 ----
     def chips(kind, mapping, first="全部"):
@@ -178,9 +149,6 @@ def build():
  <div class="lead">
   <b>为什么单独一页：</b>主站按「干什么用」分类开源项目，但技能和插件不是软件，它们的分类轴是<b>装给哪个 AI</b> + <b>解决什么问题</b>。混在一起会两头都搜不到。
  </div>
-
- <h2 class="sec">先装这几个 <span class="m">不必全装，装错比不装麻烦</span></h2>
- <div class="pick">{''.join(pick_html)}</div>
 
  <h2 class="sec">全部 {len(items)} 个 <span class="m">按平台和用途筛</span></h2>
  <div class="filters">
