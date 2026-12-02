@@ -33,3 +33,6 @@ _archive/
 # Agnes 生图/生视频产物（体积大，不入库；脚本见 scripts/）
 content/生图/
 content/生视频/
+
+# MemSearch 记忆库（本机/个人数据）
+.memsearch/
