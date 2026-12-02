@@ -45,6 +45,9 @@ jobs:
         continue-on-error: true   # 配图是加分项，出图失败不能拖垮周刊重建
         run: python build_weekly_card.py
 
+      - name: 生成 AI 技能库子页（v1.45.0）
+        run: python build_ai.py
+
       - name: 生成合辑 / 周刊 / RSS（v1.26.0）
         run: python build_extra.py
 
