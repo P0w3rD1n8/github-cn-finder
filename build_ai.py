@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """build_ai.py — AI 技能库子页生成器（v1.45.0）
 
-读取：ai.json（人工策展：仓库 / 中文名 / 干什么 / 谁需要 / 平台 / 用途 / 装法 / 注意）
+读取：ai.json（人工策展：仓库 / 中文名 / 干什么 / 谁需要 / 适配平台 / 用途 / 装法 / 是否自用）
 输出：ai/index.html
 用法：python build_ai.py
 纯标准库；幂等。
@@ -63,7 +63,9 @@ h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 .card .who{font-size:12.5px;color:var(--text2);line-height:1.6;margin:5px 0 0}
 .card .tags{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0 0}
 .tag{font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(88,166,255,.12);color:var(--accent)}
-.tag.u{background:rgba(240,180,41,.12);color:var(--star)}
+.tag.u{background:rgba(240,180,41,.12);color:var(--star);margin-left:auto}
+.tag.m{background:rgba(63,185,80,.14);color:#3fb950}
+.card .tags .fit{font-size:11px;color:var(--text2);margin-right:2px;line-height:1.9}
 .card .how{font-size:12px;color:var(--text2);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--border);line-height:1.6}
 .card .how b{color:var(--text);font-weight:500}
 .card .x{font-size:12px;color:#d29922;line-height:1.6;margin:5px 0 0}
@@ -137,6 +139,7 @@ def build():
     for it in sorted(items, key=lambda x: (x["u"], -x["s"])):
         tags = "".join(f'<span class="tag">{esc(plats[p])}</span>' for p in it["p"])
         use_tag = f'<span class="tag u">{esc(uses[it["u"]])}</span>'
+        mine = '<span class="tag m">作者在用</span>' if it.get("mine") else ""
         cards.append(
             f'<article class="card" id="{esc(it["n"])}" data-p="{esc(" ".join(it["p"]))}" data-u="{esc(it["u"])}">'
             f'<div class="top"><span class="zh">{esc(it["zh"])}</span>'
@@ -144,9 +147,8 @@ def build():
             f'<span class="st">★ {fmt_star(it["s"])}</span></div>'
             f'<p class="w">{esc(it["w"])}</p>'
             f'<p class="who">适合：{esc(it["who"])}</p>'
-            f'<div class="tags">{use_tag}{tags}</div>'
+            f'<div class="tags"><span class="fit">适配</span>{tags}{use_tag}{mine}</div>'
             f'<p class="how"><b>怎么装：</b>{esc(hows.get(it["h"], ""))}</p>'
-            f'<p class="x">注意：{esc(it["x"])}</p>'
             f'</article>'
         )
 
@@ -190,7 +192,7 @@ def build():
  </div>
 
  <div class="rule">
-  <b>收录标准</b>：能装在至少一个主流代理上 · 最近三个月有提交 · 不是纯链接清单（清单类单列）· 每个都写清「装完会发生什么」和「什么情况别装」。<br>
+  <b>收录标准</b>：能装在至少一个主流代理上 · 最近三个月有提交 · 不是纯链接清单（清单类单列）· 简介里写清适配哪个 AI，不用再点进仓库猜。<br>
   <b>数据</b>：星数和更新时间取自 GitHub，最后核对 2026-12-02。技能类仓库改得快，装之前以仓库 README 为准。
  </div>
 
@@ -239,12 +241,12 @@ def build():
         '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
         "<title>AI 技能库 · 装给 AI 的 skill、插件和 MCP 服务器</title>\n"
-        '<meta name="description" content="按平台和用途整理的 AI 技能库：Claude Code、Codex、Cursor、DeepSeek Harness 的 skill、插件与 MCP 服务器中文说明，写清每个装了会发生什么、什么情况别装。">\n'
+        '<meta name="description" content="按平台和用途整理的 AI 技能库：Claude Code、Codex、Cursor、DeepSeek Harness 的 skill、插件与 MCP 服务器中文说明，写清每个装完会发生什么、适合哪个 AI。">\n'
         f'<link rel="canonical" href="{BASE}/ai/">\n'
         f'<link rel="icon" href="{BASE}/icon.svg" type="image/svg+xml">\n'
         '<meta name="theme-color" content="#0d1117">\n'
         '<meta property="og:title" content="AI 技能库 · 装给 AI 的 skill、插件和 MCP">\n'
-        '<meta property="og:description" content="56 个 AI 技能与插件，按平台和用途整理，每个都写清装完会发生什么。">\n'
+        '<meta property="og:description" content="63 个 AI 技能与插件，按平台和用途整理，每个都写清装完会发生什么。">\n'
         f'<meta property="og:url" content="{BASE}/ai/">\n'
         '<meta property="og:type" content="website">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
