@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""build_ai.py — AI 技能库子页生成器（v1.45.0）
+
+读取：ai.json（人工策展：仓库 / 中文名 / 干什么 / 谁需要 / 平台 / 用途 / 装法 / 注意）
+输出：ai/index.html
+用法：python build_ai.py
+纯标准库；幂等。
+"""
+import html as html_mod
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_pages as bp  # noqa: E402  复用 PAGE_CSS / esc / BASE_URL
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+AI_FILE = os.path.join(ROOT, "ai.json")
+OUT_DIR = os.path.join(ROOT, "ai")
+BASE = bp.BASE_URL
+SITE = "GitHub 中文发现器"
+
+# 先装这几个（首页精选，按顺序）
+PICKS = [
+    "obra/superpowers",
+    "ChromeDevTools/chrome-devtools-mcp",
+    "Leonxlnx/taste-skill",
+    "microsoft/markitdown",
+    "upstash/context7",
+    "NVIDIA/SkillSpector",
+]
+
+AI_CSS = """
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.nav2{display:flex;gap:16px;font-size:13px;padding:14px 0 0}
+.nav2 a{color:var(--accent);text-decoration:none}
+h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
+.sub{color:var(--text2);font-size:13px;line-height:1.7;margin:0 0 14px}
+.lead{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.75;margin:14px 0}
+.lead b{color:var(--text)}
+h2.sec{font-size:15px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;
+  border-bottom:1px solid var(--border);margin-bottom:6px}
+.frow{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
+.frow .lab{font-size:12px;color:var(--text2);line-height:26px;width:34px;flex:none}
+.chip{font-size:12px;padding:4px 11px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card);color:var(--text2);cursor:pointer;user-select:none;line-height:1.5}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-size:12px;color:var(--text2);margin:10px 0 2px}
+.cards{display:grid;gap:10px;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.card:hover{border-color:var(--accent)}
+.card .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .zh{font-size:15px;font-weight:600}
+.card .rn{font-size:11.5px;color:var(--text2);text-decoration:none}
+.card .rn:hover{color:var(--accent)}
+.card .st{margin-left:auto;font-size:11.5px;color:var(--star)}
+.card .w{font-size:13.5px;line-height:1.65;margin:7px 0 0;color:var(--text)}
+.card .who{font-size:12.5px;color:var(--text2);line-height:1.6;margin:5px 0 0}
+.card .tags{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0 0}
+.tag{font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(88,166,255,.12);color:var(--accent)}
+.tag.u{background:rgba(240,180,41,.12);color:var(--star)}
+.card .how{font-size:12px;color:var(--text2);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--border);line-height:1.6}
+.card .how b{color:var(--text);font-weight:500}
+.card .x{font-size:12px;color:#d29922;line-height:1.6;margin:5px 0 0}
+.pick{display:grid;gap:8px;margin:8px 0 0}
+.pick a{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:9px;padding:10px 13px;text-decoration:none;color:var(--text)}
+.pick a:hover{border-color:var(--accent)}
+.pick .i{font-size:12px;color:var(--accent);font-weight:700;flex:none}
+.pick .t{display:block;font-size:13.5px}
+.pick .d{display:block;font-size:12px;color:var(--text2);margin-top:3px;line-height:1.55}
+.empty{color:var(--text2);font-size:13px;padding:20px 0}
+.guide{font-size:13px;line-height:1.9;color:var(--text2);margin:8px 0 0}
+.guide code{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:12px;color:var(--text)}
+.guide b{color:var(--text)}
+.rule{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px 15px;
+  font-size:12.5px;line-height:1.8;color:var(--text2);margin:14px 0 0}
+.rule b{color:var(--text)}
+footer{margin-top:26px;font-size:12px;color:var(--text2);line-height:1.9}
+footer a{color:var(--accent);text-decoration:none}
+@media(min-width:640px){h1{font-size:27px}.guide{columns:2;column-gap:26px}}
+"""
+
+
+def esc(s):
+    return html_mod.escape(str(s), quote=True)
+
+
+def fmt_star(n):
+    return f"{n/1000:.1f}k" if n >= 1000 else str(n)
+
+
+def build():
+    d = json.load(open(AI_FILE, encoding="utf-8"))
+    items = d["items"]
+    plats = {p["id"]: p["zh"] for p in d["plats"]}
+    uses = {u["id"]: u["zh"] for u in d["uses"]}
+    hows = d["hows"]
+    by_n = {i["n"]: i for i in items}
+
+    # ---- 精选 ----
+    pick_html = []
+    for idx, n in enumerate(PICKS, 1):
+        it = by_n.get(n)
+        if not it:
+            continue
+        pick_html.append(
+            f'<a href="#{esc(it["n"])}"><span class="i">{idx:02d}</span><span>'
+            f'<span class="t">{esc(it["zh"])} · {esc(plats[it["p"][0]])}</span>'
+            f'<span class="d">{esc(it["w"])}</span></span></a>'
+        )
+
+    # ---- 筛选条 ----
+    def chips(kind, mapping, first="全部"):
+        out = [f'<span class="chip on" data-{kind}="all">{first}</span>']
+        cnt = {}
+        for it in items:
+            if kind == "plat":
+                for p in it["p"]:
+                    cnt[p] = cnt.get(p, 0) + 1
+            else:
+                cnt[it["u"]] = cnt.get(it["u"], 0) + 1
+        for k, label in mapping.items():
+            c = cnt.get(k, 0)
+            if not c:
+                continue
+            out.append(f'<span class="chip" data-{kind}="{esc(k)}">{esc(label)}<span style="opacity:.6"> {c}</span></span>')
+        return "".join(out)
+
+    # ---- 卡片 ----
+    cards = []
+    for it in sorted(items, key=lambda x: (x["u"], -x["s"])):
+        tags = "".join(f'<span class="tag">{esc(plats[p])}</span>' for p in it["p"])
+        use_tag = f'<span class="tag u">{esc(uses[it["u"]])}</span>'
+        cards.append(
+            f'<article class="card" id="{esc(it["n"])}" data-p="{esc(" ".join(it["p"]))}" data-u="{esc(it["u"])}">'
+            f'<div class="top"><span class="zh">{esc(it["zh"])}</span>'
+            f'<a class="rn" href="https://github.com/{esc(it["n"])}" target="_blank" rel="noopener">{esc(it["n"])}</a>'
+            f'<span class="st">★ {fmt_star(it["s"])}</span></div>'
+            f'<p class="w">{esc(it["w"])}</p>'
+            f'<p class="who">适合：{esc(it["who"])}</p>'
+            f'<div class="tags">{use_tag}{tags}</div>'
+            f'<p class="how"><b>怎么装：</b>{esc(hows.get(it["h"], ""))}</p>'
+            f'<p class="x">注意：{esc(it["x"])}</p>'
+            f'</article>'
+        )
+
+    body = f"""
+<div class="wrap">
+ <div class="nav2"><a href="{BASE}/">← 回首页</a><a href="{BASE}/list.html">全部项目</a><a href="{BASE}/weekly/">每周涨星</a></div>
+ <h1>AI 技能库</h1>
+ <p class="sub">这里是「装进 AI 助手里的东西」——skill、插件、MCP 服务器。和主站的 183 个开源项目分开收，因为那是装给你自己的软件，这些是装给 AI 的。</p>
+
+ <div class="lead">
+  <b>为什么单独一页：</b>主站按「干什么用」分类开源项目，但技能和插件不是软件，它们的分类轴是<b>装给哪个 AI</b> + <b>解决什么问题</b>。混在一起会两头都搜不到。
+ </div>
+
+ <h2 class="sec">先装这几个 <span class="m">不必全装，装错比不装麻烦</span></h2>
+ <div class="pick">{''.join(pick_html)}</div>
+
+ <h2 class="sec">全部 {len(items)} 个 <span class="m">按平台和用途筛</span></h2>
+ <div class="filters">
+  <div class="frow"><span class="lab">平台</span>{chips("plat", plats)}</div>
+  <div class="frow"><span class="lab">用途</span>{chips("use", uses)}</div>
+ </div>
+ <div class="count" id="cnt">共 {len(items)} 个</div>
+ <div class="cards" id="cards">{''.join(cards)}</div>
+ <div class="empty" id="empty" style="display:none">没有符合条件的，换个筛选试试。</div>
+
+ <h2 class="sec">装之前先看这四条</h2>
+ <div class="rule">
+  <b>一、技能是「给 AI 的提示词」，不是代码。</b>它不会让你的模型变强，只会让模型按某种套路干活。模型本身不行，装什么都没有。<br>
+  <b>二、别一次装十个。</b>每个技能都会往上下文里占地方，装多了互相抢指令，效果反而比裸装差。<br>
+  <b>三、装之前看一眼它要什么权限。</b>能读文件、能执行命令、能联网的技能，等于把你的机器交给别人写的提示词。用 <a href="#NVIDIA/SkillSpector" style="color:var(--accent)">SkillSpector</a> 这类工具先扫一遍。<br>
+  <b>四、看更新日期。</b>这个生态三个月就换代，2025 年的技能在 2026 年可能连语法都对不上。本页只收最近三个月有提交的。
+ </div>
+
+ <h2 class="sec">各平台装在哪</h2>
+ <div class="guide">
+  <b>Claude Code</b><br>插件：<code>/plugin</code> 打开市场搜名字；技能：放进 <code>.claude/skills/</code>；MCP：<code>claude mcp add</code>。<br>
+  <b>Codex</b>：技能目录 <code>.codex/</code>，MCP 走 <code>~/.codex/config.toml</code>。<br>
+  <b>Cursor</b>：规则放项目内 <code>.cursor/rules/</code>，MCP 在设置里加。<br>
+  <b>DeepSeek Harness</b>：插件市场里直接搜；手动装则解压到工作区 <code>.skill/</code>。<br>
+  <b>其他客户端</b>：只要是 MCP 客户端，配置里加一条命令即可，和上面几家通用。
+ </div>
+
+ <div class="rule">
+  <b>收录标准</b>：能装在至少一个主流代理上 · 最近三个月有提交 · 不是纯链接清单（清单类单列）· 每个都写清「装完会发生什么」和「什么情况别装」。<br>
+  <b>数据</b>：星数和更新时间取自 GitHub，最后核对 2026-12-02。技能类仓库改得快，装之前以仓库 README 为准。
+ </div>
+
+ <footer>
+  共 {len(items)} 个 · 更新于 {esc(d["updated"])} · <a href="https://github.com/P0w3rD1n8/github-cn-finder">项目源码</a> · <a href="{BASE}/">回到发现器</a>
+ </footer>
+</div>
+<script>
+(function(){{
+  var plats = document.querySelectorAll('[data-plat]'),
+      uses  = document.querySelectorAll('[data-use]'),
+      cards = [].slice.call(document.querySelectorAll('.card')),
+      cnt   = document.getElementById('cnt'),
+      empty = document.getElementById('empty'),
+      curP = 'all', curU = 'all';
+  function apply(){{
+    var n = 0;
+    cards.forEach(function(c){{
+      var okP = curP === 'all' || (' ' + c.dataset.p + ' ').indexOf(' ' + curP + ' ') > -1;
+      var okU = curU === 'all' || c.dataset.u === curU;
+      var show = okP && okU;
+      c.style.display = show ? '' : 'none';
+      if (show) n++;
+    }});
+    cnt.textContent = '共 ' + n + ' 个' + (n === {len(items)} ? '' : '（已筛选）');
+    empty.style.display = n ? 'none' : '';
+  }}
+  plats.forEach(function(el){{ el.addEventListener('click', function(){{
+    plats.forEach(function(x){{ x.classList.remove('on'); }}); el.classList.add('on');
+    curP = el.dataset.plat; apply();
+  }}); }});
+  uses.forEach(function(el){{ el.addEventListener('click', function(){{
+    uses.forEach(function(x){{ x.classList.remove('on'); }}); el.classList.add('on');
+    curU = el.dataset.use; apply();
+  }}); }});
+  // 支持 ?u=code&p=cc 直达
+  var q = new URLSearchParams(location.search);
+  var pu = q.get('u'), pp = q.get('p');
+  if (pu) {{ var t = document.querySelector('[data-use="' + pu + '"]'); if (t) t.click(); }}
+  if (pp) {{ var t2 = document.querySelector('[data-plat="' + pp + '"]'); if (t2) t2.click(); }}
+}})();
+</script>
+"""
+
+    page = (
+        '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        "<title>AI 技能库 · 装给 AI 的 skill、插件和 MCP 服务器</title>\n"
+        '<meta name="description" content="按平台和用途整理的 AI 技能库：Claude Code、Codex、Cursor、DeepSeek Harness 的 skill、插件与 MCP 服务器中文说明，写清每个装了会发生什么、什么情况别装。">\n'
+        f'<link rel="canonical" href="{BASE}/ai/">\n'
+        f'<link rel="icon" href="{BASE}/icon.svg" type="image/svg+xml">\n'
+        '<meta name="theme-color" content="#0d1117">\n'
+        '<meta property="og:title" content="AI 技能库 · 装给 AI 的 skill、插件和 MCP">\n'
+        '<meta property="og:description" content="56 个 AI 技能与插件，按平台和用途整理，每个都写清装完会发生什么。">\n'
+        f'<meta property="og:url" content="{BASE}/ai/">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        f"<style>\n{bp.PAGE_CSS}{AI_CSS}\n</style>\n"
+        "</head>\n<body>\n"
+        f'<header class="site-head"><span class="logo">🧭 {SITE}</span>'
+        f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
+        + body +
+        "\n</body>\n</html>\n"
+    )
+
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    print(f"✅ ai/index.html · {len(items)} 个 · {len(page)} 字节")
+
+
+if __name__ == "__main__":
+    build()

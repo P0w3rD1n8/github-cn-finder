@@ -365,7 +365,8 @@ def main():
     issues = weekly_pages(data)
     build_feed(issues)
 
-    extra = [("c/", "weekly", "0.7"), ("timeline/", "weekly", "0.7"), ("subscribe/", "monthly", "0.6")]
+    extra = [("c/", "weekly", "0.7"), ("timeline/", "weekly", "0.7"), ("subscribe/", "monthly", "0.6"),
+             ("ai/", "weekly", "0.9")]
     # 年度精选（人工策展页）
     try:
         _ann = json.load(open(os.path.join(ROOT, "annual.json"), encoding="utf-8"))
