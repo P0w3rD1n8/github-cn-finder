@@ -29,3 +29,7 @@ _archive/
 
 # 极空间/Syncthing 冲突副本（两端同时改同一文件时生成）
 *.sync-conflict-*
+
+# Agnes 生图/生视频产物（体积大，不入库；脚本见 scripts/）
+content/生图/
+content/生视频/
