@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.45.1";
+window.GH_VER = "v1.45.2";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -290,6 +290,16 @@ table.cmp a{color:var(--accent);text-decoration:none}
 .dict-item p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--text)}
 .dict-empty{padding:24px;text-align:center;color:#8b949e;font-size:13px}
 .copy-fav-btn{margin-left:8px;font-size:12px;padding:4px 10px;background:var(--chip);border:1px solid var(--border);border-radius:10px;color:var(--accent);cursor:pointer;vertical-align:middle}
+/* v1.45.2：「我的」里的 AI 技能收藏（独立存储，技能不在 REPOS_MAP 里，用快照渲染） */
+.ai-fav-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ai-fav-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px}
+.ai-fav-chip a{color:var(--text);text-decoration:none;font-weight:600}
+.ai-fav-chip em{font-style:normal;color:var(--text2);font-size:11.5px}
+.ai-fav-chip .ai-fav-x{background:none;border:none;color:var(--text2);font-size:15px;line-height:1;cursor:pointer;padding:0 3px}
+.ai-fav-chip .ai-fav-x:hover{color:#f85149}
+.fav-mini-empty{padding:12px 0 2px;font-size:12.5px;color:var(--text2);line-height:1.75}
+.fav-mini-empty b{color:var(--text);font-weight:500}
+#favCount{white-space:nowrap}
 .copy-fav-btn:active{transform:scale(.96)}
 .about-box .repo-link{color:var(--accent);text-decoration:underline}
 .app-share-btn{width:100%;margin-top:12px;background:var(--chip);border:1px solid var(--border);
@@ -435,7 +445,10 @@ table.cmp a{color:var(--accent);text-decoration:none}
   display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 6px}
 .profile h2{font-size:15px}
 .profile p{font-size:12px;color:var(--text2);margin-top:2px}
-.sec-title{font-size:14px;font-weight:700;margin:18px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sec-title{font-size:14px;font-weight:700;margin:18px 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 0}
+.sec-title-t{white-space:nowrap}
+.fav-btns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.fav-btns .copy-fav-btn{margin-left:0}
 .sec-title .count{font-size:12px;color:var(--text2);font-weight:400}
 .about-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;font-size:13.5px;line-height:1.9;color:var(--text)}
 .about-box b{color:var(--accent)}
@@ -604,9 +617,10 @@ a.nav-item{text-decoration:none;color:inherit}
       <h2>GitHub 中文发现器</h2>
       <p>不懂英文，也能轻松逛 GitHub</p>
     </div>
-    <div class="sec-title">⭐ 我的收藏 <span class="count" id="favCount"></span><button class="copy-fav-btn" id="codeFavBtn">📋 收藏码</button><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></div>
+    <div class="sec-title"><span class="sec-title-t">⭐ 我的收藏</span><span class="count" id="favCount"></span><span class="fav-btns"><button class="copy-fav-btn" id="codeFavBtn">📋 收藏码</button><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></span></div>
     <div id="favList"></div>
-    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里，不会上传。换设备用「📋 收藏码」：复制一段文字发给自己，另一台点「导入」粘贴整段即可（不依赖打开网站）。⚠️ 两个已知边界：收藏超过 30 个时只输出纯收藏码（微信长文本会折叠）；收藏码少一个字符就解不出来，会提示「认不出收藏码」，别手抄。</span></div>
+    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里，不会上传。换设备用「📋 收藏码」：复制一段文字发给自己，另一台点「导入」粘贴整段即可（不依赖打开网站）。⚠️ 两个已知边界：收藏超过 30 个时只输出纯收藏码（微信长文本会折叠）；收藏码少一个字符就解不出来，会提示「认不出收藏码」，别手抄。技能页的收藏另存一份，不参与这里的收藏码和导出。</span></div>
+    <div id="aiFavBox"></div>
     <div class="sec-title">📖 新手词典</div>
     <button class="dict-entry" id="dictEntry">GitHub 黑话大白话速查（Repository / PR / Fork…）<span class="dict-arrow">→</span></button>
     <div class="sec-title">ℹ️ 关于</div>
@@ -854,6 +868,44 @@ function saveFavs(){
   }
 }
 
+/* v1.45.2：AI 技能收藏 —— 技能页 ai/ 存，这里用快照渲染
+   为什么不并进 gh_favs：技能不在 REPOS_MAP 里，混着存 cardHTML 渲染成空卡片 */
+const AI_FAV_KEY = "gh_favs_ai", AI_SNAP_KEY = "gh_favs_ai_snap";
+function readAiSnap(){
+  try{
+    const o = readFavJSON(AI_SNAP_KEY, {});
+    return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+  }catch(e){ return {}; }
+}
+function renderAiFavs(){
+  const box = $("#aiFavBox");
+  if(!box) return;
+  const snap = readAiSnap();
+  const names = Object.keys(snap);
+  if(!names.length){ box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="sec-title">🤖 AI 技能收藏 <span class="count">共 ${names.length} 个</span>`
+    + `<a class="copy-fav-btn" href="ai/" style="text-decoration:none">去技能页</a></div>`
+    + `<div class="ai-fav-chips">`
+    + names.map(n=>{
+        const s = snap[n] || {};
+        return `<div class="ai-fav-chip"><a href="ai/#${esc(n)}" title="跳到技能页">${esc(s.zh || n)}</a>`
+          + (s.u ? `<em>${esc(s.u)}</em>` : "")
+          + `<button class="ai-fav-x" data-n="${esc(n)}" title="取消收藏">×</button></div>`;
+      }).join("")
+    + `</div>`;
+  box.querySelectorAll(".ai-fav-x").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const o = readAiSnap();
+      delete o[b.getAttribute("data-n")];
+      try{
+        localStorage.setItem(AI_SNAP_KEY, JSON.stringify(o));
+        localStorage.setItem(AI_FAV_KEY, JSON.stringify(Object.keys(o)));
+      }catch(e){}
+      renderFavs();
+    });
+  });
+}
+
 /* 多标签页同步：另一个标签改了收藏，这边跟着更新（v1.42.0） */
 window.addEventListener("storage", ev=>{
   if(ev.key === SNAP_KEY && ev.newValue){
@@ -875,6 +927,10 @@ window.addEventListener("storage", ev=>{
     b.textContent = favs.has(n) ? "❤️" : "🤍";
   });
   renderFavs();
+});
+/* v1.45.2：技能页改了收藏，这边「我的」跟着刷新（技能收藏是另一份键） */
+window.addEventListener("storage", ev=>{
+  if(ev.key === AI_SNAP_KEY || ev.key === AI_FAV_KEY) renderFavs();
 });
 
 /* 从分享链接恢复收藏：?ids=owner/repo,owner/repo2（v1.42.0）
@@ -2011,8 +2067,15 @@ async function loadNewStars(){
 /* ================= 我的页 ================= */
 function renderFavs(){
   const box = $("#favList");
-  $("#favCount").textContent = favs.size ? `共 ${favs.size} 个` : "";
-  if(!favs.size){ box.innerHTML = `<div class="empty" style="padding:24px"><span class="big">🤍</span>还没有收藏<br>点项目卡片右上角的心形即可收藏<div style="margin-top:14px;font-size:12px;color:#9a9a9a;line-height:1.8;text-align:left">从别的 App 打开过？<b>微信、小红书、Safari、桌面图标，各自存各自的收藏，互不相通</b>。<br>在原来那个入口点「📋 收藏码」，回到这里点「📥 导入」粘贴，就能把收藏搬过来。</div></div>`; return; }
+  renderAiFavs();
+  const aiN = Object.keys(readAiSnap()).length;
+  $("#favCount").textContent = (favs.size + aiN) ? `共 ${favs.size + aiN} 个` : "";
+  if(!favs.size){
+    box.innerHTML = aiN
+      ? `<div class="fav-mini-empty">还没有项目收藏 —— 点首页项目卡片右上角的心形</div>`
+      : `<div class="empty" style="padding:24px"><span class="big">🤍</span>还没有收藏<br>点项目卡片右上角的心形即可收藏<div style="margin-top:14px;font-size:12px;color:#9a9a9a;line-height:1.8;text-align:left">从别的 App 打开过？<b>微信、小红书、Safari、桌面图标，各自存各自的收藏，互不相通</b>。<br>在原来那个入口点「📋 收藏码」，回到这里点「📥 导入」粘贴，就能把收藏搬过来。</div></div>`;
+    return;
+  }
   box.innerHTML = [...favs].map(name=>{
     const snap = favSnap[name];
     const r = REPOS_MAP.get(name)

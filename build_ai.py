@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """build_ai.py — AI 技能库子页生成器（v1.45.0）
 
@@ -52,13 +52,23 @@ h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .count{font-size:12px;color:var(--text2);margin:10px 0 2px}
 .cards{display:grid;gap:10px;margin:8px 0 0}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
 .card:hover{border-color:var(--accent)}
-.card .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:26px}
+/* 星数和心形绑成一组，一起靠右；分开放会被 margin-left:auto 挤到下一行 */
+.card .right{margin-left:auto;display:flex;align-items:center;gap:4px;flex:0 0 auto}
 .card .zh{font-size:15px;font-weight:600}
-.card .rn{font-size:11.5px;color:var(--text2);text-decoration:none}
-.card .rn:hover{color:var(--accent)}
-.card .st{margin-left:auto;font-size:11.5px;color:var(--star)}
+/* v1.45.2：仓库地址原来只是 11.5px 灰字，看不出能点 —— 做成带 ↗ 的胶囊 */
+.card .rn{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--accent);
+  text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:1px 8px 1px 7px;
+  background:var(--bg);white-space:nowrap;line-height:1.7}
+.card .rn:hover{border-color:var(--accent)}
+.card .rn .ext{font-size:10px;opacity:.75}
+.card .fav.on{filter:none;opacity:1}
+.card .fav:active{transform:scale(.9)}
+.card .st{margin-left:0;font-size:11.5px;color:var(--star)}
+.card .fav{position:absolute;top:12px;right:12px;background:none;border:none;padding:0;cursor:pointer;
+  font-size:15px;line-height:1;filter:grayscale(1);opacity:.55;transition:opacity .15s}
 .card .w{font-size:13.5px;line-height:1.65;margin:7px 0 0;color:var(--text)}
 .card .who{font-size:12.5px;color:var(--text2);line-height:1.6;margin:5px 0 0}
 .card .tags{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0 0}
@@ -134,8 +144,13 @@ def build():
         cards.append(
             f'<article class="card" id="{esc(it["n"])}" data-p="{esc(" ".join(it["p"]))}" data-u="{esc(it["u"])}">'
             f'<div class="top"><span class="zh">{esc(it["zh"])}</span>{src_badge}'
-            f'<a class="rn" href="https://github.com/{esc(it["n"])}" target="_blank" rel="noopener">{esc(it["n"])}</a>'
-            f'<span class="st">★ {fmt_star(it["s"])}</span></div>'
+            f'<a class="rn" href="https://github.com/{esc(it["n"])}" target="_blank" rel="noopener" '
+            f'title="打开 GitHub 仓库">{esc(it["n"])}<span class="ext">↗</span></a>'
+            f'<span class="right"><span class="st">★ {fmt_star(it["s"])}</span>'
+            f'<button class="fav" data-n="{esc(it["n"])}" data-zh="{esc(it["zh"])}" '
+            f'data-s="{it["s"]}" data-u="{esc(uses[it["u"]])}" '
+            f'data-p="{esc(" / ".join(plats[p] for p in it["p"]))}" '
+            f'aria-label="收藏" aria-pressed="false">🤍</button></span></div>'
             f'<p class="w">{esc(it["w"])}</p>'
             f'<p class="who">适合：{esc(it["who"])}</p>'
             f'<div class="tags"><span class="fit">适配</span>{tags}{use_tag}{mine}</div>'
@@ -229,6 +244,60 @@ def build():
 </script>
 """
 
+    FAV_SCRIPT = """<script>
+/* v1.45.2：技能收藏。独立键，不混进主站的 gh_favs ——
+   主站「我的」靠 REPOS_MAP 找回项目信息，技能不在里面，混着存只会渲染成空卡片。 */
+(function(){
+  var KEY = "gh_favs_ai", SNAP = "gh_favs_ai_snap";
+  function read(k, f){
+    try{ var v = JSON.parse(localStorage.getItem(k)); return (v === null || v === undefined) ? f : v; }
+    catch(e){ return f; }
+  }
+  var favs = new Set(read(KEY, [])), snap = read(SNAP, {});
+  if(!(snap && typeof snap === "object")) snap = {};
+  function paint(){
+    var bs = document.querySelectorAll(".card .fav");
+    for(var i = 0; i < bs.length; i++){
+      var b = bs[i], on = favs.has(b.dataset.n);
+      b.textContent = on ? "❤️" : "🤍";
+      b.className = on ? "fav on" : "fav";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+    }
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify([...favs]));
+      localStorage.setItem(SNAP, JSON.stringify(snap));
+      return true;
+    }catch(e){
+      alert("收藏没能存到本机：可能是浏览器的隐私模式，或存储空间满了。");
+      return false;
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".card .fav") : null;
+    if(!b) return;
+    var n = b.dataset.n;
+    if(favs.has(n)){ favs.delete(n); delete snap[n]; }
+    else {
+      favs.add(n);
+      snap[n] = { zh: b.dataset.zh, s: +b.dataset.s || 0, u: b.dataset.u || "", p: b.dataset.p || "" };
+    }
+    save(); paint();
+  });
+  window.addEventListener("storage", function(ev){
+    if(ev.key === SNAP || ev.key === KEY){
+      favs = new Set(read(KEY, [])); snap = read(SNAP, {});
+      if(!(snap && typeof snap === "object")) snap = {};
+      paint();
+    }
+  });
+  paint();
+})();
+</script>
+"""
+
     page = (
         '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
@@ -247,6 +316,7 @@ def build():
         f'<header class="site-head"><span class="logo">🧭 {SITE}</span>'
         f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
         + body +
+        "\n" + FAV_SCRIPT +
         "\n" + bp.render_nav("ai") +
         "</body>\n</html>\n"
     )

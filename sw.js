@@ -43,8 +43,9 @@
    版本 v49（v1.38.3）：项目页加服务端渲染的「项目数据」块；172 个项目页补上统计防护。
    版本 v50（v1.39.0）：新增小红书 Red Skill「开源项目选型助手」（四步判断法 + 172 项目目录）。
    版本 v51（v1.40.0）：首页新增「涨星 Top 5」自动板块（数据每天变）。
-   版本 v59（v1.45.0）：新增「AI 技能库」子页 ai/（56 个 skill / 插件 / MCP，按平台 + 用途筛选）。 */
-const CACHE = "gh-cn-v60";
+   版本 v59（v1.45.0）：新增「AI 技能库」子页 ai/（56 个 skill / 插件 / MCP，按平台 + 用途筛选）。
+   版本 v61（v1.45.2）：技能页加收藏（独立存储，不混进项目收藏）；「我的」新增「AI 技能收藏」分组；仓库地址改成带 ↗ 的胶囊。 */
+const CACHE = "gh-cn-v61";
 const ASSETS = ["./", "./index.html", "./data.js", "./qrcode.min.js", "./manifest.json", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.svg", "./icon-maskable-512.png",
   "./list.html", "./updates.json", "./ai/index.html"];
