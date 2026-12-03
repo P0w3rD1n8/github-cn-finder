@@ -1,4 +1,4 @@
-/* Service Worker：stale-while-revalidate + 超时兜底
+﻿/* Service Worker：stale-while-revalidate + 超时兜底
    首页/清单立即从缓存渲染（秒开 + 离线可开），网络更新在后台进行，下次打开即新内容；
    缓存未命中（首次访问）走网络，5 秒超时兜底，避免网络卡死时白等。
    版本 v10（v1.21.2）：install 改为逐个容错缓存（addAll 任一资源失败会让整个 SW 不激活，
@@ -44,8 +44,9 @@
    版本 v50（v1.39.0）：新增小红书 Red Skill「开源项目选型助手」（四步判断法 + 172 项目目录）。
    版本 v51（v1.40.0）：首页新增「涨星 Top 5」自动板块（数据每天变）。
    版本 v59（v1.45.0）：新增「AI 技能库」子页 ai/（56 个 skill / 插件 / MCP，按平台 + 用途筛选）。
-   版本 v61（v1.45.2）：技能页加收藏（独立存储，不混进项目收藏）；「我的」新增「AI 技能收藏」分组；仓库地址改成带 ↗ 的胶囊。 */
-const CACHE = "gh-cn-v61";
+   版本 v61（v1.45.2）：技能页加收藏（独立存储，不混进项目收藏）；「我的」新增「AI 技能收藏」分组；仓库地址改成带 ↗ 的胶囊。
+   版本 v62（v1.45.3）：收藏加写保护（读不出来不写、写完读回核对、坏值先备份）；技能收藏可导出 / 收藏码（GCA1）。 */
+const CACHE = "gh-cn-v62";
 const ASSETS = ["./", "./index.html", "./data.js", "./qrcode.min.js", "./manifest.json", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.svg", "./icon-maskable-512.png",
   "./list.html", "./updates.json", "./ai/index.html"];

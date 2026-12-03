@@ -230,53 +230,77 @@ footer a{color:var(--accent);text-decoration:none}
 </script>
 
 <script>
-/* v1.45.2：技能收藏。独立键，不混进主站的 gh_favs ——
-   主站「我的」靠 REPOS_MAP 找回项目信息，技能不在里面，混着存只会渲染成空卡片。 */
+/* v1.45.2 技能收藏；v1.45.3 加写保护 —— 11-30 那次收藏被清空的教训：
+   读不出来的时候绝不写。宁可这次点不动，也不覆盖还存在的收藏。 */
 (function(){
   var KEY = "gh_favs_ai", SNAP = "gh_favs_ai_snap";
-  function read(k, f){
-    try{ var v = JSON.parse(localStorage.getItem(k)); return (v === null || v === undefined) ? f : v; }
-    catch(e){ return f; }
+  var corrupt = false, warned = false;
+  function backup(k){
+    try{ var raw = localStorage.getItem(k); if(raw) localStorage.setItem(k + "_bak_" + Date.now(), raw); }catch(e){}
   }
-  var favs = new Set(read(KEY, [])), snap = read(SNAP, {});
-  if(!(snap && typeof snap === "object")) snap = {};
+  function load(){
+    var st = { names: new Set(), snap: {} };
+    var rawF = null, rawS = null;
+    try{ rawF = localStorage.getItem(KEY); rawS = localStorage.getItem(SNAP); }
+    catch(e){ corrupt = true; return st; }
+    if(rawF){
+      try{
+        var v = JSON.parse(rawF);
+        if(Array.isArray(v)) st.names = new Set(v.filter(function(x){ return typeof x === "string"; }));
+        else { corrupt = true; backup(KEY); }
+      }catch(e){ corrupt = true; backup(KEY); }
+    }
+    if(rawS){
+      try{
+        var o = JSON.parse(rawS);
+        if(o && typeof o === "object" && !Array.isArray(o)) st.snap = o;
+        else { corrupt = true; backup(SNAP); }
+      }catch(e){ corrupt = true; backup(SNAP); }
+    }
+    return st;
+  }
+  function write(k, val){
+    var raw = JSON.stringify(val);
+    try{ localStorage.setItem(k, raw); return localStorage.getItem(k) === raw; }
+    catch(e){ return false; }
+  }
+  var state = load();
   function paint(){
     var bs = document.querySelectorAll(".card .fav");
     for(var i = 0; i < bs.length; i++){
-      var b = bs[i], on = favs.has(b.dataset.n);
+      var b = bs[i], on = state.names.has(b.dataset.n);
       b.textContent = on ? "❤️" : "🤍";
       b.className = on ? "fav on" : "fav";
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
     }
   }
-  function save(){
-    try{
-      localStorage.setItem(KEY, JSON.stringify([...favs]));
-      localStorage.setItem(SNAP, JSON.stringify(snap));
-      return true;
-    }catch(e){
-      alert("收藏没能存到本机：可能是浏览器的隐私模式，或存储空间满了。");
-      return false;
-    }
-  }
   document.addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest(".card .fav") : null;
     if(!b) return;
     var n = b.dataset.n;
-    if(favs.has(n)){ favs.delete(n); delete snap[n]; }
+    // 每次点击都重读一遍：别的标签页改过之后，不能用旧数据覆盖
+    var st = load();
+    if(st.names.has(n)){ st.names.delete(n); delete st.snap[n]; }
     else {
-      favs.add(n);
-      snap[n] = { zh: b.dataset.zh, s: +b.dataset.s || 0, u: b.dataset.u || "", p: b.dataset.p || "" };
+      st.names.add(n);
+      st.snap[n] = { zh: b.dataset.zh, s: +b.dataset.s || 0, u: b.dataset.u || "", p: b.dataset.p || "" };
     }
-    save(); paint();
+    var okS = write(SNAP, st.snap);
+    var okF = write(KEY, Array.from(st.names));
+    if(!okF || !okS){
+      alert("收藏没能存到本机（隐私模式或存储已满）。这次点击没有生效，原有收藏没动。");
+      state = load(); paint();
+      return;
+    }
+    if(corrupt && !warned){
+      warned = true;
+      alert("本机原有的技能收藏数据有损坏，已备份到 localStorage 的 *_bak_ 键。显示或保存可能不全，建议到「我的」页核对一下。");
+    }
+    state = st; paint();
   });
   window.addEventListener("storage", function(ev){
-    if(ev.key === SNAP || ev.key === KEY){
-      favs = new Set(read(KEY, [])); snap = read(SNAP, {});
-      if(!(snap && typeof snap === "object")) snap = {};
-      paint();
-    }
+    if(ev.key === SNAP || ev.key === KEY){ corrupt = false; state = load(); paint(); }
   });
   paint();
 })();

@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.45.2";
+window.GH_VER = "v1.45.3";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -855,9 +855,15 @@ try{
 }catch(e){ favSnap = {}; }
 let favWriteWarned = false;
 function saveFavs(){
+  const rawF = JSON.stringify([...favs]);
+  const rawS = JSON.stringify(favSnap);
   try{
-    localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
-    localStorage.setItem(SNAP_KEY, JSON.stringify(favSnap));
+    localStorage.setItem(FAV_KEY, rawF);
+    localStorage.setItem(SNAP_KEY, rawS);
+    // v1.45.3：写完读回来核对。以前只看 setItem 没抛错，写成功一半也算成功
+    if(localStorage.getItem(FAV_KEY) !== rawF || localStorage.getItem(SNAP_KEY) !== rawS){
+      throw new Error("readback mismatch");
+    }
     return true;
   }catch(e){
     if(!favWriteWarned){
@@ -871,11 +877,19 @@ function saveFavs(){
 /* v1.45.2：AI 技能收藏 —— 技能页 ai/ 存，这里用快照渲染
    为什么不并进 gh_favs：技能不在 REPOS_MAP 里，混着存 cardHTML 渲染成空卡片 */
 const AI_FAV_KEY = "gh_favs_ai", AI_SNAP_KEY = "gh_favs_ai_snap";
-function readAiSnap(){
+function readAiSnap(strict){
   try{
-    const o = readFavJSON(AI_SNAP_KEY, {});
-    return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
-  }catch(e){ return {}; }
+    const raw = localStorage.getItem(AI_SNAP_KEY);
+    if(!raw) return {};
+    const o = JSON.parse(raw);
+    if(!(o && typeof o === "object") || Array.isArray(o)) return strict ? null : {};
+    return o;
+  }catch(e){
+    if(strict) return null;
+    // 坏值先备份再重建（同 v1.42.0 对项目收藏的处理）
+    try{ const raw = localStorage.getItem(AI_SNAP_KEY); if(raw) localStorage.setItem(AI_SNAP_KEY + "_bak_" + Date.now(), raw); }catch(_){}
+    return {};
+  }
 }
 function renderAiFavs(){
   const box = $("#aiFavBox");
@@ -895,12 +909,20 @@ function renderAiFavs(){
     + `</div>`;
   box.querySelectorAll(".ai-fav-x").forEach(b=>{
     b.addEventListener("click", ()=>{
-      const o = readAiSnap();
-      delete o[b.getAttribute("data-n")];
+      const n = b.getAttribute("data-n");
+      // v1.45.3：读不出来就什么都不写 —— 宁可这次删不掉，也不能把整份收藏覆盖成空
+      const o = readAiSnap(true);
+      if(!o){ alert("本机的技能收藏读不出来（数据可能损坏），为避免覆盖，这次没有改动。"); return; }
+      if(!(n in o)) return;
+      delete o[n];
+      const rawS = JSON.stringify(o), rawF = JSON.stringify(Object.keys(o));
       try{
-        localStorage.setItem(AI_SNAP_KEY, JSON.stringify(o));
-        localStorage.setItem(AI_FAV_KEY, JSON.stringify(Object.keys(o)));
-      }catch(e){}
+        localStorage.setItem(AI_SNAP_KEY, rawS);
+        localStorage.setItem(AI_FAV_KEY, rawF);
+        if(localStorage.getItem(AI_SNAP_KEY) !== rawS || localStorage.getItem(AI_FAV_KEY) !== rawF){
+          throw new Error("readback mismatch");
+        }
+      }catch(e){ alert("没能保存到本机（隐私模式或存储已满），这次没有改动。"); }
       renderFavs();
     });
   });
@@ -2088,12 +2110,16 @@ function renderFavs(){
 /* 我的页导出/导入（v1.19）：收藏存 localStorage，换设备会丢；导出 JSON 可备份，导入可恢复 */
 $("#exportFavBtn").addEventListener("click", ()=>{
   const btn = $("#exportFavBtn");
-  if(!favs.size){
+  const aiAll = readAiSnap();
+  const aiNames = Object.keys(aiAll);
+  if(!favs.size && !aiNames.length){
     btn.textContent = "🤍 还没有收藏";
     setTimeout(()=>{ btn.textContent = "📤 导出"; }, 1500);
     return;
   }
-  const data = { app:"github-cn-finder", type:"favorites", version:1, exported:new Date().toISOString(), favs:[...favs], snap:favSnap };
+  // v1.45.3：技能收藏一起导出，否则换设备 / 换浏览器就只剩项目那一半
+  const data = { app:"github-cn-finder", type:"favorites", version:2, exported:new Date().toISOString(),
+    favs:[...favs], snap:favSnap, ai:{ favs:aiNames, snap:aiAll } };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -2123,42 +2149,64 @@ $("#importFavBtn").addEventListener("click", ()=>{
 function parseFavsInput(text){
   const s = String(text || "").trim();
   if(!s) return null;
-  // 1) 收藏码：GCF1:<base64url>（允许夹在一段可读文字里，取匹配到的那一段）
-  const gi = s.indexOf("GCF1:");
-  if(gi >= 0){
-    const hit = s.slice(gi).match(/GCF1:[A-Za-z0-9_-]+/);
-    if(hit){
-      try{
-        let b = hit[0].slice(5).replace(/-/g, "+").replace(/_/g, "/");
-        while(b.length % 4) b += "=";
-        const raw = decodeURIComponent(escape(atob(b)));
-        const names = raw.split(",").map(x=>x.trim()).filter(Boolean);
-        if(names.length) return { names, snap:{} };
-      }catch(e){}
-    }
+  const out = { names: [], snap: {}, aiNames: [], aiSnap: {} };
+  const un64 = (b64)=>{
+    let b = b64.replace(/-/g, "+").replace(/_/g, "/");
+    while(b.length % 4) b += "=";
+    return decodeURIComponent(escape(atob(b)));
+  };
+  // 1) 收藏码：GCF1:<base64url>（项目）、GCA1:<base64url>（技能，v1.45.3）
+  //    允许夹在一段可读文字里，各取匹配到的那一段；两个码可以同时存在
+  const gcf = s.match(/GCF1:[A-Za-z0-9_-]+/);
+  if(gcf){
+    try{ out.names = un64(gcf[0].slice(5)).split(",").map(x=>x.trim()).filter(Boolean); }catch(e){}
   }
+  const gca = s.match(/GCA1:[A-Za-z0-9_-]+/);
+  if(gca){
+    try{
+      const arr = JSON.parse(un64(gca[0].slice(5)));
+      if(Array.isArray(arr)) arr.forEach(it=>{
+        const n = (it && typeof it === "object") ? it.n : it;
+        if(typeof n !== "string" || !n.trim()) return;
+        const name = n.trim();
+        out.aiNames.push(name);
+        out.aiSnap[name] = { zh: it.zh || "", u: it.u || "", s: +it.s || 0 };
+      });
+    }catch(e){}
+  }
+  if(out.names.length || out.aiNames.length) return out;
   // 2) JSON（导出文件内容）
   if(s.charAt(0) === "{" || s.charAt(0) === "["){
     try{
       const data = JSON.parse(s);
       const arr = Array.isArray(data) ? data : (data && Array.isArray(data.favs) ? data.favs : null);
-      if(!arr) return null;
-      const names = arr.map(x=> typeof x === "string" ? x.trim() : (x && x.n ? x.n : "")).filter(Boolean);
-      return { names, snap:(data && data.snap) || {} };
+      const ai = (data && data.ai && Array.isArray(data.ai.favs)) ? data.ai : null;
+      if(!arr && !ai) return null;
+      out.names = (arr || []).map(x=> typeof x === "string" ? x.trim() : (x && x.n ? x.n : "")).filter(Boolean);
+      out.snap = (data && data.snap) || {};
+      if(ai){
+        out.aiNames = ai.favs.filter(x=>typeof x === "string" && x.trim());
+        out.aiSnap = (ai.snap && typeof ai.snap === "object") ? ai.snap : {};
+        out.aiNames.forEach(n=>{ if(!out.aiSnap[n]) out.aiSnap[n] = {}; });
+      }
+      return out;
     }catch(e){ return null; }
   }
   // 3) 任意文本里抓 owner/repo（复制清单、聊天记录都行；先把 GitHub 链接的前缀去掉，免得抓成 github.com/owner）
   const cleaned = s.replace(/https?:\/\/(?:www\.)?github\.com\//gi, "").replace(/github\.com\//gi, "");
   const m = cleaned.match(/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/g);
-  return m && m.length ? { names:m, snap:{} } : null;
+  if(!m || !m.length) return null;
+  out.names = m;
+  return out;
 }
 function importFavsText(text, btn){
   const done = (ok, msg)=>{ if(!btn) return; btn.textContent = ok?msg:msg; setTimeout(()=>{ btn.textContent = "📥 导入"; }, 2600); };
   if(!text || !text.trim()){ done(false,"❌ 内容为空"); return; }
   const parsed = parseFavsInput(text);
-  if(!parsed || !parsed.names.length){ done(false,"❌ 认不出收藏码/JSON"); return; }
+  if(!parsed){ done(false,"❌ 认不出收藏码/JSON"); return; }
   const names = parsed.names.filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
-  if(!names.length){ done(false,"❌ 收藏格式不对（应为 owner/repo）"); return; }
+  const aiIn = (parsed.aiNames || []).filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
+  if(!names.length && !aiIn.length){ done(false,"❌ 收藏格式不对（应为 owner/repo）"); return; }
   const added = [];
   names.forEach(n=>{
     if(!favs.has(n)){
@@ -2168,22 +2216,55 @@ function importFavsText(text, btn){
     }
   });
   saveFavs();
+  // 技能收藏：同样只合并不覆盖；读不出来就不写，免得把本机那份盖掉
+  let aiAdded = 0;
+  if(aiIn.length){
+    const cur = readAiSnap(true);
+    if(cur === null){
+      done(false, "⚠️ 技能收藏读不出来，未改动");
+      renderFavs();
+      return;
+    }
+    aiIn.forEach(n=>{
+      if(!cur[n]){ cur[n] = parsed.aiSnap[n] || {}; aiAdded++; }
+    });
+    const rawS = JSON.stringify(cur), rawF = JSON.stringify(Object.keys(cur));
+    try{
+      localStorage.setItem(AI_SNAP_KEY, rawS);
+      localStorage.setItem(AI_FAV_KEY, rawF);
+      if(localStorage.getItem(AI_SNAP_KEY) !== rawS) throw new Error("readback");
+    }catch(e){ alert("技能收藏没能存到本机（隐私模式或存储已满）。"); }
+  }
   renderFavs();
-  done(true, added.length ? `✅ 导入 ${added.length} 个（跳过 ${names.length-added.length} 个已有）` : "ℹ️ 全部已存在，无新增");
+  const bits = [];
+  if(added.length) bits.push(`项目 ${added.length} 个`);
+  if(aiAdded) bits.push(`技能 ${aiAdded} 个`);
+  done(true, bits.length ? `✅ 导入${bits.join(" / ")}` : "ℹ️ 全部已存在，无新增");
 }
 /* 收藏码：GCF1:<base64url>，一行纯文本，微信发给自己 / 备忘录都行，不依赖能打开网站（v1.43.0） */
 $("#codeFavBtn").addEventListener("click", ()=>{
   const btn = $("#codeFavBtn");
   const reset = ()=>{ btn.textContent = "📋 收藏码"; };
-  if(!favs.size){ btn.textContent = "🤍 还没有收藏"; setTimeout(reset, 1500); return; }
-  let code = "";
+  const aiAll = readAiSnap();
+  const aiNames = Object.keys(aiAll);
+  if(!favs.size && !aiNames.length){ btn.textContent = "🤍 还没有收藏"; setTimeout(reset, 1500); return; }
+  const b64url = (str)=> btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  let code = "", aiCode = "";
   try{
-    const b64 = btoa(unescape(encodeURIComponent([...favs].join(","))));
-    code = "GCF1:" + b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    if(favs.size) code = "GCF1:" + b64url([...favs].join(","));
+    // v1.45.3：技能收藏也有码（GCA1，带中文名/用途/星数），否则换设备就顺手丢了
+    if(aiNames.length){
+      aiCode = "GCA1:" + b64url(JSON.stringify(aiNames.map(n=>({
+        n: n,
+        zh: (aiAll[n] && aiAll[n].zh) || "",
+        u: (aiAll[n] && aiAll[n].u) || "",
+        s: (aiAll[n] && aiAll[n].s) || 0
+      }))));
+    }
   }catch(e){ alert("生成收藏码失败，请改用「导出」"); return; }
   // ≤30 个：给「人看得懂 + 机器能认」的一段文字；更多只给收藏码（微信长文本容易被折叠）
-  let payload = code;
-  if(favs.size <= 30){
+  let payload = code || aiCode;
+  if(favs.size && favs.size <= 30){
     const lines = [...favs].map((name, i)=>{
       const r = REPOS_MAP.get(name) || favSnap[name];
       const zh = (r && typeof repoZh === "function" && repoZh(name)) ? repoZh(name) : name.split("/")[1];
@@ -2192,6 +2273,14 @@ $("#codeFavBtn").addEventListener("click", ()=>{
     payload = "GitHub 中文发现器 · 我的收藏（" + favs.size + " 个）\n" +
       lines.join("\n") +
       "\n\n换设备：打开网站 → 我的收藏 → 导入 → 粘贴整段文字。\n收藏码：" + code;
+  }else if(aiNames.length){
+    payload = "GitHub 中文发现器 · AI 技能收藏（" + aiNames.length + " 个）\n" +
+      aiNames.map(n=>"- " + ((aiAll[n] && aiAll[n].zh) || n)).join("\n") +
+      "\n\n换设备：打开网站 → 我的收藏 → 导入 → 粘贴整段文字。";
+  }
+  if(aiCode){
+    payload += (payload.indexOf("技能码") < 0 ? "\n" : "\n") +
+      (favs.size ? "AI 技能收藏（" + aiNames.length + " 个）技能码：" : "技能码：") + aiCode;
   }
   const fallback = ()=>{ prompt("复制下面这段（发给自己的微信/备忘录，另一台设备导入时粘贴整段）：", payload); };
   if(navigator.clipboard && navigator.clipboard.writeText){
