@@ -38,7 +38,11 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `collections.json` | **人工策展数据**：专题合辑的标题/简介/项目清单，改这里增删合辑 |
 | `c/` `weekly/` `feed.xml` | 自动产物（合辑页 / 周刊页 / RSS），不要手改 |
 | `build_og.py` | **v1.27.0 新增**：用 Pillow 生成每个项目的 1200×630 分享封面（`og/<owner>-<repo>.png`），CI 里先装 pillow + fonts-noto-cjk 再跑 |
-| `og/` | 自动产物：162 张分享封面（约 8MB）；**不加 star 数**，否则每小时都要重生成 |
+| `og/` | 自动产物：分享封面（1200×630 PNG）。2026-12-03 实测 173 张（183 个项目里还有 10 个没生成，下次跑 `build_og.py` 补）；**不加 star 数**，否则每小时都要重生成 |
+| `build_social.py` | 生成小红书竖版图（1080×1440，3:4），默认读 `annual.json`，可用 `--config` 换数据、`--out` 指定目录。**出图后要人工核对尺寸**（曾出现过导出比例不对） |
+| `build_weekly_card.py` | 每周一张「涨星榜」分享图，数据来自 `weekly.json` 两期快照，随周刊自动出（图片能转发，链接不能） |
+| `build_gitee_readme.py` | 生成 Gitee 仓库用的 README 目录页：百度不收录 github.io 但收录 gitee.com，在 Gitee 放一份中文目录等于蹭被收录的域名 |
+| `build_xhs_skill.py` | 生成小红书 Red Skill 的项目目录（`content/xhs-skill/references/catalog.md`）并打包 `content/xhs-skill.zip`，供「开源项目选型助手」上传 |
 | `build_timeline.py` | 读 data.js 的 git 历史，比对前后 REPOS 名单，生成 `timeline/`（新增/下架/改名）。**CI 必须 `fetch-depth: 0`**，否则只有 1 个提交、页面为空。v1.45.1 起同时并入 `timeline-notes.json` 的人工条目 |
 | `timeline-notes.json` | **v1.45.1 新增 · 人工维护**：功能更新记录（页面/交互的改动），按 `{日期: [{t,d}]}` 写，重建时自动并进时间线与 `updates.json`。只认 `data.js` 差异的算法推不出「改了导航」这类事，必须人工补 |
 | `timeline/` | 自动产物：更新记录页（按日期倒序，同一天先排功能更新、再排收录变更） |
@@ -63,6 +67,8 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `docs_summary.json` | README 摘要缓存（AI 文档摘要用） |
 | `validate-data.js` | 数据校验脚本（CI 用） |
 | `verify_sync.py` | **三方一致性核验工具**（本地工作区 ↔ 远端 main ↔ 线上 Pages）：行尾归一化比对、版本三件套、数据表死键/重复键/大小写错配、p 页状态码。用法见 §4 末尾 |
+| `verify_browser.py` | 浏览器级验收（Playwright + 本机 Edge）：首屏卡片数、分页、分类过滤、搜索空态、375px 视口、控制台无报错；`--local` 验本地，不带参数验线上。期望值从 `data.js` 实时算，不写死 |
+| `GitHub中文发现器-v*.zip` / `开源项目速查-v*.zip` | 两个小红书小工具的上传产物，由 `scripts/build_minitool.py` 生成（审计 PASS 才有），**上传仍要人工** |
 | `.github/workflows/data-update.yml` | 名义每小时第 15 分钟跑 fetch-data.py 并提交 repos.json；**实测被 Actions 限流，实际间隔 4.9~11.4 小时**（2026-11-15~16 六次运行），所以页面文案不再承诺「每小时」 |
 | `.github/workflows/build-pages.yml` | 生成静态页 + 提交（CI 侧） |
 | `.github/workflows/validate.yml` | 数据格式校验 |
@@ -78,8 +84,8 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
    - `REPO_ZH` 加：`"owner/repo":"中文名"`。
    - `DETAIL` 加四段式详情，**段名必须逐字是**：`🎯应用场景：…` `✨主要功能：…` `💻适用平台：…` `🛠怎么用起来：…`（validate 逐个 `includes` 检查，缺一段即失败）。
    - `USAGE` 加**人群标签数组，不是句子**：`"owner/repo":["程序员","普通用户"]`。合法值只有 `USAGES` 那 9 个：`全部 / 程序员 / 学编程 / 自媒体创作者 / 普通用户 / 游戏玩家 / 设计师 / 视频剪辑 / 自托管/运维`。
-   分类从 `CATS` 里选，仅以下 10 个：`全部 / AI 人工智能 / 实用工具 / 开发者工具 / 影音与直播 / 手机 App / 学编程 / 游戏娱乐 / 网页界面 / 后台服务`（不在 CATS 的分类会被 validate-data.js 判失败）。
-3. 本地跑 `python fetch-data.py`（读 data.js → 抓真实数据 → 写 repos.json；注意清代理 + openssl，见 §5.1；本机无系统 python，用 DSH 内置，见 §5.4）。
+   分类从 `CATS` 里选，**现在是 14 个**（2026-11-30 从 10 个细分来的）：`全部 / AI 对话与写作 / AI 生成与图像 / AI 模型与框架 / 开发者工具 / 网页界面 / 后台服务 / 文件与系统 / 办公与效率 / 网络与下载 / 安全与隐私 / 影音与直播 / 手机 App / 游戏娱乐 / 学编程`（`全部` 不是真分类）。不在 `CATS` 里的分类会被 validate-data.js 判失败。**别再用旧的「AI 人工智能 / 实用工具」**——那套已经在 11-30 拆掉了。
+3. 本地跑 `python fetch-data.py`（读 data.js → 抓真实数据 → 写 repos.json；注意清代理 + openssl，见 §5.1；python 用 PATH 上那个或 DSH 内置的，见 §5.4）。
 4. 跑 `python build_pages.py`（生成新 p 页 + list.html + sitemap.xml）。
 5. 按 §4 发版上线。
 
@@ -100,10 +106,10 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 
 1. **三处版本号同步**（必须同时改）：
    - `index.html`：`window.GH_VER = "v1.x.y";`
-   - `sw.js`：`const CACHE = "gh-cn-vXX";`（每次 +1，当前 v16 → v17）
+   - `sw.js`：`const CACHE = "gh-cn-vXX";`（每次 +1，**当前 v62**）
    - `README.md`：当前版本 + 版本历史顶部加一条
-2. **重新生成产物**：fetch-data.py → build_og.py → build_pages.py → build_extra.py → build_timeline.py（repos.json / og/ / p/ / list.html / sitemap.xml / c/ / weekly/ / feed.xml / timeline/ 全重建；data.js 是人工源不动）。
-3. **本地验证**：跑 `verify_browser.py --local`（Playwright + Edge，13 项浏览器级断言：首屏 24 卡、分页条、第 7 页 8 卡、AI 分类 23 个、搜索空态、搜索命中、静态页、无报错、375px 手机端）。**注意**：Playwright 需要命名管道和 TEMP 写权限，DSH 默认沙箱会报 `WinError 5`，必须用完整权限运行（见 §5.4）。
+2. **重新生成产物**（顺序别乱）：`fetch-data.py` → `build_og.py` → `build_pages.py` → `build_ai.py`（只改了 ai.json 才需要）→ `build_extra.py`（**必须最后重建 sitemap**）→ `build_annual.py` → `build_timeline.py`（生成 `timeline/` + `updates.json`，会并入 `timeline-notes.json`）。data.js / ai.json / timeline-notes.json 是人工源，不动。
+3. **本地验证**：跑 `verify_browser.py --local`（Playwright + Edge；期望值从 `data.js` 实时算，**别背数字**）+ 发版涉及收藏时跑 `.shots/verify9.py`。**注意**：Playwright 需要命名管道和 TEMP 写权限，DSH 默认沙箱会报 `WinError 5`，必须用完整权限运行（见 §5.4）。
 4. **上线推送**：
    - 常规路径：git commit + push（**清代理 + `-c http.sslBackend=openssl` + `credential.helper=` + token 走 URL**，见 §5.1）。
    - 等约 90 秒 CDN 生效，再跑一次线上核验脚本（改 url 为线上地址）。
