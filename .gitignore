@@ -9,6 +9,7 @@ __pycache__/
 *.pyc
 _c.txt
 _shots/
+.shots/
 .pylibs/
 .tmp-pip/
 .tmp-pw/

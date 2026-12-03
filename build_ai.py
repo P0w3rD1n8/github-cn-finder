@@ -28,7 +28,11 @@ SRC = {
 }
 
 AI_CSS = """
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+/* v1.45.1：顶栏定高 48px —— 吸顶的筛选条要正好贴在这条线下面，
+   否则 top:0 会让筛选条钻到顶栏底下，只露出半行（用户反馈「贴边线」）。 */
+:root{--head:48px}
+.site-head{height:var(--head);padding:0 16px;box-sizing:border-box}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 24px}
 .nav2{display:flex;gap:16px;font-size:13px;padding:14px 0 0}
 .nav2 a{color:var(--accent);text-decoration:none}
 h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
@@ -38,8 +42,8 @@ h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
 .lead b{color:var(--text)}
 h2.sec{font-size:15px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
 h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
-.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;
-  border-bottom:1px solid var(--border);margin-bottom:6px}
+.filters{position:sticky;top:var(--head);z-index:5;background:var(--bg);
+  padding:12px 0 14px;box-shadow:0 8px 12px -8px rgba(0,0,0,.65);margin-bottom:2px}
 .frow{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
 .frow .lab{font-size:12px;color:var(--text2);line-height:26px;width:34px;flex:none}
 .chip{font-size:12px;padding:4px 11px;border-radius:14px;border:1px solid var(--border);
@@ -243,7 +247,8 @@ def build():
         f'<header class="site-head"><span class="logo">🧭 {SITE}</span>'
         f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
         + body +
-        "\n</body>\n</html>\n"
+        "\n" + bp.render_nav("ai") +
+        "</body>\n</html>\n"
     )
 
     os.makedirs(OUT_DIR, exist_ok=True)

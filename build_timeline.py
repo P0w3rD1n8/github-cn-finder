@@ -2,8 +2,11 @@
 # -*- coding: utf-8 -*-
 """build_timeline.py — 收录时间线（更新记录页）
 
-数据来源：git 历史里每次 data.js 的变更，对比前后 REPOS 名单，得出「哪天新增/下架了哪些」。
-输出：timeline/index.html
+数据来源：
+  1. git 历史里每次 data.js 的变更，对比前后 REPOS 名单，得出「哪天新增/下架了哪些」
+  2. timeline-notes.json：人工补的功能更新（改了页面/交互但没动 data.js 的那些，
+     比如新增 ai/ 子页、收藏码、深色模式）—— 自动推导不出来，只能手写
+输出：timeline/index.html + updates.json
 用法：python build_timeline.py
 注意：CI 里 checkout 需要 fetch-depth: 0，否则只有 1 个提交、时间线为空。
 """
@@ -19,6 +22,7 @@ import build_pages as bp  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT, "timeline")
+NOTES_FILE = os.path.join(ROOT, "timeline-notes.json")
 
 EXTRA_CSS = """
 .tl-intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
@@ -33,6 +37,13 @@ EXTRA_CSS = """
 .tl-tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px}
 .tl-tag.add{background:rgba(63,185,80,.14);color:#3fb950;border:1px solid rgba(63,185,80,.35)}
 .tl-tag.del{background:rgba(248,81,73,.14);color:#f85149;border:1px solid rgba(248,81,73,.35)}
+.tl-tag.feat{background:rgba(163,113,247,.14);color:#a371f7;border:1px solid rgba(163,113,247,.35)}
+/* v1.45.1：功能更新块（人工补的那部分） */
+.tl-ev.note{border-left:3px solid #a371f7}
+.tl-notes{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text)}
+.tl-notes li{margin:3px 0}
+.tl-notes b{color:var(--text);font-weight:600}
+.tl-notes span{color:var(--text2)}
 """
 
 
@@ -115,7 +126,19 @@ def esc(s):
     return html_mod.escape(str(s), quote=True)
 
 
-def main():
+def load_notes():
+    """人工补的功能更新：{"2026-12-02":[{"t":"标题","d":"说明"}]}，没写就是空。"""
+    if not os.path.exists(NOTES_FILE):
+        return {}
+    try:
+        d = json.load(open(NOTES_FILE, encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001  写坏了不该拖垮整个页面
+        print(f"⚠️ timeline-notes.json 读不动，跳过：{e}")
+        return {}
+    return {k: v for k, v in d.items() if isinstance(v, list) and v}
+
+
+def build():
     data = bp.load_data()
     zh = data["repo_zh"]
     star = {r["n"]: r.get("s", 0) for r in data["repos"]}
@@ -128,15 +151,21 @@ def main():
     by_date = {}
     for ev in events:
         by_date.setdefault(ev["date"], []).append(ev)
+    notes = load_notes()
+    for date in notes:
+        by_date.setdefault(date, [])
 
     parts = []
     total_added = sum(len(e["added"]) for e in events)
     for date in sorted(by_date, reverse=True):
         evs = by_date[date]
+        day_notes = notes.get(date, [])
         add_n = sum(len(e["added"]) for e in evs)
         del_n = sum(len(e["removed"]) for e in evs)
         ren_n = sum(len(e["renames"]) for e in evs)
         chips = []
+        if day_notes:
+            chips.append(f'<span class="tl-tag feat">更新 {len(day_notes)}</span>')
         if add_n:
             chips.append(f'<span class="tl-tag add">新增 {add_n}</span>')
         if del_n:
@@ -145,6 +174,15 @@ def main():
             chips.append(f'<span class="tl-tag">改名 {ren_n}</span>')
         parts.append(f'<div class="tl-day"><div class="tl-date">{esc(date)}'
                      f'<span class="cnt">{"".join(chips)}</span></div>')
+        if day_notes:
+            lis = []
+            for n in day_notes:
+                t = esc(n.get("t", ""))
+                d = n.get("d", "")
+                tail = f'<span>：{esc(d)}</span>' if d else ""
+                lis.append(f"<li><b>{t}</b>{tail}</li>")
+            parts.append('<div class="tl-ev note"><div class="tl-sub">功能更新（页面 / 交互）</div>'
+                         f'<ul class="tl-notes">{"".join(lis)}</ul></div>')
         for ev in evs:
             bits = [f'<div class="tl-sub">{esc(ev["subject"])}</div>']
             if ev["added"]:
@@ -165,8 +203,9 @@ def main():
 
     body = (
         "<h1>🕒 更新记录</h1>\n"
-        f'<div class="tl-intro">这个站一直在加东西：共 <b>{len(events)}</b> 次内容更新，'
-        f'累计新增 <b>{total_added}</b> 个项目，目前收录 <b>{total}</b> 个。<br>'
+        f'<div class="tl-intro">这个站一直在加东西：收录库改过 <b>{len(events)}</b> 次，'
+        f'累计新增 <b>{total_added}</b> 个项目，目前收录 <b>{total}</b> 个；'
+        f'此外还有 <b>{sum(len(v) for v in notes.values())}</b> 条页面功能更新。<br>'
         f'下面是按日期倒序的全部记录（下架的多为版权风险或低人气项目，改名的是作者换了仓库地址）。</div>\n'
         + "".join(parts)
         + f'<nav class="sub" style="margin-top:24px"><a href="../">回首页</a>'
@@ -175,15 +214,21 @@ def main():
 
     os.makedirs(OUT_DIR, exist_ok=True)
     # 供首页读取的轻量数据（更新状态条 + 最近上新）
+    # notes 单独一个字段：首页只把 events[].added 算进「本周上新」，
+    # 混进去会把「新增 ai 子页」也算成新增项目，数字就假了。
+    all_dates = [e["date"] for e in events] + list(notes)
     upd = {
-        "generated": events[-1]["date"] if events else "",
-        "latest": events[-1]["date"] if events else "",
+        "generated": max(all_dates) if all_dates else "",
+        "latest": max(all_dates) if all_dates else "",
         "total_added": total_added,
         "total_now": total,
         "events": [
             {"date": e["date"], "subject": e["subject"], "added": e["added"],
              "removed": e["removed"], "renames": e["renames"]}
             for e in reversed(events)  # 新的在前
+        ],
+        "notes": [
+            {"date": d, "items": notes[d]} for d in sorted(notes, reverse=True)
         ],
     }
     with open(os.path.join(ROOT, "updates.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -200,12 +245,15 @@ def main():
         f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}\n</style>\n</head>\n<body>\n"
         '<header class="site-head"><span class="logo">🧭 GitHub 中文发现器</span>'
         f'<a class="back" href="{bp.BASE_URL}/">← 返回首页</a></header>\n'
-        f'<main class="container">\n{body}\n</main>\n</body>\n</html>\n'
+        f'<main class="container">\n{body}\n</main>\n'
+        + bp.render_nav("update") +
+        "</body>\n</html>\n"
     )
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
-    print(f"✅ 更新记录：{len(events)} 次更新 / 累计新增 {total_added} / 当前 {total} 个项目")
+    print(f"✅ 更新记录：{len(events)} 次收录变更 / 累计新增 {total_added} / 当前 {total} 个项目 / "
+          f"功能更新 {sum(len(v) for v in notes.values())} 条")
 
 
 if __name__ == "__main__":
-    main()
+    build()

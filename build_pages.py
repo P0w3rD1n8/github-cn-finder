@@ -90,6 +90,53 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 """
 
 
+# ---------------------------------------------------------------------------
+# v1.45.1：底部导航（发现 / 榜单 / 技能 / 我的 / 更新）
+# 首页的导航写在 index.html 里（要切本地页面，是 JS 事件）；子页是独立静态页，
+# 只能靠链接跳回首页再切 tab，所以「榜单 / 我的」走首页的 ?tab= 参数。
+# 单列出来而不是塞进 PAGE_CSS：p/ 下的项目页不需要这条导航，塞进去只是白占字节。
+# ---------------------------------------------------------------------------
+NAV_CSS = """\
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:520px;margin:0 auto;
+  background:var(--nav,rgba(13,17,23,.92));border-top:1px solid var(--border);display:flex;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tabbar .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 0 5px;font-size:11px;line-height:1.25;color:var(--text2);text-decoration:none;cursor:pointer}
+.tabbar .nav-item:hover{text-decoration:none;color:var(--text)}
+.tabbar .nav-item.active{color:var(--accent)}
+.tabbar .nav-item svg{width:22px;height:22px;fill:currentColor;display:block}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+"""
+
+NAV_ICONS = {
+    "home": '<path d="M8.543 2.295a.75.75 0 0 0-1.086 0l-5.25 5.53a.75.75 0 0 0 .543 1.26h.5v5.165c0 .552.448 1 1 1h3.5v-3.5a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 .75.75v3.5h3.5a1 1 0 0 0 1-1V9.085h.5a.75.75 0 0 0 .543-1.26l-5.25-5.53Z"/>',
+    "rank": '<path d="M2 13V8h2.4v5H2Zm4.8 0V3.5h2.4V13H6.8Zm4.8 0V6h2.4v7h-2.4ZM1 15.6h14v-1.5H1v1.5Z"/>',
+    "ai": '<path d="M8 1.2 9.7 6l4.8 1.7-4.8 1.7L8 14.8 6.3 9.4 1.5 7.7 6.3 6 8 1.2Z"/>',
+    "me": '<path d="M8 1.2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM2 13c0-1.66 1.34-3 3-3h6c1.66 0 3 1.34 3 3v1H2v-1Z"/>',
+    "update": '<path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8.75-4.25v3.69l2.6 2.6-1.06 1.06L7.25 8.1V3.75h1.5Z"/>',
+}
+
+# 顺序与首页 index.html 的 <nav> 一致：发现 榜单 技能 我的 更新
+NAV_ITEMS = [
+    ("home", "发现", "../"),
+    ("rank", "榜单", "../?tab=rank"),
+    ("ai", "技能", "../ai/"),
+    ("me", "我的", "../?tab=me"),
+    ("update", "更新", "../timeline/"),
+]
+
+
+def render_nav(active=""):
+    """返回子页共用的底部导航（含自己的 <style>）。active 取 home/rank/ai/me/update。"""
+    items = []
+    for key, label, href in NAV_ITEMS:
+        cls = "nav-item active" if key == active else "nav-item"
+        icon = NAV_ICONS[key]
+        items.append(f'<a class="{cls}" href="{href}">'
+                     f'<svg viewBox="0 0 16 16">{icon}</svg>{label}</a>')
+    return f"<style>{NAV_CSS}</style>\n<nav class=\"tabbar\">{''.join(items)}</nav>\n"
+
+
 def read_const(text, name):
     """提取 const NAME = ...; 的原始文本（'=' 之后到配平 ';'）"""
     m = re.search(r"\bconst\s+" + re.escape(name) + r"\s*=\s*", text)

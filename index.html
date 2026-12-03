@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.45.0";
+window.GH_VER = "v1.45.1";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -710,14 +710,14 @@ a.nav-item{text-decoration:none;color:inherit}
     <svg viewBox="0 0 16 16"><path d="M2 13V8h2.4v5H2Zm4.8 0V3.5h2.4V13H6.8Zm4.8 0V6h2.4v7h-2.4ZM1 15.6h14v-1.5H1v1.5Z"/></svg>
     榜单
   </div>
-  <div class="nav-item" data-page="me">
-    <svg viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm3-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-9 8c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v1H2v-1Z"/></svg>
-    我的
-  </div>
   <a class="nav-item" href="ai/">
     <svg viewBox="0 0 16 16"><path d="M8 1.2 9.7 6l4.8 1.7-4.8 1.7L8 14.8 6.3 9.4 1.5 7.7 6.3 6 8 1.2Z"/></svg>
     技能
   </a>
+  <div class="nav-item" data-page="me">
+    <svg viewBox="0 0 16 16"><path d="M8 1.2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM2 13c0-1.66 1.34-3 3-3h6c1.66 0 3 1.34 3 3v1H2v-1Z"/></svg>
+    我的
+  </div>
   <a class="nav-item" href="timeline/" rel="noopener" id="navUpdate">
     <svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8.75-4.25v3.69l2.6 2.6-1.06 1.06L7.25 8.1V3.75h1.5Z"/></svg>
     更新<span class="nav-badge" id="navUpdateBadge"></span>
