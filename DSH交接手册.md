@@ -1,10 +1,17 @@
 # 发现器开发交接手册（DSH 接手版）
 
 > 本手册写给 DeepSeek Harness（DSH）及任何接手者：项目全貌、文件职责、日常操作 SOP、上线流程、已知坑与凭据位置。按手册即可独立继续运营「GitHub 中文发现器」。
+>
+> **最近更新：2026-12-03**（v1.45.3：收藏防丢加固、技能页收藏、全站底部导航统一、更新页补录人工条目）。§1 / §2 / §5.11 / §5.13 / §6 / §7 / §8 已按现状校正。**历史版本明细看 README 的「版本历史」**，§6 只保留最新状态与待办，不重复贴旧快照。
 
 ## 0. 项目一句话
 
-GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展示 GitHub 上「值得中文用户知道」的开源项目（精选库模式），主打手机端可读性，附 star 实时回写、页码分页、收藏、分享海报、静态项目页、站点地图。内容运营靠人工精选 + 每小时 GitHub Actions 自动刷新 star 数据。
+GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展示 GitHub 上「值得中文用户知道」的开源项目（精选库模式），主打手机端可读性，附 star 实时回写、页码分页、收藏、分享海报、静态项目页、站点地图。旁边还有两块延伸：
+
+- **`ai/` AI 技能库子页**：63 条 skill / 插件 / MCP，按「装给哪个 AI + 解决什么问题」筛；
+- **两个小红书小工具**：「GitHub中文发现器」（发现器的小工具版，v1.0.5）与「开源项目速查」（速判器，v1.1.6）。
+
+内容运营靠人工精选 + 每小时 GitHub Actions 自动刷新 star 数据。
 
 ## 1. 线上与仓库
 
@@ -12,11 +19,11 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 |---|---|
 | 线上站点 | https://p0w3rd1n8.github.io/github-cn-finder/ |
 | GitHub 仓库 | P0w3rD1n8/github-cn-finder（远端 main 分支） |
-| 本地仓库（ROG） | `C:\work\github-cn-finder`（2026-11-24 从 `C:\Users\power\GitHub中文发现器` 迁入，两台电脑统一此路径） |
-| DSH 工作区 | C:\Users\power\Documents\发现器开发-建议（宣传/视频物料在此） |
-| 当前版本 | **v1.33.1**（2026-11-15 上线，SW 缓存 gh-cn-v33，167 个项目 + 2026 年度精选） |
-| 本地 commit | 与远端同步 = `6a14722`（2026-11-13 v1.32.1 搜索空态修复 + 手册） |
-| 远端 main | `6a14722`（v1.32.1 / SW v31；线上 35 项断言全绿、验收已屏蔽百度统计） |
+| 本地仓库 | `C:\work\github-cn-finder`（两台电脑统一此路径，经极空间 NAS 同步） |
+| DSH 工作区 | 就是这个仓库目录 `C:\work\github-cn-finder`。旧工作区 `D:\发现器开发-建议` 已于 2026-12-02 **永久删除**（回收站也没有），用它的会话全部失效，别再往里写东西 |
+| 当前版本 | **v1.45.3**（2026-12-03 上线，SW 缓存 `gh-cn-v62`；183 个项目 / 14 分类 + 子页 `ai/` AI 技能库 63 条） |
+| 本地 commit | 与远端同步 = `96dacde`（v1.45.3 收藏防丢加固） |
+| 远端 main | `96dacde`；线上 Pages 已核对：`GH_VER = v1.45.3`、`sw` 为 `gh-cn-v62`、收藏码含 `GCA1` |
 
 ## 2. 文件职责一览
 
@@ -26,28 +33,32 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `fetch-data.py` | 数据抓取：读 `data.js` 的 `REPOS` 数组 → 调 GitHub API 抓 star/语言/描述等真实字段 → **写出** `repos.json`。CI 与本地均跑它 |
 | `repos.json` | **自动产物，不要手改**：抓取结果（含 star/fork/hist 快照、`pa` 最近提交日、`ar` 是否归档），前端 fetch 使用；CI 定时刷新并提交（**实际间隔 4.9~11.4 小时，被 Actions 限流**，别再对外说「每小时」） |
 | `weekly.json` | **自动产物**：每周一张全库 star 快照（`{date, stars}`，保留 60 期），由 fetch-data.py 维护，供「周涨星」和周刊页使用 |
-| `build_pages.py` | 静态页生成器：由 data.js 生成 `p/<owner>-<repo>.html`（每个项目一个分享落地页）+ `list.html`（全列表）+ `sitemap.xml` |
+| `build_pages.py` | 静态页生成器：由 data.js 生成 `p/<owner>-<repo>.html`（每个项目一个分享落地页）+ `list.html`（全列表）+ `sitemap.xml`。**v1.45.1 起还导出 `NAV_CSS` / `NAV_ICONS` / `NAV_ITEMS` / `render_nav(active)`**，供各子页输出同一套底部导航 |
 | `build_extra.py` | **v1.26.0 新增**：生成 `c/`（专题合辑）、`weekly/`（每周精选）、`feed.xml`（RSS），并重写 sitemap 把附加页纳入 |
 | `collections.json` | **人工策展数据**：专题合辑的标题/简介/项目清单，改这里增删合辑 |
 | `c/` `weekly/` `feed.xml` | 自动产物（合辑页 / 周刊页 / RSS），不要手改 |
 | `build_og.py` | **v1.27.0 新增**：用 Pillow 生成每个项目的 1200×630 分享封面（`og/<owner>-<repo>.png`），CI 里先装 pillow + fonts-noto-cjk 再跑 |
 | `og/` | 自动产物：162 张分享封面（约 8MB）；**不加 star 数**，否则每小时都要重生成 |
-| `build_timeline.py` | **v1.28.0 新增**：读 data.js 的 git 历史，比对前后 REPOS 名单，生成 `timeline/`（新增/下架/改名）。**CI 必须 `fetch-depth: 0`**，否则只有 1 个提交、页面为空 |
-| `timeline/` | 自动产物：更新记录页（按日期倒序） |
+| `build_timeline.py` | 读 data.js 的 git 历史，比对前后 REPOS 名单，生成 `timeline/`（新增/下架/改名）。**CI 必须 `fetch-depth: 0`**，否则只有 1 个提交、页面为空。v1.45.1 起同时并入 `timeline-notes.json` 的人工条目 |
+| `timeline-notes.json` | **v1.45.1 新增 · 人工维护**：功能更新记录（页面/交互的改动），按 `{日期: [{t,d}]}` 写，重建时自动并进时间线与 `updates.json`。只认 `data.js` 差异的算法推不出「改了导航」这类事，必须人工补 |
+| `timeline/` | 自动产物：更新记录页（按日期倒序，同一天先排功能更新、再排收录变更） |
 | `screenshots/` | PWA 安装预览图（manifest screenshots 引用，手工放进去的静态资源） |
-| `updates.json` | **自动产物**（build_timeline.py 生成）：首页更新状态条与最近上新读它，SW 里走 network-first |
+| `updates.json` | **自动产物**（build_timeline.py 生成）：首页更新状态条与最近上新读它（只用 `events[].added`），SW 里走 network-first；多出来的 `notes` 字段给时间线页自己用 |
+| `minitool/` | 小红书小工具「开源项目速查（速判器）」源码，当前 **v1.1.6** |
+| `minitool-finder/` | 小红书小工具「GitHub中文发现器」源码，当前 **v1.0.5** |
+| `scripts/build_minitool.py` | 小工具构建：读 data.js（REPOS/USAGE/DETAIL/REPO_ZH）+ repos.json → 生成 `tool-data.js` → 打包 zip → 自动跑 `audit_artifact.py`。参数 `--app checker\|finder`、`--version x.y.z`、`--check`。**上传到平台仍需人工** |
 | `indexnow.py` | **v1.33.1**：从 sitemap 取全部 URL 推给 Bing/搜狗（IndexNow 协议，无需账号）；CI 每次构建后自动跑 |
 | `599d85….txt` / `4c57b8….txt` | IndexNow 密钥文件（各 32 位，站根托管，内容即 key 本身） |
 | `annual.json` | **人工策展**：年度精选的年份/标题/分组/每个项目的「为什么选它」，改这里换榜 |
 | `build_annual.py` | 生成 `annual/<year>.html` + `og/annual-<year>.png`；首页顶部横幅指向它 |
 | `annual/` | 自动产物：年度精选页（index.html 自动跳当年） |
 | `ai.json` | **v1.45.0 新增 · 人工策展**：AI 技能库数据（`items` 每条 `{n,zh,w,who,p,u,h,x,s,d,mine,src}`）。**增删技能改这里**，再跑 `build_ai.py` |
-| `build_ai.py` | **v1.45.0 新增**：`ai.json` → `ai/index.html`（含平台/用途筛选、来源徽章、`?u=&p=` 直达）。复用 `build_pages.PAGE_CSS` |
+| `build_ai.py` | **v1.45.0 新增**：`ai.json` → `ai/index.html`（含平台/用途筛选、来源徽章、`?u=&p=` 直达）。复用 `build_pages.PAGE_CSS` 与 `render_nav("ai")`。**v1.45.2 起卡片带收藏心形 + 仓库胶囊链接，收藏逻辑在文件里的 `FAV_SCRIPT`** |
 | `refresh_ai_stars.py` | **v1.45.0 新增**：只刷新 `ai.json` 的 `s`（star）和 `d`（最后提交日），不动人工文字；CI 每小时跑 |
-| `ai/` | 自动产物：AI 技能库子页（`index.html`），不要手改 |
-| `p/` | 183 个静态项目页（v1.45.0 现状） |
+| `ai/` | 自动产物：AI 技能库子页（`index.html`），不要手改。存储键 `gh_favs_ai`（名字）+ `gh_favs_ai_snap`（快照），与主站 `gh_favs` 完全独立 |
+| `p/` | 183 个静态项目页（随收录变动，现 183） |
 | `index.html` | 首页全部前端逻辑：分页、分类、搜索、收藏、海报、主题；版本号在 `window.GH_VER` |
-| `sw.js` | Service Worker，缓存名 `gh-cn-v59`；**每次发版必须升级缓存名**，否则用户端不更新 |
+| `sw.js` | Service Worker，缓存名现为 `gh-cn-v62`；**每次发版必须升级缓存名**，否则用户端不更新 |
 | `README.md` | 对外 README：当前版本 + 版本历史（发版时同步） |
 | `docs_summary.json` | README 摘要缓存（AI 文档摘要用） |
 | `validate-data.js` | 数据校验脚本（CI 用） |
@@ -102,7 +113,7 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 
 **verify_sync.py — HTTP 级三方一致性**
 ```powershell
-$py = "C:\Users\power\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+$py = "D:\dsh-home\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
 $env:PYTHONIOENCODING="utf-8"     # 否则中文/emoji 输出会 GBK 报错
 & $py verify_sync.py              # 默认：本地↔远端 main、线上↔本地、版本、数据表、repos.json
 & $py verify_sync.py --fetch      # 先 git fetch 刷新 origin/main（网络抖时会挂，慎用）
@@ -113,7 +124,7 @@ $env:PYTHONIOENCODING="utf-8"     # 否则中文/emoji 输出会 GBK 报错
 - 判定口径：**CRLF/LF 差异不算问题**（已加 `.gitattributes` 统一 LF，但仍保留归一化兜底）；只报真内容差异。
 - p 页默认不扫：GitHub Pages 链路偶发 20–35s 握手卡顿，全量扫描容易跑成分钟级；`--pages` 有总预算，超时/网络失败的请求单独归类、不计为内容问题。
 - 下架页清单**不再手写**：从 `git log --diff-filter=D -- p/` 自动推算"历史存在、现已删除"的页面，逐个要求 404。
-- `--links` 的探测方式：有 `GH_TOKEN`/`GITHUB_TOKEN` 或 `~/.git-credentials` 时走 API（162 个约 10 秒，直接拿到新 `full_name`）；无 token 退回 HEAD 探测（慢且易受网络影响）。**404 记为问题，改名只记为提示**（改完 REPOS 与四张表才算修完）。
+- `--links` 的探测方式：有 `GH_TOKEN`/`GITHUB_TOKEN` 或 `~/.git-credentials` 时走 API（183 个约 10 秒，直接拿到新 `full_name`）；无 token 退回 HEAD 探测（慢且易受网络影响）。**404 记为问题，改名只记为提示**（改完 REPOS 与四张表才算修完）。
 
 **verify_browser.py — 浏览器级行为验收（33 项）**
 ```powershell
@@ -141,7 +152,7 @@ $env:PYTHONPATH = "$PWD\.pylibs"     # playwright 装在工作区 .pylibs（见 
 - **可用的 push 命令（2026-10-31 实测 2 秒成功，`c5b9928..1ea01e2`）**：
   ```powershell
   $env:HTTP_PROXY=""; $env:HTTPS_PROXY=""; $env:http_proxy=""; $env:https_proxy=""
-  $tok = ([regex]::Match((Get-Content "C:\Users\power\.git-credentials" | Where-Object { $_ -match 'github' }),'https://([^:]+):([^@]+)@')).Groups[2].Value
+  $tok = ([regex]::Match((Get-Content "C:\Users\PC\.git-credentials" | Where-Object { $_ -match 'github' }),'https://([^:]+):([^@]+)@')).Groups[2].Value
   git -c credential.helper= -c http.sslBackend=openssl push "https://P0w3rD1n8:$tok@github.com/P0w3rD1n8/github-cn-finder.git" main
   ```
   fetch 同理（可省 token，公开仓库）：
@@ -159,11 +170,11 @@ $env:PYTHONPATH = "$PWD\.pylibs"     # playwright 装在工作区 .pylibs（见 
 ### 5.2 push 仍失败时的备用通道：REST API 上传
 > 2026-10-31 起 **git push 已实测可用**（见 §5.1），本节降级为兜底方案。
 - 历史上多次 `Recv failure: Connection reset`，当时误判为"网络问题"；实际主因是 §5.1 的 schannel + credential helper 两个坑。
-- 备用脚本：`C:\Users\power\Documents\upload_via_api.py`（REST API 逐文件上传，含删除）。
+- 备用脚本：`C:\Users\PC\Documents\upload_via_api.py`（REST API 逐文件上传，含删除）。
 - **脚本两个坑**（已解决，勿改回）：
   1. ref 对象没有 tree 字段，须先 `GET /repos/…/git/ref/heads/main` 拿 commit sha，再 `GET /repos/…/git/commits/{sha}` 拿 `tree.sha`。
   2. 删除文件时 mode 写 `000000` 会 422；正确写法：`"path": "...", "mode": "100644", "sha": null`。
-- GH_TOKEN 来源：`C:\Users\power\.git-credentials`（格式 `https://P0w3rD1n8:gho_xxxxx`，把冒号后当 token 用）。**凭据不要提交进仓库**。
+- GH_TOKEN 来源：`C:\Users\PC\.git-credentials`（格式 `https://P0w3rD1n8:gho_xxxxx`，把冒号后当 token 用）。**凭据不要提交进仓库**。
 
 ### 5.3 其他坑
 - **push 前先 `fetch` + `rebase`**：CI 每小时会提交 `repos.json`，本地久了直接 push 会被 `! [rejected] (fetch first)` 拒掉。正确姿势：`git fetch origin main` → `git rebase origin/main` → push（只改 repos.json 的提交不会冲突）。**push 失败后不要手动 `git update-ref refs/remotes/origin/main`**——那会把跟踪引用指到假的位置。
@@ -173,15 +184,16 @@ $env:PYTHONPATH = "$PWD\.pylibs"     # playwright 装在工作区 .pylibs（见 
 - 「全部」按钮点击委托用 `#catBar [data-cat="全部"]` 选择器（避开 strict 冲突）。
 - 分类切换/搜索/排序都必须把 homePage 重置为 1。
 
-### 5.4 Python 环境（本机无系统 python）
-- 本机 `python` 只是 Microsoft Store 别名，真解释器不存在；豆包侧解析到的是豆包沙箱运行时。
-- **统一用 DSH 内置 Python 3.12.14**：
+### 5.4 Python 环境
+- 本机现在有可用的独立 Python：`C:\Users\PC\.local\bin\python.exe`（3.12，已在 PATH），`python xxx.py` 直接能跑。
+- 也可以统一用 DSH 内置 Python 3.12：
   ```
-  C:\Users\power\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+  D:\dsh-home\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
   ```
-  例：`& "C:\Users\power\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" fetch-data.py`
-- 控制台是 GBK，脚本里的 emoji/中文 print 会抛 `UnicodeEncodeError`（如 build_pages.py 结尾那行 ✅），**不影响已写入的文件**；想干净输出就加 `$env:PYTHONIOENCODING="utf-8"`。
-- HTTP 级核验可用（urllib）；**浏览器级核验（Playwright）已装好**，但装法有坑，记录如下：
+  例：`& "D:\dsh-home\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" fetch-data.py`
+- 早期「本机 `python` 只是 Microsoft Store 别名、真解释器不存在」的记录已过时。
+- 控制台是 GBK，脚本里的 emoji/中文 print 会抛 `UnicodeEncodeError`（如 build_pages.py 结尾那行 ✅），**不影响已写入的文件**；跑之前设 `$env:PYTHONIOENCODING="utf-8"`。
+- **Playwright 已装好**（在工作区 `.pylibs/`，跑之前设 `$env:PYTHONPATH="$PWD\.pylibs"`），浏览器用本机 Edge（`channel="msedge"`），不需要 `playwright install chromium`。装法与权限坑：
   1. `pip install playwright` 在本机**会卡死**（pip 的网络路径不通，连小包都下不动）。可行做法：用 urllib 手动从阿里镜像下 wheel，再解压到工作区 `.pylibs/`（`*.whl` 就是 zip，`zipfile.extractall` 即可；`pip --target` 会因目录重命名被沙箱拒）。
   2. 需要的 wheel：`playwright-*-py3-none-win_amd64`、`greenlet-*-cp312-cp312-win_amd64`、`pyee-*-py3-none-any`（`typing_extensions` 运行时已自带）。
   3. 跑之前设 `$env:PYTHONPATH="$PWD\.pylibs"`；`.pylibs/` 已 gitignore（约 108MB）。
@@ -324,8 +336,8 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
 
 | 本地 | 极空间 | 规模 |
 |---|---|---|
-| `C:\Users\power\.dsh\sessions` | `/我的文件/dsh-sessions` | 7 文件 / 13.3 MB |
-| `C:\Users\power\.dsh\attachments` | `/我的文件/dsh-attachments` | 203 文件 / 45.6 MB |
+| `D:\dsh-home\sessions` | `/我的文件/dsh-sessions` | 30 文件 / 74.3 MB（2026-12-03 实测） |
+| `D:\dsh-home\attachments` | `/我的文件/dsh-attachments` | 1082 文件 / 385.0 MB（2026-12-03 实测） |
 
 **为什么选手动同步**：会话是 DSH 运行中持续 append 的，自动同步可能复制到半写状态；
 手动同步强制「同步时 DSH 是关着的」，把风险降下来。
@@ -345,17 +357,17 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
 2. **列表层面**：开 DSH 看会话列表是否显示
    → ① 成功但 ② 不显示 = **会话列表按工作区路径过滤**，需要统一两台机器的仓库路径
 
-**待办：统一仓库绝对路径（等 DSH 关闭时做，零代码改动）**
+**已有结论：统一仓库绝对路径（2026-11-24 完成）**
 
 会话目录名是**工作区绝对路径**编码出来的，两台路径不同就归到不同目录。
 目标：两台都用 `C:\work\github-cn-finder`（或两台都存在的同一盘符同一路径）。
 
 挪动前已核实：
 - **代码里没有硬编码绝对路径**（`.py`/`.html`/`.json`/`.yml` 全部为零）
-- 只有 `DSH交接手册.md` 里有 12 处 `C:\Users\power\...` 需要跟着改
+- 只有 `DSH交接手册.md` 里有旧机路径要跟着改（2026-12-03 已把 12 处 `C:\Users\power\...` 换成本机实际路径）
 - 仓库 880 个文件 / 164 MB，`git` 用相对路径，挪动不影响 `git`
 
-步骤：① 关掉 DSH → ② 移动整个仓库目录 → ③ 改手册 12 处路径 →
+步骤（已执行完）：① 关掉 DSH → ② 移动整个仓库目录 → ③ 改手册里的路径 →
 ④ 两台都从新路径打开 DSH → ⑤ 再点一次极空间同步
 
 **纪律（否则会丢数据）**：
@@ -390,9 +402,27 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
    iOS Safari 会清长期未访问站点的存储；微信/QQ 内置浏览器重启即清。
    **对策（v1.42.0 新增）：「🔗 生成链接」** —— 把收藏拼成 `?ids=owner/repo,...` 一条地址，
    存书签或发给自己，另一台设备打开即自动合并（只合并不覆盖，恢复后自动从地址栏抹掉 ids）。
-   全量 177 个约 4,268 字符；超过 8,000 字符会拒绝并提示改用「导出」。
+   全量 183 个约 4.4 千字符（177 个时是 4,268 字符，随收录线性增长）；超过 8,000 字符会拒绝并提示改用「导出」。
 
 **自测脚本（上线后必跑一遍）**：收藏 3 个 → 刷新还在 → 点生成链接 → 无痕窗口打开 → 提示"已从链接恢复 3 个"。
+
+**v1.45.3 二次加固（2026-12-03，用户明确要求"这个 bug 不能再出现"）**
+
+上一轮只修了"解析失败清空"这一条，审计后发现还有五处能让收藏变少或消失，全部补上：
+
+| # | 漏洞 | 现在的做法 |
+|---|---|---|
+| 1 | 点击时用的是页面加载时缓存的 `favs`，多标签页/跨页会互相覆盖 | **写前重读**：每次点击先 `load()` 读最新值，再在新值上做增量写回 |
+| 2 | `setItem` 写了但没真正落盘（配额满/隐私模式），界面照样显示"已收藏" | **写完核对**：`getItem(k) === raw` 比对，`saveFavs()` 双键核对，不一致就 throw → 提示 + 心形回滚 |
+| 3 | 解析失败静默重建（等于丢），技能页 `snap` 失败返回 `{}`，删一个 chip 会把整份快照写成空 | **坏值先备份**：`localStorage.setItem(k + "_bak_" + Date.now(), raw)` 再重建；技能页首次触发时 alert「数据有损坏，已备份到 *_bak_ 键」 |
+| 4 | 技能页 `readAiSnap()` 坏了也返回 `{}`，删除/导入会把快照写空 | 新增 **`readAiSnap(true)` 严格模式返回 `null`**，`#aiFavBox` 的 × 与导入遇到 `null` 直接拒绝写 |
+| 5 | 技能收藏不进收藏码/导出 → 换设备只有项目能恢复 | 收藏码升级 **`GCA1:<base64url(JSON)>`**，`parseFavsInput()` 先各取 `GCF1:`/`GCA1:` 段（可共存），导出 JSON 升 `version:2` 带 `ai:{favs,snap}` 字段 |
+
+**代码位置**：`build_ai.py` 的 `FAV_SCRIPT`（技能页逻辑全部在这段字符串里）、`index.html` 的 `saveFavs()` / `readAiSnap(strict)` / `renderAiFavs()` / `parseFavsInput()` / `importFavsText()`。
+
+**回归脚本**：`.shots/verify9.py`（Playwright，20 条断言，含 `QuotaExceeded` 与坏 JSON 模拟），发版前跑一遍，全绿再提。
+
+**代码挡不住的两种情况（要在文案里说清，别承诺过头）**：用户清浏览器数据；**iOS Safari 对七天未访问的站点会清本地存储**（没添加到主屏时）。唯一恢复手段是收藏码——建议引导用户偶尔点「📋 收藏码」存进微信收藏/备忘录。
 
 ### 5.12 AI 技能库子页（v1.45.0，2026-12-02 上线）
 
@@ -425,7 +455,7 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
 3. **别按模型拆独立子页**：用户明确说「只要在简介里写清楚适合什么大模型就行了」，用平台筛选 chips 表达，不要 `ai/claude-code/` 这种目录。
 4. **「注意」行删了又加回**：一度按「用户会直接丢给 AI 装」删掉，用户后来说「加回去，看上去比较严谨」。**结论：这一行留着，它也是这页跟别的清单的区别。**
 
-**视觉校验（本机没 playwright）**：用系统自带的 Edge 无头截图：
+**视觉校验（两条路都行）**：① Playwright（已装在 `.pylibs/`）跑实时断言，见 `.shots/verify9.py` 的写法；② 快速看一版用系统自带 Edge 无头截图：
 ```
 & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu ^
   --hide-scrollbars --window-size=820,1500 --screenshot=".tmp-pw\shot.png" "file:///C:/work/github-cn-finder/ai/index.html"
@@ -436,86 +466,163 @@ DSH **没有**云端会话同步；豆包那种跨设备记忆是云应用才有
 
 
 
+### 5.13 全站导航统一（v1.45.1，2026-12-03）
+
+**为什么做**：技能页 `ai/` 和更新页 `timeline/` 是独立生成的子页，原来底部没有导航条，进去就出不来；首页导航顺序也不统一（技能排在"我的"后面）。
+
+**做法**：导航只写一份，在 `build_pages.py` 里导出，子页复用：
+
+```python
+NAV_CSS   # .tabbar fixed 底部、max-width:520px、深色玻璃底、安全区内边距
+NAV_ICONS # home / rank / ai / me / update 五条 SVG path
+NAV_ITEMS # [("home","发现","../"),("rank","榜单","../?tab=rank"),("ai","技能","../ai/"),
+          #  ("me","我的","../?tab=me"),("update","更新","../timeline/")]
+render_nav(active="")   # 返回 <style>+<nav class="tabbar">…</nav>，当前页加 .active
+```
+
+- 顺序：**发现 / 榜单 / 技能 / 我的 / 更新**（技能在榜单与我的之间，用户明确要求）
+- 首页 `index.html` 的 `.nav-item` 顺序同步改了；子页装配时分别调用 `render_nav("ai")` / `render_nav("update")`
+- 子页不能直接 `switchPage()`，只能靠 `../?tab=rank`、`../?tab=me` 回到首页对应 tab（`index.html` 接受 `?tab=` 三个值）
+
+**已踩的三个坑**：
+
+1. **`.filters` 吸顶条会爬到顶栏底下只露半行**：`.site-head` 没有定高时 `top` 用错。修法是给 `:root` 加 `--head:48px`、`.site-head{height:var(--head)}`，`.filters{top:var(--head)}`。验收口径：滚到 48 时 `.filters.getBoundingClientRect().top` 必须等于 48。
+2. **导航图标只渲染成一条横杠**：`me` 图标的 path 把同一个圆画了两遍、方向相反，非零填充互相抵消。换 path 时要顺手同步 `NAV_ICONS` 和 `index.html` 两处。
+3. **CI 不会提交 `ai/` 目录**：`.github/workflows/build-pages.yml` 里 `git add p list.html sitemap.xml c weekly feed.xml og timeline updates.json annual` **漏了 `ai`**，已补。以后新增任何生成目录，记得加进这一行。
+
+**构建顺序（踩过，别乱调）**：`build_pages.py`（会整份重写 sitemap）→ `build_ai.py` → `build_extra.py`（重建 sitemap，**必须最后**）→ `build_annual.py` → `build_timeline.py`（生成 `updates.json`）。CI 里就是这个顺序。
+
+**更新记录为什么必须人工补**：`build_timeline.py` 只比对 `git log -- data.js` 的前后 REPOS 名单，页面/交互类改动（改导航、加收藏）不在 `data.js` 里，算法永远推不出来。所以新增 `timeline-notes.json`，格式：
+
+```json
+{"2026-12-03": [{"t": "底部导航加上「技能」", "d": "五个页面现在同一套导航条。"}]}
+```
+
+改完跑 `python build_timeline.py`，它会并进时间线页和 `updates.json.notes`。**这些条目不要写进 `events[].added`**，否则首页「本周上新 N 个」会多算。
+
+
+### 5.14 两个小红书小工具（构建 / 上传 / 红线）
+
+网站之外还有两个「小红书小工具」，是小程序形态（离线沙箱，**不是微信小程序**，别这么说）。
+
+| 小工具 | 目录 | 后台 AppID | 当前版本 | 定位 |
+|---|---|---|---|---|
+| GitHub中文发现器 | `minitool-finder/` | `6b0679a60eddc300154ded02` | v1.0.5 | 发现器的小工具版：榜单 + 分类/用途筛选 + 四段详情 + 收藏 |
+| 开源项目速查（速判器） | `minitool/` | `6b056b4c6de59e001573b9aa` | v1.1.6 | 输入一个项目名/仓库路径 → 判断值不值得装 |
+
+**构建（一条命令）**：
+
+```powershell
+python scripts/build_minitool.py --app finder   # 或 --app checker
+python scripts/build_minitool.py --app finder --version 1.0.6
+python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 data.js 是否一致
+```
+
+它会：读 `data.js`（REPOS / USAGE / DETAIL / REPO_ZH）+ `repos.json` → 重算 24 期涨幅 → 写 `tool-data.js` → 打包 `GitHub中文发现器-vX.Y.Z.zip` / `开源项目速查-vX.Y.Z.zip` → **自动跑 `.skill/minitool-zip-builder/scripts/audit_artifact.py`**（4 个文件、0 warning 才算过）。
+
+**上传（只能人工）**：小工具容器离线，页面没法运行时拉数据，数据全部预生成进 `tool-data.js`；后台表单要重填名称 / 简介 / 图标 / 封面 / 场景标签（选「实用工具」，别选「学习知识」），提交后等审核。zip 上限 10MiB，现在都是 40–50KB。
+
+**容器限制（写代码时必须守）**：
+
+1. **没有 `fetch`** —— 任何数据都得构建时打进 `tool-data.js`；
+2. 收藏只能用 `window.xhs.miniTool.getStorage/setStorage`，**`getStorage` 不传回调时返回 Promise**，`r.data` 恒为 `undefined`；老客户端要有 1.5 秒兜底；
+3. 不读浏览器 `localStorage`（属被收紧的能力），浏览器预览时降级为内存 `memStore`；
+4. **不要有任何外链/站外导流**（`http`、二维码、`gitee.com`、图片里的网址都算）——笔记正文里的附件也是如此，会把流量导走、也有违规风险；
+5. 项目名、标题一律显示**中文名**（`REPO_ZH`），受众是普通大众，不是程序员。
+
+**内容合规**：小红书小工具的红线是「内容与小工具无关只挂组件」「站外导流」「搬运/刷赞」。发笔记时工具必须和正文主题真的相关。
+
 ## 6. 当前状态与待办
 
-> **最新状态（2026-12-02 核对）**：线上 **v1.45.0**，**183 个项目 / 14 个分类**，外加子页 **`ai/` AI 技能库（63 条）**。
+> **最新状态（2026-12-03 核对）**：线上 **v1.45.3**（SW `gh-cn-v62`），**183 个项目 / 14 个分类**，子页 **`ai/` AI 技能库（63 条）**，另有 `timeline/`、`weekly/`、`annual/`、5 个合辑、`list.html`。
 > 分类：开发者工具 21 / 学编程 20 / 手机 App 18 / 网页界面 17 / 游戏娱乐 16 / 后台服务 15 / 影音与直播 14 / AI 对话与写作 12 / 办公与效率 12 / 文件与系统 9 / AI 生成与图像 8 / AI 模型与框架 8 / 网络与下载 7 / 安全与隐私 6。
 > 首页每页 24 个 → 8 页（末页 15 卡）；**sitemap 200 条** = 183 项目 + 首页 + list.html + 合辑 5 + 周刊 4 + timeline/subscribe/annual/ai 等附加页。
 > **数字随收录变动**：项目数数 `data.js` 里的 `{n:"`；sitemap = 项目数 + 2 + 附加页；末页卡数 = 项目数 − 24×(页数−1)。
 > 明细以 **README 的版本历史** 为准。下面这段是历史记录，数字都是当时快照，**别拿它当选值**。
 
-### 历史快照（v1.25.0，仅供参考）
-
-### 已上线（v1.25.0）
-- 页码分页：每页 24 个，页码条「上一页/页码窗口/下一页/第 x/N 页 · 共 N 个」。
-- **当时 162 个项目**（现在 172）；AI 分类 26 个（2 页）；当时分页 7 页、末页 18 卡。
-- **v1.25.0（2026-11-07）体验三件套**：筛选状态写入 URL（`?cat=&use=&sort=&p=&q=`，刷新/分享不丢）；卡片活跃度角标（只标异常：半年未更 / 停更 / 已归档——162 个里 131 个是 7 天内更新的，给活跃项目打标等于没信息）；详情页「相似项目」4 个（同分类+同语言+人群标签+人气量级加权）。
-- **v1.25.0 数据管线**：`repos.json` 新增 `ar`（归档）字段；新增 `weekly.json` 每周 star 快照（CI 每周补一笔，保留 60 期），为周涨星榜/周刊铺路。
-- v1.24.2（2026-11-07）新增 10 个：OpenClaw、Superpowers、OpenCode、Firecrawl、MarkItDown、CleanYourTV、DeepInfer、Aerial、肉呆去广告、课标知识图谱。
-- 同步 10 个仓库改名（`Qwen2.5` → `Qwen3` 文案已重写；llama.cpp / React / React Native / OpenHands / ComfyUI / alist / LobeChat / LibreChat / developer-roadmap）。
-- 已下架并确认线上 404：5 个大肥鱼插件（T-Auto/dsh-ops、QCYTSN/dsh-dafeiyu、liyupi/dafeiyu-cleaner、xiaoshihou514/dsh-desktop-pet、RYANFFY/deepseek-dafeiyu-pet）+ 早期下架的 legado（阅读）。
-- 说明：`repos.json` 每小时被 CI 刷新，本地与远端差一个快照属正常，不是漂移。
-- 工具：`verify_sync.py`（HTTP 级三方核验 + `--links` 链接巡检）+ `verify_browser.py`（24 项浏览器断言，期望值从 data.js 实时计算）。
-- **v1.26.0（2026-11-07）内容板块**：专题合辑 5 个（装机必备 / 自媒体工具箱 / 本地 AI 入门 / 自建服务 / 零基础学编程，数据在 `collections.json`，可人工增删）；每周精选周刊 `weekly/`（本周新增 + 周涨星 Top10 + 总榜 + 归档提醒）；RSS `feed.xml`；补了 `favicon.ico`。
-- 周刊首期（2026-11-07）是基线，**从第二期（约 11-14）开始才有「周涨星」**——依赖 `weekly.json` 累积两期以上。
-- **v1.32.0（2026-11-13）首屏意图入口 + 真实涨星**：首页搜索框下加 4 个大按钮（装机必装/AI 工具/学编程/手机 App），点了直接筛分类——针对新访客平均只停 44 秒；「今日推荐」从按日期取模改为真实涨星（2 期周快照用「本周最热」，否则「近 24 小时最热」），显示涨幅数字，点击进站内详情页而不是跳 GitHub。
-- **v1.32.1（2026-11-13）搜索空态修复**：线上偶发看不到空态文案（接口 >2 秒，验收固定等 2 秒读到 loading）→ 验收改 wait_for_selector(.empty)，前端加 10 秒超时兜底。
-- **v1.30.0（2026-11-11）年度精选**：`annual/2026.html`，20 个项目分 5 组（装机必装 / AI 这一年 / 程序员利器 / 创作者工具 / 学与玩），每个项目一句「为什么选它」；首页顶部紫色横幅入口 + 专属分享封面。策展在 `annual.json`，每年改这个文件即可复用。
-- **v1.29.0（2026-11-11）首页露出更新**：更新记录不能只藏在快捷入口——首页第一屏加「🟢 每小时自动刷新 star · 数据时间 · 本周上新 N 个 · 全部更新记录 →」状态条，外加「✨ 最近上新」横排（最近 10 个新项目）。数据来自 `updates.json`，本周上新按 7 天窗口从 git 历史统计；本周无新增时降级显示「最近上新 日期」。快捷入口改成单行横滑（`flex:0 0 auto` + `nowrap`，否则中文会被压成竖排）。
-- **v1.28.0（2026-11-11）**：新增「更新记录」时间线页 `timeline/`（从 git 历史算新增/下架/改名，改名识别先用仓库名、再用 owner 配对）；PWA 加 4 个长按快捷方式（推荐/榜单/收藏/周刊，`?tab=` 直达）、安装预览截图、稳定 `id`。
-- **v1.27.2（2026-11-08）补镜像**：GitCode 镜像 131 → 144 条，缺镜像 27 → 14。做法是枚举 `GitHub_Trending/` 与 `gh_mirrors/` 的候选前缀，**再用页面 `<title>` 精确解析 `owner/repo` 比对**；只靠"页面里出现仓库名"会误判（`gh_mirrors/op/openclaw` 实际是 `pjasicek/OpenClaw`、`GitHub_Trending/co/core` 实际是 `home-assistant/core`）。
-- **v1.27.0（2026-11-07）**：新增「对比模式」（卡片点 ⇄ 对比，最多 3 个，弹窗并排比较 8 项）与每项目专属分享封面 `og/*.png`；分享卡片 `og:image` 指向各自封面。
-
 ### 待办/未决（等用户拍板，勿擅自做）
 
-> 2026-11-24 复核过一次，以下状态已更新。
+> 2026-12-03 复核过一次，以下状态已更新。
 
 1. **dsh-our-free-model 是否收录** —— 结论：**维持不收**（按「插件非应用」的既有口径；它是给 DSH 自己用的插件，不是给读者用的应用）。若用户改主意再说。
 2. **插件单独子项 + star 门槛方案** —— 仍**暂缓**，未重启。用户曾提出「插件与应用不同类应单设子项」「低人气（star<100）应剔除」。
-3. **仓库改名巡检** —— **已于 2026-11-24 21:15 执行完毕：172 个全部正常，0 改名、0 删除。**
-   做法（不需要 token，也不消耗 API 配额）：逐个 `HEAD https://github.com/<owner>/<repo>`，`AllowAutoRedirect=false`；
-   301/302 即改名（跳到新地址），404 即已删除。上一轮 11-07 修了 10 个改名，这次干净。
-   下次巡检可直接复用同一思路，或跑 `verify_sync.py --links`（需 `GH_TOKEN`）。
-4. 宣传/引流侧物料在 `C:\Users\power\Documents\发现器开发-建议\`（视频、封面、脚本），如需再产出可参考其中的 make_video.py / 决策参考。
+3. **AI 技能库扩容候选**（2026-12-03 调研，**用户尚未拍板**）：`op7418/dsh-guizang-design`（歸藏设计，含小红书 3:4 组图 skill）、`awesome-dsh-plugin/awesome-dsh-plugin`、`github/github-mcp-server`、`modelcontextprotocol/servers`、`yamadashy/repomix`。核实过的星数见文末「调研附表」。openclaw / hermes-agent / opencode / browser-use 属 agent 本体、要自己跑，且前两个已在项目库，**不建议进技能库**；`Aider-AI/aider` 停更（最后提交 2026-05-22），别推。
+4. **仓库改名巡检** —— 最近一次 **2026-11-24 21:15：172 个全部正常，0 改名、0 删除**（当时库里还是 172 个）。做法（不需 token、不消耗 API 配额）：逐个 `HEAD https://github.com/<owner>/<repo>`，`AllowAutoRedirect=$false`；301/302 即改名，404 即已删除。也可跑 `verify_sync.py --links`（需 `GH_TOKEN`）。
+5. **宣传物料目录已不存在** —— 旧路径 `C:\Users\power\Documents\发现器开发-建议\` 与 `D:\发现器开发-建议` 均**已于 2026-12-02 永久删除**（回收站也没有）。若再需要视频/封面，用 `scripts/agnes_image.py` / `agnes_video.py`（本机已装成常驻工具，见 `docs/Agnes-接入说明.md`）重做，别再引用旧目录。
+
+### 调研附表（2026-12-03 GitHub API 实测 star / 最后更新）
+
+| 仓库 | star | 最后更新 | 用途 |
+|---|---|---|---|
+| `openclaw/openclaw` | 395589 | 在库 | agent 本体（已在项目库） |
+| `obra/superpowers` | 331624 | 在库 | 技能集（已在技能库） |
+| `NousResearch/hermes-agent` | 267865 | — | agent 本体，需自跑 |
+| `anomalyco/opencode` | 230730 | 在库 | agent 本体（已在项目库） |
+| `anthropics/claude-code` | 157943 | — | 平台本体 |
+| `browser-use/browser-use` | 122628 | — | 浏览器 agent，需自跑 |
+| `OpenHands/OpenHands` | 94785 | — | agent 平台 |
+| `ruvnet/ruflo`（claude-flow） | 82795 | — | 多 agent 编排 |
+| `cline/cline` | 72039 | — | IDE agent |
+| `Aider-AI/aider` | 50342 | **2026-05-22 停更** | 终端编程 |
+| `zhayujie/CowAgent` | 48188 | — | 通道型助手 |
+| `ccch1mneyyy/dsh-Go` | 37146 | — | 手机跑 DSH + 遥控电脑 |
+| `github/github-mcp-server` | 34932 | 12-03 | 官方 GitHub MCP |
+| `getzep/graphiti` | 33271 | — | 知识图谱记忆 |
+| `supabase/mcp` | 3032 | — | Supabase MCP |
+| `yamadashy/repomix` | 29587 | — | 仓库打包给 AI |
+| `PrefectHQ/fastmcp` | 28862 | — | Python MCP 框架 |
+| `awesome-dsh-plugin/awesome-dsh-plugin` | 26106 | — | DSH 插件/技能索引 |
+| `coleam00/Archon` | 24052 | — | agent 编排 |
+| `VoltAgent/voltagent` | 11040 | — | TS agent 框架 |
+| `anbeime/skill` | 10136 | — | 技能合集 |
+| `awslabs/mcp` | 9987 | — | AWS 官方 MCP |
+| `ccch1mneyyy/dsh-TUI` | 8620 | — | DSH 终端界面 |
+| `firecrawl/firecrawl-mcp-server` | 7980 | — | 网页抓取 MCP |
+| `MeteorNOX/DeepSeek-Balance-Whale-Widget` | 7532 | — | DSH 余额小挂件 |
+| `Q00/ouroboros` | 6409 | — | agent 自举工具 |
+| `vinvcn/mattpocock-skills-zh-CN` | 6286 | — | 中文技能翻译集 |
+| `sixtysevenlf/dsh-blender-plugin` | 2395 | — | DSH × Blender |
+| `op7418/dsh-guizang-design` | 1195 | — | 歸藏设计（含小红书组图 skill） |
+| `modelcontextprotocol/servers` | 92469 | — | 官方 MCP 参考服务器 |
 
 ## 7. DSH 侧操作要点（本机）
 
-- 本机 DSH：`C:\Users\power\AppData\Local\Programs\DeepSeek Harness\DeepSeek Harness.exe`，版本 **0.2.2-rc.5**（两台已统一）。
-- 数据根：`C:\Users\power\.dsh\`；profile：`profiles\{desktop,web}`。
-- 插件管理命令（官方，参考 dsh-plugin-hub README）：
-  ```
-  dsh plugin --profile web add <包名>
-  dsh plugin --profile web remove <包名>
-  dsh plugin --profile web update [包名]
-  ```
-  安装/卸载/更新后**必须重启 dsh web** 才生效。
+> 本节值按 **PC 这台（`C:\Users\PC`）** 的实际情况写的；换到另一台时先 `echo $env:DSH_HOME` 核一遍。
+> 旧机（`C:\Users\power\...`）那套路径在本机**全部不存在**，别照抄。
+
+- 本机 DSH 程序：`D:\DeepSeek Harness\DeepSeek Harness.exe`（约 235MB）。
+- 环境变量：`DSH_HOME=D:\dsh-home`、`DSH_PROFILE=desktop`、`DSH_PROFILE_DIR=D:\dsh-home\profiles\desktop`。
+- 数据根：`D:\dsh-home\`，其中 `sessions\`（会话）、`storages\`（`workspace.json` 等工作区状态）、`attachments\`（图片附件对象）、`profiles\`。
+- **工作区清单**：`D:\dsh-home\storages\workspace.json`。删工作区目录前先想清楚——该工作区下所有会话都会因 `working-directory: directory does not exist` 永久打不开（DSH 在调用模型前就校验 cwd，重试无效）。
+- 全局指令：`D:\dsh-home\AGENTS.md`（所有工作区、所有会话首次请求都会注入，字节上限 65536）。要"让每个工作区都知道某件事"，写这里，别靠口头。
+- 插件管理：用 DSH 的插件面板/`plugin_manager`（命令行也行：`dsh plugin --profile <profile> add|remove|update <包名>`）；**安装/卸载/更新后必须重启 DSH 才生效**。
 - **插件 duplicate 报错**（`duplicate factory registration`）＝ 同名 entry 装了两份（例如同时装了聚合包和独立包）。DSH 可正常启动后不损坏，卸载多余那份重启即可。**建议：只装一个来源，别混装。**
-- 接手项目：在 DSH 里打开 `C:\work\github-cn-finder` 作为工作区，配合本手册即可独立迭代。DSH 是本地 AI 助手，不连接豆包云端技能，纯本地文件操作。
+- 本机常驻能力（任意工作区可用）：
+  - 生图 `generate_image` / 生视频 `generate_video`（插件包 `C:\work\dsh-plugins\agnes-tools`，模型 `agnes-image-2.5-flash` / `agnes-video-2.5-flash`）；命令行备选 `agnes-image.cmd` / `agnes-video.cmd`（在 `C:\Users\PC\.local\bin`，已在 PATH）。Key 在用户环境变量 `AGNES_API_KEY`。详见 `docs/Agnes-接入说明.md`。
+  - PowerShell 只有 **5.1**（没有 pwsh），默认禁跑 `.ps1` → 用 `powershell -ExecutionPolicy Bypass -File <path>`。
+  - Python：`C:\Users\PC\.local\bin\python.exe`（3.12），已在 PATH。
+- 接手项目：在 DSH 里打开 `C:\work\github-cn-finder` 作为工作区，配合本手册即可独立迭代。DSH 是本地 AI 助手，不连接云端技能，纯本地文件操作。
 
 ## 8. 验证清单（发版后线上必查）
 
-- [ ] 卡片有「⇄ 对比」，选 2 个能弹出对比表（v1.27.0）
-- [ ] p 页 `og:image` 指向 `og/<owner>-<repo>.png` 且图片可访问（v1.27.0）
-
-- [ ] 手机端刷新一次即看到新版本；SW 缓存名为当前版本（v1.27.1）
-- [ ] `timeline/` 有更新记录、`?tab=rank` 能直达榜单、manifest 里有 4 个快捷方式（v1.28.0）
-- [ ] `annual/2026.html` 有 20 个项目、首页顶部有年度横幅（v1.30.0）
-- [ ] 首页快捷入口能进合辑/周刊（v1.26.0）
-- [ ] `c/` 5 个合辑 + 合辑内页项目数正确（v1.26.0）
-- [ ] `weekly/` 有当期、`feed.xml` 可被解析（v1.26.0）
-
-- [ ] 筛选写入 URL：点分类后地址栏出现 `?cat=…`，刷新不丢（v1.25.0）
-- [ ] 停更项目的卡片有角标（半年未更 / 停更 / 已归档）（v1.25.0）
-- [ ] 详情页底部有「相似项目」4 个（v1.25.0）
-
-- [ ] sw.js 缓存名已升级（现为 gh-cn-v59，每次发版 +1）
-- [ ] index.html GH_VER 正确（现为 v1.45.0）
+- [ ] `sw.js` 缓存名已升级（现为 `gh-cn-v62`，每次发版 +1）
+- [ ] `index.html` 的 `window.GH_VER` 正确（现为 `v1.45.3`）
+- [ ] 四个页面（首页 / `ai/` / `timeline/` / 任意 p 页）底部导航顺序一致：发现 / 榜单 / 技能 / 我的 / 更新，当前页高亮正确
+- [ ] `ai/` 页卡片有收藏心形 + 仓库胶囊链接；点 2 个后刷新还在；「我的」里出现「AI 技能收藏」分组
+- [ ] 收藏码（📋 收藏码）复制出来含 `GCA1:`，换无痕窗口导入后项目与技能都回来
+- [ ] `timeline/` 顶部有「功能更新（页面 / 交互）」块，含最近一次发版的条目
 - [ ] 首页首屏 24 卡 + 页码条「第 1/8 页 · 共 183 个」
 - [ ] 末页（第 8 页）15 卡
-- [ ] 搜索关键词 0 结果空态正常
-- [ ] 已下架项目的 p 页 404
-- [ ] sitemap.xml = 183 项目 + 首页 + list.html + 15 条附加页 = 200 url
+- [ ] `sitemap.xml` = 183 项目 + 首页 + list.html + 15 条附加页 = 200 url
+- [ ] `timeline/` 有更新记录、`?tab=rank` 能直达榜单、manifest 里有 4 个快捷方式
+- [ ] `annual/2026.html` 有 20 个项目、首页顶部有年度横幅
+- [ ] `c/` 5 个合辑 + 合辑内页项目数正确；`weekly/` 有当期；`feed.xml` 可被解析
+- [ ] 卡片有「⇄ 对比」，选 2 个能弹出对比表；p 页 `og:image` 指向 `og/<owner>-<repo>.png`
+- [ ] 筛选写入 URL：点分类后地址栏出现 `?cat=…`，刷新不丢
+- [ ] 停更项目的卡片有角标（半年未更 / 停更 / 已归档）；详情页底部有「相似项目」4 个
+- [ ] 搜索关键词 0 结果空态正常；已下架项目的 p 页 404
 - [ ] 手机视口（375px）首屏可读、不闪白
+- [ ] 有浏览器断言脚本时全绿：`verify_browser.py`（24 项）、`.shots/verify9.py`（收藏 20 项）
 
 > 上面的数字会随项目增删变化。**别背数字，先算一遍**：
 > 项目数 = `data.js` 里 `{n:"` 的个数；页数 = `ceil(项目数 / 24)`；末页卡数 = 项目数 − 24×(页数−1)。
