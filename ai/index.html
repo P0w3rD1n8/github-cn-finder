@@ -72,7 +72,11 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
 
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+/* v1.45.1：顶栏定高 48px —— 吸顶的筛选条要正好贴在这条线下面，
+   否则 top:0 会让筛选条钻到顶栏底下，只露出半行（用户反馈「贴边线」）。 */
+:root{--head:48px}
+.site-head{height:var(--head);padding:0 16px;box-sizing:border-box}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 24px}
 .nav2{display:flex;gap:16px;font-size:13px;padding:14px 0 0}
 .nav2 a{color:var(--accent);text-decoration:none}
 h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
@@ -82,8 +86,8 @@ h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
 .lead b{color:var(--text)}
 h2.sec{font-size:15px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
 h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
-.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;
-  border-bottom:1px solid var(--border);margin-bottom:6px}
+.filters{position:sticky;top:var(--head);z-index:5;background:var(--bg);
+  padding:12px 0 14px;box-shadow:0 8px 12px -8px rgba(0,0,0,.65);margin-bottom:2px}
 .frow{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
 .frow .lab{font-size:12px;color:var(--text2);line-height:26px;width:34px;flex:none}
 .chip{font-size:12px;padding:4px 11px;border-radius:14px;border:1px solid var(--border);
@@ -215,5 +219,16 @@ footer a{color:var(--accent);text-decoration:none}
 })();
 </script>
 
+<style>.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;max-width:520px;margin:0 auto;
+  background:var(--nav,rgba(13,17,23,.92));border-top:1px solid var(--border);display:flex;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tabbar .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 0 5px;font-size:11px;line-height:1.25;color:var(--text2);text-decoration:none;cursor:pointer}
+.tabbar .nav-item:hover{text-decoration:none;color:var(--text)}
+.tabbar .nav-item.active{color:var(--accent)}
+.tabbar .nav-item svg{width:22px;height:22px;fill:currentColor;display:block}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+</style>
+<nav class="tabbar"><a class="nav-item" href="../"><svg viewBox="0 0 16 16"><path d="M8.543 2.295a.75.75 0 0 0-1.086 0l-5.25 5.53a.75.75 0 0 0 .543 1.26h.5v5.165c0 .552.448 1 1 1h3.5v-3.5a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 .75.75v3.5h3.5a1 1 0 0 0 1-1V9.085h.5a.75.75 0 0 0 .543-1.26l-5.25-5.53Z"/></svg>发现</a><a class="nav-item" href="../?tab=rank"><svg viewBox="0 0 16 16"><path d="M2 13V8h2.4v5H2Zm4.8 0V3.5h2.4V13H6.8Zm4.8 0V6h2.4v7h-2.4ZM1 15.6h14v-1.5H1v1.5Z"/></svg>榜单</a><a class="nav-item active" href="../ai/"><svg viewBox="0 0 16 16"><path d="M8 1.2 9.7 6l4.8 1.7-4.8 1.7L8 14.8 6.3 9.4 1.5 7.7 6.3 6 8 1.2Z"/></svg>技能</a><a class="nav-item" href="../?tab=me"><svg viewBox="0 0 16 16"><path d="M8 1.2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM2 13c0-1.66 1.34-3 3-3h6c1.66 0 3 1.34 3 3v1H2v-1Z"/></svg>我的</a><a class="nav-item" href="../timeline/"><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8.75-4.25v3.69l2.6 2.6-1.06 1.06L7.25 8.1V3.75h1.5Z"/></svg>更新</a></nav>
 </body>
 </html>
