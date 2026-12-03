@@ -552,8 +552,13 @@ python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 dat
 
 1. **dsh-our-free-model 是否收录** —— 结论：**维持不收**（按「插件非应用」的既有口径；它是给 DSH 自己用的插件，不是给读者用的应用）。若用户改主意再说。
 2. **插件单独子项 + star 门槛方案** —— 仍**暂缓**，未重启。用户曾提出「插件与应用不同类应单设子项」「低人气（star<100）应剔除」。
-3. **AI 技能库扩容候选**（2026-12-03 调研，**用户尚未拍板**）：`op7418/dsh-guizang-design`（歸藏设计，含小红书 3:4 组图 skill）、`awesome-dsh-plugin/awesome-dsh-plugin`、`github/github-mcp-server`、`modelcontextprotocol/servers`、`yamadashy/repomix`。核实过的星数见文末「调研附表」。openclaw / hermes-agent / opencode / browser-use 属 agent 本体、要自己跑，且前两个已在项目库，**不建议进技能库**；`Aider-AI/aider` 停更（最后提交 2026-05-22），别推。
-4. **仓库改名巡检** —— 最近一次 **2026-11-24 21:15：172 个全部正常，0 改名、0 删除**（当时库里还是 172 个）。做法（不需 token、不消耗 API 配额）：逐个 `HEAD https://github.com/<owner>/<repo>`，`AllowAutoRedirect=$false`；301/302 即改名，404 即已删除。也可跑 `verify_sync.py --links`（需 `GH_TOKEN`）。
+3. **AI 技能库扩容** —— **2026-12-03 已按用户「都做了」执行完毕，扩到 72 条**（v1.45.4）：
+   - 先做**证据式补标**：写脚本抓每个仓库首页 HTML 里 <article class=markdown-body> 的 README 正文，统计 cursor / codex 出现次数，**≥3 次才补标对应平台**（脚本 .tmp-pw/scan_readme.py + .tmp-pw/retag_platforms.py，结果存 .tmp-pw/readme_scan.json）。25 条命中，Codex 12→35、Cursor 11→35。
+   - 再补 9 条新条目（github/github-mcp-server、modelcontextprotocol/servers、yamadashy/repomix、ddyosmani/agent-skills、
+extlevelbuilder/ui-ux-pro-max-skill、gentsmd/agents.md、sanjeed5/awesome-cursor-rules-mdc、op7418/dsh-guizang-design、wesome-dsh-plugin/awesome-dsh-plugin）。
+   - **判据说明**：agent 本体（openclaw / hermes-agent / opencode / browser-use）仍不进技能库；Aider-AI/aider 停更（最后提交 2026-05-22）不收；PatrickJS/awesome-cursorrules（41k）虽有名但最后提交 2026-05-30，超三个月，**按门槛没收录**。
+
+4. **仓库改名巡检** —— **2026-12-03 18:31 复跑：183 个全部正常，0 改名、0 删除**（脚本 .tmp-pw/rename_patrol.py，逐条 HEAD、不跟跳转、不需 token）。上一次 2026-11-24 是 172 个也全绿。做法（不需 token、不消耗 API 配额）：逐个 `HEAD https://github.com/<owner>/<repo>`，`AllowAutoRedirect=$false`；301/302 即改名，404 即已删除。也可跑 `verify_sync.py --links`（需 `GH_TOKEN`）。
 5. **宣传物料目录已不存在** —— 旧路径 `C:\Users\power\Documents\发现器开发-建议\` 与 `D:\发现器开发-建议` 均**已于 2026-12-02 永久删除**（回收站也没有）。若再需要视频/封面，用 `scripts/agnes_image.py` / `agnes_video.py`（本机已装成常驻工具，见 `docs/Agnes-接入说明.md`）重做，别再引用旧目录。
 
 ### 调研附表（2026-12-03 GitHub API 实测 star / 最后更新）
