@@ -11,11 +11,12 @@
 
   <header class="hd">
     <h1 class="hd-t">GitHub 中文发现器</h1>
-    <p class="hd-s">172 个中文介绍的开源项目。按用途挑，看完四段详情再决定装不装。</p>
+    <p class="hd-s">183 个中文介绍的开源项目，外加 72 条装给 AI 用的 skill 和插件。</p>
   </header>
 
   <nav class="tabs" id="tabs">
     <button class="tab is-on" id="tab-discover" type="button">发现</button>
+    <button class="tab" id="tab-ai" type="button">AI 技能</button>
     <button class="tab" id="tab-fav" type="button">收藏</button>
   </nav>
 
@@ -38,6 +39,21 @@
     </div>
   </section>
 
+  <!-- AI 技能 -->
+  <section class="view is-hide" id="view-ai">
+    <p class="lead" id="aiLead">装给 AI 用的东西：skill、插件、MCP 服务器。每条写清干什么、适合谁、注意什么。</p>
+    <div class="search">
+      <input id="aq" class="inp" type="search" placeholder="搜名字、用途或说明" autocomplete="off" />
+    </div>
+    <p class="chips-t">按装给哪个 AI</p>
+    <div class="cats" id="aplats"></div>
+    <p class="chips-t">按用途</p>
+    <div class="uses" id="auses"></div>
+    <p class="list-note" id="aiNote"></p>
+    <div class="list" id="aiList"></div>
+    <p class="empty is-hide" id="aiEmpty">没找到，换个词试试</p>
+  </section>
+
   <!-- 收藏 -->
   <section class="view is-hide" id="view-fav">
     <p class="lead" id="favLead">收藏是存在你手机本地的，换设备不会同步。</p>
@@ -51,9 +67,10 @@
     <div id="detailBody"></div>
   </section>
 
-  <footer class="ft">数据截至 2026-11-25，来自公开星标变化；中文说明与四段详情由人工整理。星星多不等于好用，先看它还在不在维护。</footer>
+  <footer class="ft">项目数据截至 2026-12-02，来自公开星标变化；中文说明与四段详情由人工整理。技能库 72 条为人工策展，离线可查。星星多不等于好用，先看它还在不在维护。</footer>
 </div>
 <script src="./tool-data.js"></script>
+<script src="./ai-data.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

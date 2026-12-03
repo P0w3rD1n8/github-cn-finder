@@ -25,12 +25,42 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIT = os.path.join(ROOT, ".skill", "minitool-zip-builder", "scripts", "audit_artifact.py")
-FILES = ["index.html", "app.css", "app.js", "tool-data.js"]
+FILES = ['index.html', 'app.css', 'app.js', 'tool-data.js']
+AI_FILES = ['index.html', 'app.css', 'app.js', 'tool-data.js', 'ai-data.js']
 
 APPS = {
-    "checker": {"dir": "minitool", "prefix": "开源项目速查"},
-    "finder": {"dir": "minitool-finder", "prefix": "GitHub中文发现器"},
+    'checker': {'dir': 'minitool', 'prefix': '开源项目速查', 'files': FILES},
+    'finder': {'dir': 'minitool-finder', 'prefix': 'GitHub中文发现器', 'files': AI_FILES},
 }
+
+
+def render_ai() -> str:
+    """ai.json -> 发现器小工具的 ai-data.js（离线技能库）。"""
+    d = json.loads(read(os.path.join(ROOT, 'ai.json')))
+    plats = {x['id']: x['zh'] for x in d['plats']}
+    uses = {x['id']: x['zh'] for x in d['uses']}
+    rows = []
+    for it in d['items']:
+        rows.append([
+            it['n'], it.get('zh', ''), it['w'], it.get('who', ''), it.get('p', []),
+            it['u'], it.get('h', ''), it.get('x', ''), it.get('s', 0),
+            1 if it.get('mine') else 0, it.get('src', ''), it.get('d', ''),
+        ])
+    rows.sort(key=lambda r: -r[8])
+    out = [
+        '/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · %d 条 · 整理日期 %s' % (len(rows), d.get('updated', '')),
+        ' * 字段: [仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 是否作者在用, 来源, 最近推送]',
+        ' * 由 scripts/build_minitool.py 从 ai.json 生成，不要手改。 */',
+        'var AI_PLATS = ' + json.dumps(plats, ensure_ascii=False) + ';',
+        'var AI_USES = ' + json.dumps(uses, ensure_ascii=False) + ';',
+        'var AI_HOWS = ' + json.dumps(d['hows'], ensure_ascii=False) + ';',
+        'var AI_DATA = [',
+    ]
+    out += ['  ' + json.dumps(r, ensure_ascii=False) + ',' for r in rows]
+    out[-1] = out[-1][:-1]
+    out.append('];')
+    return '\n'.join(out) + '\n'
+
 
 
 def app_dir(app: str) -> str:
@@ -162,10 +192,15 @@ def main() -> int:
             f.write(text)
     print(f"已写入 {args.app}/tool-data.js（{os.path.getsize(tool_data)} 字节）")
 
-    version = args.version or bump(latest_version(APPS[args.app]["prefix"]))
+    if args.app == 'finder':
+        with open(os.path.join(src, 'ai-data.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(render_ai())
+        print('已写入 ai-data.js（%d 条技能）' % len(json.loads(read(os.path.join(ROOT, 'ai.json')))['items']))
+
+    version = args.version or bump(latest_version(APPS[args.app]['prefix']))
     zip_path = os.path.join(ROOT, f"{APPS[args.app]['prefix']}-v{version}.zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for name in FILES:
+        for name in APPS[args.app]['files']:
             z.write(os.path.join(src, name), name)
     print(f"已打包 {os.path.basename(zip_path)}（{os.path.getsize(zip_path)} 字节）")
 

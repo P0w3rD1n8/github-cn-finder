@@ -1,6 +1,6 @@
-/* GitHub 中文发现器 · 离线小工具 v1.0.2
+/* GitHub 中文发现器 · 离线小工具 v1.0.6
  * 纯前端、无网络请求；数据来自内置 tool-data.js（截至 2026-11-28）。
- * 功能：榜单、分类/用途筛选、搜索、四段详情、收藏（本地缓存）。
+ * 功能：榜单、分类/用途筛选、搜索、四段详情、收藏（本地缓存）、AI 技能库。
  * v1.0.2 修：收藏改用异步 getStorage（之前同步取值拿到 Promise，读不到历史收藏）。
  */
 (function () {
@@ -275,7 +275,7 @@
 
   /* ---------------- 视图切换 ---------------- */
 
-  var views = { discover: $('view-discover'), fav: $('view-fav'), detail: $('view-detail') };
+  var views = { discover: $('view-discover'), ai: $('view-ai'), fav: $('view-fav'), detail: $('view-detail') };
   var backTo = 'discover';
 
   function show(name) {
@@ -286,7 +286,7 @@
   }
 
   function tabOn(which) {
-    var ids = { discover: 'tab-discover', fav: 'tab-fav' };
+    var ids = { discover: 'tab-discover', ai: 'tab-ai', fav: 'tab-fav' };
     for (var k in ids) {
       if (ids.hasOwnProperty(k)) $(ids[k]).className = 'tab' + (k === which ? ' is-on' : '');
     }
@@ -526,6 +526,150 @@
     if (BY_NAME[name]) openDetail(BY_NAME[name], 'fav');
   });
 
+  /* ---------------- AI 技能（装给 AI 用的） ---------------- */
+
+  var AI_RAW = window.AI_DATA || [];
+  var AI_PLATS = window.AI_PLATS || {};
+  var AI_USES = window.AI_USES || {};
+
+  var AIS = AI_RAW.map(function (r) {
+    return {
+      name: r[0], zh: r[1] || r[0], w: r[2] || '', who: r[3] || '',
+      plats: r[4] || [], use: r[5] || '', how: r[6] || '', note: r[7] || '',
+      stars: r[8] || 0, mine: !!r[9], src: r[10] || '', pushed: r[11] || ''
+    };
+  });
+
+  var aiPlat = 'all';
+  var aiUse = 'all';
+  var aiQuery = '';
+
+  function platName(id) { return AI_PLATS[id] || id; }
+  function useName(id) { return AI_USES[id] || id; }
+
+  function aiPlatChips() {
+    var seen = {};
+    AIS.forEach(function (it) {
+      it.plats.forEach(function (p) { seen[p] = (seen[p] || 0) + 1; });
+    });
+    var out = [];
+    for (var id in AI_PLATS) {
+      if (AI_PLATS.hasOwnProperty(id) && seen[id]) out.push(id);
+    }
+    return out;
+  }
+
+  function aiUseChips() {
+    var seen = {};
+    AIS.forEach(function (it) { if (it.use) seen[it.use] = (seen[it.use] || 0) + 1; });
+    var out = [];
+    for (var id in AI_USES) {
+      if (AI_USES.hasOwnProperty(id) && seen[id]) out.push(id);
+    }
+    return out;
+  }
+
+  function renderAiChips() {
+    var box = $('aplats');
+    clear(box);
+    var all = el('button', 'cat' + (aiPlat === 'all' ? ' is-on' : ''), '全部');
+    all.type = 'button';
+    all.setAttribute('data-plat', 'all');
+    box.appendChild(all);
+    aiPlatChips().forEach(function (id) {
+      var b = el('button', 'cat' + (aiPlat === id ? ' is-on' : ''), platName(id));
+      b.type = 'button';
+      b.setAttribute('data-plat', id);
+      box.appendChild(b);
+    });
+
+    var box2 = $('auses');
+    clear(box2);
+    var all2 = el('button', 'use' + (aiUse === 'all' ? ' is-on' : ''), '全部');
+    all2.type = 'button';
+    all2.setAttribute('data-use', 'all');
+    box2.appendChild(all2);
+    aiUseChips().forEach(function (id) {
+      var b = el('button', 'use' + (aiUse === id ? ' is-on' : ''), useName(id));
+      b.type = 'button';
+      b.setAttribute('data-use', id);
+      box2.appendChild(b);
+    });
+  }
+
+  function aiMatch(it, q) {
+    if (aiPlat !== 'all' && it.plats.indexOf(aiPlat) < 0) return false;
+    if (aiUse !== 'all' && it.use !== aiUse) return false;
+    if (!q) return true;
+    var hay = (it.name + ' ' + it.zh + ' ' + it.w + ' ' + it.who + ' ' + it.note + ' ' +
+      it.plats.map(platName).join(' ') + ' ' + useName(it.use)).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function aiRow(it) {
+    var row = el('div', 'arow');
+
+    var h = el('div', 'arow-h');
+    h.appendChild(el('span', 'aname', it.zh));
+    if (it.mine) h.appendChild(el('span', 'abadge', '作者在用'));
+    h.appendChild(el('span', 'astars', fmtStars(it.stars) + ' 星'));
+    row.appendChild(h);
+
+    row.appendChild(el('div', 'adesc', it.w));
+
+    var meta = it.name;
+    if (it.plats.length) meta += ' · 适配 ' + it.plats.map(platName).join(' / ');
+    if (it.use) meta += ' · ' + useName(it.use);
+    row.appendChild(el('div', 'ameta', meta));
+
+    if (it.who) row.appendChild(el('div', 'ameta', '适合：' + it.who));
+    if (it.note) row.appendChild(el('div', 'anote', '注意：' + it.note));
+    return row;
+  }
+
+  function renderAi() {
+    renderAiChips();
+    var q = aiQuery.toLowerCase();
+    var rows = AIS.filter(function (it) { return aiMatch(it, q); });
+    rows.sort(function (a, b) { return b.stars - a.stars; });
+
+    var list = $('aiList');
+    clear(list);
+    rows.forEach(function (it) { list.appendChild(aiRow(it)); });
+    $('aiEmpty').className = rows.length ? 'empty is-hide' : 'empty';
+
+    var filtering = q || aiPlat !== 'all' || aiUse !== 'all';
+    $('aiNote').textContent = (filtering ? '共 ' + rows.length + ' 条' : '共 ' + rows.length + ' 条，按星标排序') +
+      (aiPlat === 'all' ? '' : ' · ' + platName(aiPlat)) +
+      (aiUse === 'all' ? '' : ' · ' + useName(aiUse));
+    $('aiLead').textContent = filtering
+      ? '筛出来 ' + rows.length + ' 条。每条都写着装完可能出什么问题。'
+      : '装给 AI 用的东西：skill、插件、MCP 服务器，共 ' + rows.length + ' 条。每条写清干什么、适合谁、注意什么。';
+  }
+
+  $('aplats').addEventListener('click', function (ev) {
+    var node = ev.target;
+    while (node && node !== this && !node.getAttribute('data-plat')) node = node.parentNode;
+    if (!node || node === this) return;
+    aiPlat = node.getAttribute('data-plat');
+    renderAi();
+  });
+
+  $('auses').addEventListener('click', function (ev) {
+    var node = ev.target;
+    while (node && node !== this && !node.getAttribute('data-use')) node = node.parentNode;
+    if (!node || node === this) return;
+    aiUse = node.getAttribute('data-use');
+    renderAi();
+  });
+
+  var aiTimer = null;
+  $('aq').addEventListener('input', function () {
+    var v = this.value || '';
+    if (aiTimer) clearTimeout(aiTimer);
+    aiTimer = setTimeout(function () { aiQuery = v.trim(); renderAi(); }, 120);
+  });
+
   /* ---------------- 详情 ---------------- */
 
   function parseDetail(str) {
@@ -623,6 +767,12 @@
     show('discover');
   });
 
+  $('tab-ai').addEventListener('click', function () {
+    tabOn('ai');
+    renderAi();
+    show('ai');
+  });
+
   $('tab-fav').addEventListener('click', function () {
     tabOn('fav');
     renderFavs();
@@ -636,6 +786,7 @@
   renderCats();
   applyFilter();
   renderFavs();
+  renderAi();
   show('discover');
   tabOn('discover');
 

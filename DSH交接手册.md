@@ -9,7 +9,7 @@
 GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展示 GitHub 上「值得中文用户知道」的开源项目（精选库模式），主打手机端可读性，附 star 实时回写、页码分页、收藏、分享海报、静态项目页、站点地图。旁边还有两块延伸：
 
 - **`ai/` AI 技能库子页**：63 条 skill / 插件 / MCP，按「装给哪个 AI + 解决什么问题」筛；
-- **两个小红书小工具**：「GitHub中文发现器」（发现器的小工具版，v1.0.5）与「开源项目速查」（速判器，v1.1.6）。
+- **两个小红书小工具**：「GitHub中文发现器」（发现器的小工具版，v1.0.6，含 AI 技能页签）与「开源项目速查」（速判器，v1.1.7）。
 
 内容运营靠人工精选 + 每小时 GitHub Actions 自动刷新 star 数据。
 
@@ -48,8 +48,8 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `timeline/` | 自动产物：更新记录页（按日期倒序，同一天先排功能更新、再排收录变更） |
 | `screenshots/` | PWA 安装预览图（manifest screenshots 引用，手工放进去的静态资源） |
 | `updates.json` | **自动产物**（build_timeline.py 生成）：首页更新状态条与最近上新读它（只用 `events[].added`），SW 里走 network-first；多出来的 `notes` 字段给时间线页自己用 |
-| `minitool/` | 小红书小工具「开源项目速查（速判器）」源码，当前 **v1.1.6** |
-| `minitool-finder/` | 小红书小工具「GitHub中文发现器」源码，当前 **v1.0.5** |
+| `minitool/` | 小红书小工具「开源项目速查（速判器）」源码，当前 **v1.1.7** |
+| `minitool-finder/` | 小红书小工具「GitHub中文发现器」源码，当前 **v1.0.6**（多一个 `ai-data.js`，由构建脚本从 `ai.json` 生成） |
 | `scripts/build_minitool.py` | 小工具构建：读 data.js（REPOS/USAGE/DETAIL/REPO_ZH）+ repos.json → 生成 `tool-data.js` → 打包 zip → 自动跑 `audit_artifact.py`。参数 `--app checker\|finder`、`--version x.y.z`、`--check`。**上传到平台仍需人工** |
 | `indexnow.py` | **v1.33.1**：从 sitemap 取全部 URL 推给 Bing/搜狗（IndexNow 协议，无需账号）；CI 每次构建后自动跑 |
 | `599d85….txt` / `4c57b8….txt` | IndexNow 密钥文件（各 32 位，站根托管，内容即 key 本身） |
@@ -513,18 +513,20 @@ render_nav(active="")   # 返回 <style>+<nav class="tabbar">…</nav>，当前�
 
 | 小工具 | 目录 | 后台 AppID | 当前版本 | 定位 |
 |---|---|---|---|---|
-| GitHub中文发现器 | `minitool-finder/` | `6b0679a60eddc300154ded02` | v1.0.5 | 发现器的小工具版：榜单 + 分类/用途筛选 + 四段详情 + 收藏 |
+| GitHub中文发现器 | `minitool-finder/` | `6b0679a60eddc300154ded02` | v1.0.6 | 发现器的小工具版：榜单 + 分类/用途筛选 + 四段详情 + 收藏 + **AI 技能页签**（72 条，按平台/用途筛、可搜） |
 | 开源项目速查（速判器） | `minitool/` | `6b056b4c6de59e001573b9aa` | v1.1.6 | 输入一个项目名/仓库路径 → 判断值不值得装 |
 
 **构建（一条命令）**：
 
 ```powershell
 python scripts/build_minitool.py --app finder   # 或 --app checker
-python scripts/build_minitool.py --app finder --version 1.0.6
+python scripts/build_minitool.py --app finder --version 1.0.7
 python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 data.js 是否一致
 ```
 
 它会：读 `data.js`（REPOS / USAGE / DETAIL / REPO_ZH）+ `repos.json` → 重算 24 期涨幅 → 写 `tool-data.js` → 打包 `GitHub中文发现器-vX.Y.Z.zip` / `开源项目速查-vX.Y.Z.zip` → **自动跑 `.skill/minitool-zip-builder/scripts/audit_artifact.py`**（4 个文件、0 warning 才算过）。
+
+**AI 技能页签的数据从哪来**：`--app finder` 会先读 `ai.json` 生成 `minitool-finder/ai-data.js`（字段 `[仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 作者在用, 来源, 最近推送]`），再打包进 zip；所以 `ai.json` 一改，重跑一次 finder 就同步，**别手改 `ai-data.js`**。速判器（`--app checker`）不带这一页。
 
 **上传（只能人工）**：小工具容器离线，页面没法运行时拉数据，数据全部预生成进 `tool-data.js`；后台表单要重填名称 / 简介 / 图标 / 封面 / 场景标签（选「实用工具」，别选「学习知识」），提交后等审核。zip 上限 10MiB，现在都是 40–50KB。
 
