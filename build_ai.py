@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """build_ai.py — AI 技能库子页生成器（v1.45.0）
 
@@ -40,6 +40,22 @@ h1{font-size:23px;margin:18px 0 6px;line-height:1.35}
 .lead{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
   border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.75;margin:14px 0}
 .lead b{color:var(--text)}
+/* v1.46.0：DSH 专区。单独一块，不做成子页 —— 子页会把 42 条拆到另一个入口，
+   新人从搜索进来还是落在这页，专区只是给老用户一个直达按钮。 */
+.zone{background:linear-gradient(180deg,rgba(127,127,127,.10),rgba(127,127,127,.02));
+  border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:9px;padding:13px 15px;margin:18px 0 2px}
+.zone .zh-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.zone .zt{font-size:15px;font-weight:600;color:var(--text)}
+.zone .zn{font-size:12px;color:var(--accent);border:1px solid var(--border);
+  border-radius:10px;padding:1px 8px;line-height:1.6}
+.zone p{margin:8px 0 11px;font-size:13px;line-height:1.75;color:var(--text2)}
+.zone p b{color:var(--text)}
+.zone .zb{display:inline-block;font-size:13px;padding:6px 14px;border-radius:7px;
+  background:var(--accent);color:#fff;text-decoration:none;line-height:1.6}
+.zone .zb:hover{filter:brightness(1.1)}
+.zone .zm{font-size:12px;color:var(--text2);margin-left:12px;text-decoration:none;
+  border-bottom:1px dashed var(--border)}
 h2.sec{font-size:15px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
 h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 .filters{position:sticky;top:var(--head);z-index:5;background:var(--bg);
@@ -159,17 +175,31 @@ def build():
             f'</article>'
         )
 
+    dsh_n = sum(1 for i in items if "dsh" in i["p"])
+
+    # 主站项目数不写死：它一直在涨，写死过一次就再也对不上了
+    try:
+        n_site = len(bp.load_data()["repos"])
+    except Exception:
+        n_site = 183
     body = f"""
 <div class="wrap">
- <div class="nav2"><a href="{BASE}/">← 回首页</a><a href="{BASE}/list.html">全部项目</a><a href="{BASE}/weekly/">每周涨星</a></div>
+ <div class="nav2"><a href="{BASE}/">← 回首页</a><a href="{BASE}/list.html">全部项目</a><a href="#dsh">DSH 专区</a><a href="{BASE}/weekly/">每周涨星</a></div>
  <h1>AI 技能库</h1>
- <p class="sub">这里是「装进 AI 助手里的东西」——skill、插件、MCP 服务器。和主站的 183 个开源项目分开收，因为那是装给你自己的软件，这些是装给 AI 的。</p>
+ <p class="sub">这里是「装进 AI 助手里的东西」——skill、插件、MCP 服务器。和主站的 {n_site} 个开源项目分开收，因为那是装给你自己的软件，这些是装给 AI 的。</p>
 
  <div class="lead">
   <b>为什么单独一页：</b>主站按「干什么用」分类开源项目，但技能和插件不是软件，它们的分类轴是<b>装给哪个 AI</b> + <b>解决什么问题</b>。混在一起会两头都搜不到。
  </div>
 
- <h2 class="sec">全部 {len(items)} 个 <span class="m">按平台和用途筛</span></h2>
+ <div class="zone" id="dsh">
+  <div class="zh-h"><span class="zt">DeepSeek Harness 专区</span><span class="zn">{dsh_n} 个</span></div>
+  <p><b>DSH 跟别家不是一个路数。</b>Claude Code、Codex、Cursor 基本只能加 MCP，DSH 是万物皆插件：界面、输入框、浏览器、手机端、开机自启都能换，所以这一栏长得最快，也最容易挑花眼。<b>先想清楚要换掉哪一块</b>，再往下翻。</p>
+  <a class="zb" href="?p=dsh">只看这 {dsh_n} 个 →</a>
+  <a class="zm" href="{BASE}/ai/">还是看全部 {len(items)} 个</a>
+ </div>
+
+ <h2 class="sec" id="all">全部 {len(items)} 个 <span class="m">按平台和用途筛</span></h2>
  <div class="filters">
   <div class="frow"><span class="lab">平台</span>{chips("plat", plats)}</div>
   <div class="frow"><span class="lab">用途</span>{chips("use", uses)}</div>
@@ -200,7 +230,7 @@ def build():
 
  <div class="rule">
   <b>收录标准</b>：能装在至少一个主流代理上 · 最近三个月有提交 · 不是纯链接清单（清单类单列）· 简介里写清适配哪个 AI，不用再点进仓库猜。<br>
-  <b>数据</b>：星数和更新时间取自 GitHub，最后核对 2026-12-02。技能类仓库改得快，装之前以仓库 README 为准。
+  <b>数据</b>：星数和更新时间取自 GitHub，最后核对 {esc(d["updated"])}。技能类仓库改得快，装之前以仓库 README 为准。
  </div>
 
  <footer>
@@ -240,6 +270,13 @@ def build():
   var pu = q.get('u'), pp = q.get('p');
   if (pu) {{ var t = document.querySelector('[data-use="' + pu + '"]'); if (t) t.click(); }}
   if (pp) {{ var t2 = document.querySelector('[data-plat="' + pp + '"]'); if (t2) t2.click(); }}
+  // ?p=dsh 时把标题换成专区版：同一页，只是收窄了范围，别让人以为跳走了
+  if (pp === 'dsh') {{
+    var h1 = document.querySelector('h1'), sb = document.querySelector('.sub');
+    if (h1) h1.textContent = 'DSH 专区';
+    if (sb) sb.textContent = 'DeepSeek Harness 的插件：能换界面、换输入框、换浏览器，也能装进手机。下面是全部 {len(items)} 个里筛出的 {dsh_n} 个，点「平台」的「全部」回到完整列表。';
+    document.title = 'DSH 专区 · {dsh_n} 个 DeepSeek Harness 插件与技能';
+  }}
 }})();
 </script>
 """
@@ -331,7 +368,7 @@ def build():
         f'<link rel="icon" href="{BASE}/icon.svg" type="image/svg+xml">\n'
         '<meta name="theme-color" content="#0d1117">\n'
         '<meta property="og:title" content="AI 技能库 · 装给 AI 的 skill、插件和 MCP">\n'
-        '<meta property="og:description" content="63 个 AI 技能与插件，按平台和用途整理，每个都写清装完会发生什么。">\n'
+        f'<meta property="og:description" content="{len(items)} 个 AI 技能与插件，按平台和用途整理，每个都写清装完会发生什么。">\n'
         f'<meta property="og:url" content="{BASE}/ai/">\n'
         '<meta property="og:type" content="website">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
