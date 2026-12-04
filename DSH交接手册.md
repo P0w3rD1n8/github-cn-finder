@@ -559,6 +559,9 @@ python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 dat
    - 再补 9 条新条目（github/github-mcp-server、modelcontextprotocol/servers、yamadashy/repomix、ddyosmani/agent-skills、
 extlevelbuilder/ui-ux-pro-max-skill、gentsmd/agents.md、sanjeed5/awesome-cursor-rules-mdc、op7418/dsh-guizang-design、wesome-dsh-plugin/awesome-dsh-plugin）。
    - **判据说明**：agent 本体（openclaw / hermes-agent / opencode / browser-use）仍不进技能库；Aider-AI/aider 停更（最后提交 2026-05-22）不收；PatrickJS/awesome-cursorrules（41k）虽有名但最后提交 2026-05-30，超三个月，**按门槛没收录**。
+   - **2026-12-04 二次扩容（v1.46.0）**：用户要「DSH 再多补一些，或者搞个 DSH 专区」。用 10 组 GitHub 搜索（dsh plugin / dsh-plugin / dsh skill / deepseek harness / topic:dsh-plugin / topic:deepseek-harness / "dsh- in:name" / deepseek harness plugin / dsh marketplace / ds harness，每组 sleep 7s 避限流）扫出 163 个候选 → 筛「未收录 · 未归档 · pushed≥2026-08-01 · star≥200」得 25 条，DSH 17→**42 条**，全站 72→**97 条**。脚本 `.tmp-pw/probe_dsh.py`（产出 `.tmp-pw/dsh_probe.json`）、`.tmp-pw/add_dsh25.py`（写入 ai.json，星数/更新日从 probe 回填）。
+   - **不收的口径（新增）**：破甲/破限类一律不收（dsh-purge 15272 / 6527、dsh-infinite-gen-5、dsh-unrestricted、dsh-purge-safe、dsh-jailbreak-workflow）；与 `dataelement/dsh-desktop` 撞名的另一个 dsh-desktop 暂不收。
+   - **DSH 专区不是子页**：做在 `ai/` 页顶的一块卡片（`id="dsh"`，nav2 有锚点），按钮 `?p=dsh` 复用已有平台筛选直达；JS 检测到 `pp==='dsh'` 时把 h1 切成「DSH 专区」、副标题和 `document.title` 同步换掉。**不要改成 `/ai/dsh/` 子页** —— 搜索进来的人会落错页。
 
 4. **仓库改名巡检** —— **2026-12-03 18:31 复跑：183 个全部正常，0 改名、0 删除**（脚本 .tmp-pw/rename_patrol.py，逐条 HEAD、不跟跳转、不需 token）。上一次 2026-11-24 是 172 个也全绿。做法（不需 token、不消耗 API 配额）：逐个 `HEAD https://github.com/<owner>/<repo>`，`AllowAutoRedirect=$false`；301/302 即改名，404 即已删除。也可跑 `verify_sync.py --links`（需 `GH_TOKEN`）。
 5. **宣传物料目录已不存在** —— 旧路径 `C:\Users\power\Documents\发现器开发-建议\` 与 `D:\发现器开发-建议` 均**已于 2026-12-02 永久删除**（回收站也没有）。若再需要视频/封面，用 `scripts/agnes_image.py` / `agnes_video.py`（本机已装成常驻工具，见 `docs/Agnes-接入说明.md`）重做，别再引用旧目录。
