@@ -33,24 +33,76 @@ APPS = {
     'finder': {'dir': 'minitool-finder', 'prefix': 'GitHub中文发现器', 'files': AI_FILES},
 }
 
+# ---- 小工具专用口径（网站不受影响）----
+# 1.0.7 被平台「综合审核」驳回（2026-12-04），与 1.0.6 的差异只有 25 条新条目，
+# 所以把措辞最容易被判违规的几条按平台口径收一收：能删的删，能改的改成中性描述。
+# 网站 ai/ 页仍用 ai.json 原文（网站不过平台审核）。
+TOOL_DROP = {
+    'DSH-APP/DSHA': '「免 ROOT / 免 Termux + 完整 Ubuntu」易被判为绕过系统限制',
+    'helloHub1212/dsh-windows-mcp': '「操作桌面、点按钮、虚拟机里试」易被判为外挂类',
+}
 
-def render_ai() -> str:
-    """ai.json -> 发现器小工具的 ai-data.js（离线技能库）。"""
+TOOL_REWRITE = {
+    'liguobao/ds-harness-remote': {
+        'w': '用 DSH 插件机制做的远程方案：电脑、手机、网页都能连回本机。',
+        'x': '等于把本机开放给外部访问，只在可信网络里开，访问口令先设好。',
+    },
+    'Fei-Craft/DS-Bot': {
+        'w': '给 DSH 配一组长期在线的机器人：主 bot 之外，还能让它们分工处理任务。',
+        'x': '长期在线的 bot 会持续吃 token，先算清一天的开销再挂。',
+    },
+    'omdsh-dev/dsh-browser': {
+        'w': '一个 Chrome 侧边栏扩展，让 DSH 直接操作浏览器页面，不靠截图识别。',
+        'x': '它能动的页面就是你当前开着的那些，权限范围先想清楚。',
+    },
+    'DDDMUC/dsh-free-search': {
+        'w': '给 DSH 加一个不需要额外申请搜索接口的联网搜索。',
+        'x': '公共通道通常有频率限制，重活还是配一个自己的。',
+    },
+    'ysr666/dsh-vision-router': {
+        'w': '给纯文本的 DSH 加一双眼睛：内置一条视觉链，需要时把图转给视觉模型。',
+        'x': '这条链要排队，急用会等。',
+    },
+    'elysia395/dsh-wallpaper-engine': {
+        'w': '把本机的动态壁纸搬进 DSH 网页界面，场景壁纸用内置开源引擎实时渲染。',
+    },
+    'MeteorNOX/DeepSeek-Balance-Whale-Widget': {
+        'w': '挂在界面右下角的小鲸鱼，实时显示余额，能拖拽吸附。',
+        'x': '要读你的余额信息，装之前确认它把数据发到哪。',
+    },
+    'shaobeichen/dsh-pocket': {
+        'w': '电脑上跑 dsh web，手机扫码就能同步看进度。',
+        'x': '别把它开放给不可信的网络，鉴权先配好。',
+    },
+}
+
+
+def render_ai() -> tuple[str, int]:
+    """ai.json -> 发现器小工具的 ai-data.js（离线技能库）。返回 (文本, 实际条数)。"""
     d = json.loads(read(os.path.join(ROOT, 'ai.json')))
     plats = {x['id']: x['zh'] for x in d['plats']}
     uses = {x['id']: x['zh'] for x in d['uses']}
     rows = []
+    dropped = 0
     for it in d['items']:
+        if it['n'] in TOOL_DROP:
+            dropped += 1
+            continue
+        item = dict(it)
+        item.update(TOOL_REWRITE.get(it['n'], {}))
+        it = item
         rows.append([
             it['n'], it.get('zh', ''), it['w'], it.get('who', ''), it.get('p', []),
             it['u'], it.get('h', ''), it.get('x', ''), it.get('s', 0),
             1 if it.get('mine') else 0, it.get('src', ''), it.get('d', ''),
         ])
     rows.sort(key=lambda r: -r[8])
+    if dropped:
+        print('小工具口径：按平台审核剔除 %d 条（%s）' % (dropped, '、'.join(TOOL_DROP)))
     out = [
         '/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · %d 条 · 整理日期 %s' % (len(rows), d.get('updated', '')),
         ' * 字段: [仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 是否作者在用, 来源, 最近推送]',
-        ' * 由 scripts/build_minitool.py 从 ai.json 生成，不要手改。 */',
+        ' * 由 scripts/build_minitool.py 从 ai.json 生成（小工具口径：TOOL_DROP / TOOL_REWRITE），不要手改。 */',
         'var AI_PLATS = ' + json.dumps(plats, ensure_ascii=False) + ';',
         'var AI_USES = ' + json.dumps(uses, ensure_ascii=False) + ';',
         'var AI_HOWS = ' + json.dumps(d['hows'], ensure_ascii=False) + ';',
@@ -59,7 +111,22 @@ def render_ai() -> str:
     out += ['  ' + json.dumps(r, ensure_ascii=False) + ',' for r in rows]
     out[-1] = out[-1][:-1]
     out.append('];')
-    return '\n'.join(out) + '\n'
+    n_dsh = sum(1 for r in rows if 'dsh' in r[4])
+    return '\n'.join(out) + '\n', len(rows), n_dsh
+
+
+def sync_finder_counts(n_ai: int, n_dsh: int) -> None:
+    """把条数写进小工具首页文案与专区卡片，避免每次扩容漏改写死的数字（1.0.7 漏过一次）。"""
+    path = os.path.join(ROOT, 'minitool-finder', 'index.html')
+    html = read(path)
+    new = re.sub(r'外加 \d+ 条装给 AI 用', '外加 %d 条装给 AI 用' % n_ai, html)
+    new = re.sub(r'技能库 \d+ 条为人工策展', '技能库 %d 条为人工策展' % n_ai, new)
+    new = re.sub(r'id="aiZoneN">\d+ 个<', 'id="aiZoneN">%d 个<' % n_dsh, new)
+    new = re.sub(r'只看这 \d+ 个 →', '只看这 %d 个 →' % n_dsh, new)
+    if new != html:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(new)
+        print('已同步首页文案：技能库 %d 条 / DSH 专区 %d 个' % (n_ai, n_dsh))
 
 
 
@@ -193,9 +260,12 @@ def main() -> int:
     print(f"已写入 {args.app}/tool-data.js（{os.path.getsize(tool_data)} 字节）")
 
     if args.app == 'finder':
+        ai_text, ai_count, ai_dsh = render_ai()
         with open(os.path.join(src, 'ai-data.js'), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(render_ai())
-        print('已写入 ai-data.js（%d 条技能）' % len(json.loads(read(os.path.join(ROOT, 'ai.json')))['items']))
+            f.write(ai_text)
+        print('已写入 ai-data.js（%d 条技能，其中 DSH %d；ai.json 共 %d 条）'
+              % (ai_count, ai_dsh, len(json.loads(read(os.path.join(ROOT, 'ai.json')))['items'])))
+        sync_finder_counts(ai_count, ai_dsh)
 
     version = args.version or bump(latest_version(APPS[args.app]['prefix']))
     zip_path = os.path.join(ROOT, f"{APPS[args.app]['prefix']}-v{version}.zip")

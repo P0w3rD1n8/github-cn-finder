@@ -1,6 +1,6 @@
-/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · 97 条 · 整理日期 2026-12-04
+/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · 95 条 · 整理日期 2026-12-04
  * 字段: [仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 是否作者在用, 来源, 最近推送]
- * 由 scripts/build_minitool.py 从 ai.json 生成，不要手改。 */
+ * 由 scripts/build_minitool.py 从 ai.json 生成（小工具口径：TOOL_DROP / TOOL_REWRITE），不要手改。 */
 var AI_PLATS = {"cc": "Claude Code", "codex": "Codex", "cursor": "Cursor", "gemini": "Gemini CLI", "dsh": "DeepSeek Harness", "mcp": "任意 MCP 客户端", "any": "通用"};
 var AI_USES = {"code": "写代码", "review": "审查与质量", "debug": "调试与理解代码", "design": "设计与前端", "docs": "写作与文档", "research": "科研与数据", "memory": "记忆与上下文", "tool": "提效工具", "list": "清单资源"};
 var AI_HOWS = {"cc-plugin": "在 Claude Code 里用 /plugin 搜名字装", "skill-dir": "把 skill 目录放进工作区（Claude Code → .claude/，Codex → .codex/，其余 → .skill/）", "mcp": "在客户端的 MCP 配置里加一条", "tool": "先当普通软件装上，再让代理调用它", "list": "直接看，不用装", "dsh-market": "在 DSH 的插件市场里搜名字装（或解压到工作区 .skill/）"};
@@ -61,14 +61,14 @@ var AI_DATA = [
   ["zilliztech/claude-context", "代码库上下文", "把整个代码库做成可检索的向量上下文，按需喂给代理。", "代理老说「我看不到那个文件」", ["cc", "codex", "cursor", "any"], "debug", "mcp", "要额外跑一个向量库，机器弱的会明显卡。", 12753, 0, "bigco", "2026-11-24"],
   ["MemTensor/MemOS", "记忆操作系统", "自进化的记忆层，混合检索、长期保存。", "想让代理真正「记得住」", ["any"], "memory", "tool", "概念重，是平台不是插件，别当小工具装。", 12574, 0, "community", "2026-12-04"],
   ["zhu1090093659/dsh-web", "网页生态", "把 DSH 的网页插件攒成一个生态，通过「创意工坊」分发安装。", "想在浏览器里用 DSH、又不想自己配环境的人", ["dsh"], "tool", "dsh-market", "创意工坊里的插件来源杂，装之前看清作者和更新日期。", 10737, 0, "community", "2026-12-04"],
-  ["Fei-Craft/DS-Bot", "常驻机器人团队", "给 DSH 配一组长期在线的机器人：主 bot 之外，bot 之间能互发消息、进群协作。", "想让 AI 一直在线接活的人", ["dsh"], "tool", "dsh-market", "长期在线的 bot 会持续吃 token，先算清一天的开销再挂。", 9797, 0, "community", "2026-12-04"],
+  ["Fei-Craft/DS-Bot", "常驻机器人团队", "给 DSH 配一组长期在线的机器人：主 bot 之外，还能让它们分工处理任务。", "想让 AI 一直在线接活的人", ["dsh"], "tool", "dsh-market", "长期在线的 bot 会持续吃 token，先算清一天的开销再挂。", 9797, 0, "community", "2026-12-04"],
   ["revfactory/harness", "代理团队设计器", "元技能：按你的领域，设计一组分工明确的代理。", "想让多个代理协作，但不知道怎么分工", ["cc", "any"], "code", "skill-dir", "先想清楚任务边界，不然设计出来的团队会互相踩。", 9427, 0, "community", "2026-09-28"],
   ["ranxianglei/billion-context", "超长会话", "把上下文压缩到能撑一个月的单会话，官方说法是几十亿 token 级。", "一次会话要聊很久，老是撞上下文上限", ["dsh"], "memory", "dsh-market", "它会重写历史消息，第一次发现对话变短别慌——那是压缩生效了。", 9033, 1, "community", "2026-12-04"],
-  ["elysia395/dsh-wallpaper-engine", "壁纸引擎", "把本机 Wallpaper Engine 的壁纸搬进 DSH 网页界面，场景壁纸用内置开源引擎实时渲染。", "对着界面一整天、想让它好看点的人", ["dsh"], "tool", "dsh-market", "实时渲染吃显存，笔记本用电池时建议先关掉。", 8795, 0, "community", "2026-12-04"],
+  ["elysia395/dsh-wallpaper-engine", "壁纸引擎", "把本机的动态壁纸搬进 DSH 网页界面，场景壁纸用内置开源引擎实时渲染。", "对着界面一整天、想让它好看点的人", ["dsh"], "tool", "dsh-market", "实时渲染吃显存，笔记本用电池时建议先关掉。", 8795, 0, "community", "2026-12-04"],
   ["ccch1mneyyy/dsh-TUI", "终端界面", "给 DSH 换一个终端界面：开销小、启动快，官方推荐过的 TUI 方案。", "习惯在终端里连着干几小时的人", ["dsh"], "tool", "dsh-market", "TUI 里没有图形面板，用之前确认你要用的插件都有命令行入口。", 8682, 0, "community", "2026-12-04"],
   ["firecrawl/firecrawl-mcp-server", "网页抓取", "Firecrawl 官方 MCP：搜索、抓取、批量爬，转成干净文本。", "要让代理读网页内容", ["cc", "cursor", "any"], "tool", "mcp", "要 API key，免费额度有限。", 7990, 0, "bigco", "2026-12-04"],
   ["yzfly/Awesome-MCP-ZH", "中文 MCP 指南", "中文的 MCP 精选与入门指南。", "英文看着费劲", ["mcp"], "list", "list", "更新比英文清单慢。", 7888, 0, "community", "2026-11-14"],
-  ["MeteorNOX/DeepSeek-Balance-Whale-Widget", "余额小鲸鱼", "挂在界面右下角的小鲸鱼，实时显示 DeepSeek 账户余额，能拖拽吸附。", "怕跑着跑着余额见底的人", ["dsh"], "tool", "dsh-market", "要读你的账户信息，装之前确认它把数据发到哪。", 7544, 0, "community", "2026-10-11"],
+  ["MeteorNOX/DeepSeek-Balance-Whale-Widget", "余额小鲸鱼", "挂在界面右下角的小鲸鱼，实时显示余额，能拖拽吸附。", "怕跑着跑着余额见底的人", ["dsh"], "tool", "dsh-market", "要读你的余额信息，装之前确认它把数据发到哪。", 7544, 0, "community", "2026-10-11"],
   ["PC2005-cloud/dsh-pet", "桌面宠物", "一行命令装好的透明小桌宠，能多开、能改大小位置，还能用 AI 视频自造素材。", "喜欢桌面有点活物的人", ["dsh"], "tool", "dsh-market", "纯装饰，不提升任何能力；开多了会挡住界面。", 7002, 0, "community", "2026-12-04"],
   ["vinvcn/mattpocock-skills-zh-CN", "Matt Pocock 技能中文版", "把 Matt Pocock 那套工程技能翻成中文，人工审过每次更新，Claude Code、Codex、DSH 都能装。", "想要成熟方法论、但英文读着累的人", ["cc", "codex", "dsh"], "code", "skill-dir", "翻译会滞后上游几天，追新版本还是看原仓库。", 6316, 0, "community", "2026-12-02"],
   ["netease-youdao/LobsterAI", "有道本地助手", "网易有道做的本地桌面 agent，底层就是 DSH，带 Office 文档的原生编辑。", "要在本地处理 Word/Excel、又不想数据出机器的人", ["dsh"], "tool", "tool", "它自带一套 DSH 配置，和你原来的可能打架，装之前先备份。", 6244, 0, "bigco", "2026-12-04"],
@@ -79,23 +79,21 @@ var AI_DATA = [
   ["exa-labs/exa-mcp-server", "语义搜索", "Exa 官方 MCP，按意思搜网页而不是按关键词。", "想找「类似这个」的资料", ["cc", "cursor", "any"], "tool", "mcp", "同样要 key，中文内容覆盖一般。", 5296, 0, "bigco", "2026-12-02"],
   ["Manavarya09/design-extract", "设计提取", "一条命令扒下任意网站的设计系统：色板、字阶、间距、组件。", "想抄一个网站的视觉，又不想手工量", ["cc", "cursor", "any"], "design", "skill-dir", "只提取样式不提取版权，别整站照搬。", 5271, 0, "community", "2026-12-02"],
   ["liustack/modlens", "视觉插件", "给纯文本模型补上「看图」能力。", "用的模型不支持图片", ["dsh"], "tool", "dsh-market", "识图效果取决于接的后端模型。", 5145, 0, "community", "2026-11-25"],
-  ["liguobao/ds-harness-remote", "远程访问", "用 DSH 插件机制做的远程方案：P2P、端到端加密，电脑、手机、网页都能连回本机。", "在公司和家里两台机器之间来回切的人", ["dsh"], "tool", "dsh-market", "本质是把本机暴露到公网，先确认加密和鉴权都开着。", 4207, 0, "community", "2026-12-04"],
+  ["liguobao/ds-harness-remote", "远程访问", "用 DSH 插件机制做的远程方案：电脑、手机、网页都能连回本机。", "在公司和家里两台机器之间来回切的人", ["dsh"], "tool", "dsh-market", "等于把本机开放给外部访问，只在可信网络里开，访问口令先设好。", 4207, 0, "community", "2026-12-04"],
   ["xmanrui/dsh-im", "IM 接入", "把飞书、微信、钉钉、QQ、Slack、Telegram 接进 DSH。", "想在外面用手机指挥家里的电脑", ["dsh"], "tool", "dsh-market", "等于把电脑暴露给聊天软件，权限要收紧。", 3982, 0, "community", "2026-12-02"],
-  ["DSH-APP/DSHA", "安卓直装版", "免 ROOT、免 Termux，在安卓手机上直接跑 DSH，带完整 Ubuntu 环境。", "只有手机、没有电脑可折腾的人", ["dsh"], "tool", "tool", "手机上跑完整环境吃内存和电，运存小的机器会卡。", 3837, 0, "community", "2026-11-27"],
   ["sanjeed5/awesome-cursor-rules-mdc", "Cursor 规则生成", "按库生成 Cursor 的 .mdc 规则文件，省得自己一条条写「这个框架该怎么用」。", "用 Cursor 但项目规则一直是空的", ["cursor"], "code", "tool", "生成的是通用最佳实践，不是你这个项目的约定；直接套会和现有代码风格打架。", 3588, 0, "community", "2026-11-23"],
   ["chuspeeism/dashi-taskboard", "任务面板", "能嵌进界面的任务面板，把长任务拆成看得见的卡片，DSH 和 Codex 都能用。", "一次要跑好几件事的人", ["dsh", "codex"], "tool", "dsh-market", "任务多了面板本身也会乱，先定一套自己的命名。", 3579, 0, "community", "2026-12-03"],
-  ["helloHub1212/dsh-windows-mcp", "Windows 桌面自动化", "让 DSH 通过 MCP 直接操作 Windows 桌面：开程序、点按钮、读窗口。", "想让 AI 替自己点鼠标的人", ["dsh"], "tool", "dsh-market", "等于把整台电脑交给它，先在小号环境或虚拟机里试。", 3304, 0, "community", "2026-11-30"],
-  ["shaobeichen/dsh-pocket", "口袋访问", "电脑上跑 dsh web，手机扫码就能同步看，局域网和公网都行。", "想躺床上看它干活的人", ["dsh"], "tool", "dsh-market", "公网模式要自己解决鉴权，别直接把端口暴露出去。", 3246, 0, "community", "2026-11-22"],
+  ["shaobeichen/dsh-pocket", "口袋访问", "电脑上跑 dsh web，手机扫码就能同步看进度。", "想躺床上看它干活的人", ["dsh"], "tool", "dsh-market", "别把它开放给不可信的网络，鉴权先配好。", 3246, 0, "community", "2026-11-22"],
   ["NanmiCoder/dsh-agent-teams", "多智能体团队", "让多个 agent 组队：分工、并行、互相通信，一起啃复杂任务。", "任务大到单个 agent 会跑偏的人", ["dsh"], "tool", "dsh-market", "几个 agent 同时跑就是几份 token，先拿小任务试水。", 3204, 0, "community", "2026-12-01"],
   ["zilliztech/memsearch", "统一记忆层", "一套记忆，Claude Code、Codex、DeepSeek Harness 共用。", "在好几个工具之间来回切", ["cc", "codex", "dsh"], "memory", "dsh-market", "要先起一个本地服务，纯网页用户用不上。", 2995, 1, "bigco", "2026-12-03"],
   ["sixtysevenlf/dsh-blender-plugin", "Blender 直连", "15 个模型工具，让 AI 驱动 GUI 版 Blender：视口、镜头、无头 worker、事务回滚。", "用 Blender 做建模或渲染的人", ["dsh"], "design", "dsh-market", "要装 Blender 本体和对应版本的插件，版本对不上会连不上。", 2420, 0, "community", "2026-12-03"],
   ["kenryu42/cc-safety-net", "执行前守卫", "在命令跑起来之前拦住破坏性 Git 和文件操作，顺手盯一下 SSH 密钥、.env 这类文件被谁读了。", "让 AI 直接在自己电脑上跑命令", ["cc", "dsh", "any"], "review", "dsh-market", "拦截按它的判断走，误伤正常命令时看提示里给的放行办法。", 2169, 1, "community", "2026-12-03"],
   ["shanliuling/dsh-image-gen", "图像生成", "在对话里直接生成、编辑、对比图片，内置 500+ 提示词和图库，支持 ComfyUI。", "写文案顺手要配图的人", ["dsh"], "design", "dsh-market", "接第三方图像模型要另外配 key，免费额度有限。", 1989, 0, "community", "2026-12-02"],
-  ["DDDMUC/dsh-free-search", "免费搜索", "给 DSH 加一个不用 API key 就能用的联网搜索。", "只想让它能查个东西、不想再注册账号的人", ["dsh"], "research", "dsh-market", "免 key 的通道通常有频率限制，重活还是配一个正式 key。", 1911, 0, "community", "2026-12-02"],
-  ["ysr666/dsh-vision-router", "视觉路由", "给纯文本的 DSH 加一双眼睛：内置免费视觉链，需要时把图转给视觉模型。", "用的模型不支持看图、但经常要贴截图的人", ["dsh"], "tool", "dsh-market", "免费视觉链要排队，急用会等。", 1316, 0, "community", "2026-12-04"],
+  ["DDDMUC/dsh-free-search", "免费搜索", "给 DSH 加一个不需要额外申请搜索接口的联网搜索。", "只想让它能查个东西、不想再注册账号的人", ["dsh"], "research", "dsh-market", "公共通道通常有频率限制，重活还是配一个自己的。", 1911, 0, "community", "2026-12-02"],
+  ["ysr666/dsh-vision-router", "视觉路由", "给纯文本的 DSH 加一双眼睛：内置一条视觉链，需要时把图转给视觉模型。", "用的模型不支持看图、但经常要贴截图的人", ["dsh"], "tool", "dsh-market", "这条链要排队，急用会等。", 1316, 0, "community", "2026-12-04"],
   ["op7418/dsh-guizang-design", "歸藏设计", "做图的设计技能：给定主题出视觉方向，含小红书 3:4 组图那套排版。", "要自己出封面、组图，又请不起设计师", ["dsh", "cc"], "design", "skill-dir", "它的审美偏固定风格，做多了几张会看出是同一个模子。", 1202, 0, "community", "2026-11-30"],
   ["omdsh-dev/dsh-mnemon", "可组合上下文", "把上下文拆成可插拔的来源和策略，按视图组合，而不是一股脑塞进提示词。", "上下文老是被撑爆的人", ["dsh"], "memory", "dsh-market", "要自己配策略，默认配置不一定适合你的项目。", 1199, 0, "community", "2026-12-03"],
-  ["omdsh-dev/dsh-browser", "浏览器接管", "一个 Chrome 侧边栏扩展，让 DSH 直接操作你的浏览器，不靠截图识别。", "要 AI 帮忙点网页、填表的人", ["dsh"], "tool", "dsh-market", "它能动的就是你登录着的那些账号，权限范围先想清楚。", 1182, 0, "community", "2026-11-22"],
+  ["omdsh-dev/dsh-browser", "浏览器接管", "一个 Chrome 侧边栏扩展，让 DSH 直接操作浏览器页面，不靠截图识别。", "要 AI 帮忙点网页、填表的人", ["dsh"], "tool", "dsh-market", "它能动的页面就是你当前开着的那些，权限范围先想清楚。", 1182, 0, "community", "2026-11-22"],
   ["Electricitysheep/dsh-handbook", "DSH 手册", "从装到写插件的中文手册：安装、插件开发、性能调优、多 agent 实测对比。", "刚上手、想系统看一遍的人", ["dsh"], "list", "list", "文档跟着版本走，界面截图容易过时，以官方文档为准。", 1051, 0, "community", "2026-11-04"],
   ["Han-1413141/dsh-cost-meter", "花费账本", "记每次会话花了多少、当天累计、预算用了百分之几，能按官方价和峰谷价算。", "想知道钱花在哪了", ["dsh"], "tool", "dsh-market", "金额按它的价格表算，和真实账单会有几毛到几块的差。", 793, 1, "community", "2026-12-03"],
   ["dream-num/dsh-univer-office", "在线 Office", "葡萄城（Univer）做的 Office 插件：表格、文档、演示直接开在 DSH 里。", "不想为看一眼表格再开一个软件的人", ["dsh"], "docs", "dsh-market", "功能比桌面版 Office 少，复杂公式和宏别指望。", 782, 0, "bigco", "2026-11-26"],
