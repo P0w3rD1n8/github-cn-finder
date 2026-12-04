@@ -1,7 +1,8 @@
-/* GitHub 中文发现器 · 离线小工具 v1.0.6
+/* GitHub 中文发现器 · 离线小工具 v1.0.7
  * 纯前端、无网络请求；数据来自内置 tool-data.js（截至 2026-11-28）。
  * 功能：榜单、分类/用途筛选、搜索、四段详情、收藏（本地缓存）、AI 技能库。
  * v1.0.2 修：收藏改用异步 getStorage（之前同步取值拿到 Promise，读不到历史收藏）。
+ * v1.0.7 加：AI 技能页顶部「DeepSeek Harness 专区」入口，技能库补到 97 条。
  */
 (function () {
   'use strict';
@@ -547,6 +548,26 @@
   function platName(id) { return AI_PLATS[id] || id; }
   function useName(id) { return AI_USES[id] || id; }
 
+  var AI_DSH = AIS.filter(function (it) { return it.plats.indexOf('dsh') >= 0; }).length;
+
+  function syncAiZone() {
+    var zone = $('aiZone');
+    if (!zone) return;
+    $('aiZoneN').textContent = AI_DSH + ' 个';
+    $('aiZoneBtn').textContent = '只看这 ' + AI_DSH + ' 个 →';
+    zone.className = aiPlat === 'dsh' ? 'aizone is-hide' : 'aizone';
+  }
+
+  if ($('aiZoneBtn')) {
+    $('aiZoneBtn').addEventListener('click', function () {
+      aiPlat = 'dsh';
+      aiUse = 'all';
+      aiQuery = '';
+      $('aq').value = '';
+      renderAi();
+    });
+  }
+
   function aiPlatChips() {
     var seen = {};
     AIS.forEach(function (it) {
@@ -629,6 +650,7 @@
 
   function renderAi() {
     renderAiChips();
+    syncAiZone();
     var q = aiQuery.toLowerCase();
     var rows = AIS.filter(function (it) { return aiMatch(it, q); });
     rows.sort(function (a, b) { return b.stars - a.stars; });
