@@ -171,10 +171,13 @@ $env:PYTHONPATH = "$PWD\.pylibs"     # playwright 装在工作区 .pylibs（见 
   而 `-c http.proxy=http://127.0.0.1:7897 -c https.proxy=...` 一次成功。
   **判据**：先 `Test-NetConnection github.com -Port 443`，通了再试；两种模式各试一次，哪个通用哪个。
   另一个坑：GitHub 不可达时 push 默认超时可达 **5 分钟**，批量重试前先探端口，避免白等。
-- **v1.46 补充（2026-12-05，换机器后必查）**：`git config --get http.proxy` 若为空，**直连一定失败**（`Connection was reset` / `Failed to connect to github.com:443`），看起来像网络断了其实是没配代理。
-  这台机器（用户 `power`）已设**仓库级**代理：`git config http.proxy http://127.0.0.1:7897`（同 `https.proxy`），写进 `.git/config`，换机器不会自动带过去。
-  排查顺序：① `Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'` 看 `ProxyServer`（本机 `127.0.0.1:7897`）→ ② `Get-NetTCPConnection -State Listen | Where LocalPort -eq 7897` 确认在听 → ③ `git config --get http.proxy`，空就补上。
-  **别只看 `HTTP_PROXY` 环境变量**——本机它是空的，但系统代理开着；git 不读 Windows 系统代理，必须显式配。
+- **v1.46 补充（2026-12-05，换机器后必查）**：**代理开/关决定 push 走哪条路，配错了两种都失败，且报错长得不一样**：
+  - 加速器**开** → 必须 `git -c http.proxy=http://127.0.0.1:7897 push origin main`（直连报 `Recv failure: Connection was reset` / `Failed to connect to github.com:443`）；
+  - 加速器**关** → 必须 `git -c http.proxy= push origin main` 走直连（若配了代理会报 `Failed to connect to github.com:443 over proxy 127.0.0.1 after 0 ms`）。
+  - 所以**不要在 `.git/config` 里写死 `http.proxy`**（12-05 写死过一次，用户关代理后立刻全挂），用 `-c` 临时指定最稳。
+  - 排查三步：① `Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'` 看 `ProxyServer`（本机 `127.0.0.1:7897`）→ ② `Get-NetTCPConnection -State Listen | Where LocalPort -eq 7897` 确认端口在听（**没输出 = 代理关着**）→ ③ 按上面两条选 `-c` 参数。
+  - **别只看 `HTTP_PROXY` 环境变量**——本机它是空的，但系统代理可能开着；git 不读 Windows 系统代理，必须显式指定。
+- **push 前先 rebase**：仓库有每日定时任务（`chore: 刷新 AI 技能库星数` / `chore: 新周快照`）自动提交，本地一落后就是 non-fast-forward。固定动作：`git -c http.proxy= pull --rebase origin main` 再 push。
 - git 在 `C:\Program Files\Git\cmd\git.exe`（不在 PATH，需全路径调用或用 `git` 若已配）。
 
 ### 5.2 push 仍失败时的备用通道：REST API 上传
