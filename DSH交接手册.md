@@ -2,14 +2,14 @@
 
 > 本手册写给 DeepSeek Harness（DSH）及任何接手者：项目全貌、文件职责、日常操作 SOP、上线流程、已知坑与凭据位置。按手册即可独立继续运营「GitHub 中文发现器」。
 >
-> **最近更新：2026-12-03**（v1.45.3：收藏防丢加固、技能页收藏、全站底部导航统一、更新页补录人工条目）。§1 / §2 / §5.11 / §5.13 / §6 / §7 / §8 已按现状校正。**历史版本明细看 README 的「版本历史」**，§6 只保留最新状态与待办，不重复贴旧快照。
+> **最近更新：2026-12-06**（v1.46.0 收尾 + 发现器 1.0.9 过审结论 + 12-05 数据复核）。**新人接手顺序：先读 `当前进行中.md`（当前状态 / 下一步 / 已定论的坑），再按需翻本手册的对应章节。** 历史版本明细看 README 的「版本历史」，§6 只保留最新状态与待办，不重复贴旧快照。
 
 ## 0. 项目一句话
 
 GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展示 GitHub 上「值得中文用户知道」的开源项目（精选库模式），主打手机端可读性，附 star 实时回写、页码分页、收藏、分享海报、静态项目页、站点地图。旁边还有两块延伸：
 
-- **`ai/` AI 技能库子页**：63 条 skill / 插件 / MCP，按「装给哪个 AI + 解决什么问题」筛；
-- **两个小红书小工具**：「GitHub中文发现器」（发现器的小工具版，v1.0.7，含 AI 技能页签 97 条 + DSH 专区入口）与「开源项目速查」（速判器，v1.1.7）。
+- **`ai/` AI 技能库子页**：97 条 skill / 插件 / MCP（其中 DSH 生态 42 条），按「装给哪个 AI + 解决什么问题」筛，页顶有 DSH 专区；
+- **两个小红书小工具**：「GitHub中文发现器」（发现器的小工具版，**v1.0.9**，含 AI 技能页签 **94 条**、DSH 39；页顶专区卡片已撤）与「开源项目速查」（速判器，v1.1.7）。
 
 内容运营靠人工精选 + 每小时 GitHub Actions 自动刷新 star 数据。
 
@@ -49,7 +49,7 @@ GitHub 中文发现器：一个纯静态 PWA 网站，用中文名收录并展�
 | `screenshots/` | PWA 安装预览图（manifest screenshots 引用，手工放进去的静态资源） |
 | `updates.json` | **自动产物**（build_timeline.py 生成）：首页更新状态条与最近上新读它（只用 `events[].added`），SW 里走 network-first；多出来的 `notes` 字段给时间线页自己用 |
 | `minitool/` | 小红书小工具「开源项目速查（速判器）」源码，当前 **v1.1.7** |
-| `minitool-finder/` | 小红书小工具「GitHub中文发现器」源码，当前 **v1.0.7**（多一个 `ai-data.js`，由构建脚本从 `ai.json` 生成） |
+| `minitool-finder/` | 小红书小工具「GitHub中文发现器」源码，当前 **v1.0.9**（多一个 `ai-data.js`，由构建脚本从 `ai.json` 生成） |
 | `scripts/build_minitool.py` | 小工具构建：读 data.js（REPOS/USAGE/DETAIL/REPO_ZH）+ repos.json → 生成 `tool-data.js` → 打包 zip → 自动跑 `audit_artifact.py`。参数 `--app checker\|finder`、`--version x.y.z`、`--check`。**上传到平台仍需人工** |
 | `indexnow.py` | **v1.33.1**：从 sitemap 取全部 URL 推给 Bing/搜狗（IndexNow 协议，无需账号）；CI 每次构建后自动跑 |
 | `599d85….txt` / `4c57b8….txt` | IndexNow 密钥文件（各 32 位，站根托管，内容即 key 本身） |
@@ -520,14 +520,14 @@ render_nav(active="")   # 返回 <style>+<nav class="tabbar">…</nav>，当前�
 
 | 小工具 | 目录 | 后台 AppID | 当前版本 | 定位 |
 |---|---|---|---|---|
-| GitHub中文发现器 | `minitool-finder/` | `6b0679a60eddc300154ded02` | v1.0.7 | 发现器的小工具版：榜单 + 分类/用途筛选 + 四段详情 + 收藏 + **AI 技能页签**（97 条，按平台/用途筛、可搜）+ AI 页顶部「DeepSeek Harness 专区」入口（42 条，点一下即筛） |
+| GitHub中文发现器 | `minitool-finder/` | `6b0679a60eddc300154ded02` | **v1.0.9** | 发现器的小工具版：榜单 + 分类/用途筛选 + 四段详情 + 收藏 + **AI 技能页签**（**94 条**，其中 DSH 39，按平台/用途筛 + 可搜）。**AI 页顶原有一块「DSH 专区」卡片，1.0.9 已撤，别再恢复**（见下「驳回机制的定论」） |
 | 开源项目速查（速判器） | `minitool/` | `6b056b4c6de59e001573b9aa` | v1.1.7 | 输入一个项目名/仓库路径 → 判断值不值得装 |
 
 **构建（一条命令）**：
 
 ```powershell
 python scripts/build_minitool.py --app finder   # 或 --app checker
-python scripts/build_minitool.py --app finder --version 1.0.7
+python scripts/build_minitool.py --app finder --version 1.0.10
 python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 data.js 是否一致
 ```
 
@@ -535,9 +535,9 @@ python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 dat
 
 **AI 技能页签的数据从哪来**：`--app finder` 会先读 `ai.json` 生成 `minitool-finder/ai-data.js`（字段 `[仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 作者在用, 来源, 最近推送]`），再打包进 zip；所以 `ai.json` 一改，重跑一次 finder 就同步，**别手改 `ai-data.js`**。速判器（`--app checker`）不带这一页。
 
-**AI 页顶的 DSH 专区（v1.0.7 起）**：`index.html` 里 `#aiZone` 一块卡片（`#aiZoneN` 条数、`#aiZoneBtn` 按钮），`app.js` 里 `AI_DSH` 由 `AIS` 现算（`plats.indexOf('dsh') >= 0`），`syncAiZone()` 在每次 `renderAi()` 开头刷新文案、并在 `aiPlat === 'dsh'` 时把整块 `is-hide` 藏掉（已经在看专区了，不再给按钮）。点按钮 = `aiPlat='dsh'` + 清空 `aiUse`/`aiQuery` + 清空输入框。样式在 `app.css` 的 `.aizone*`（含 `prefers-color-scheme: dark` 一套），条数由构建同步（见下条）。
+**AI 页顶的 DSH 专区卡片（v1.0.7 加、v1.0.9 撤，别再恢复）**：曾经是 `index.html` 里 `#aiZone` 一块渐变卡片（`#aiZoneN` 条数、`#aiZoneBtn` 按钮 + `app.js` 的 `syncAiZone()` + `app.css` 的 `.aizone*`），技术上没坏，**但它就是 1.0.7 / 1.0.8 两次被驳回的原因**——审核把它当「小工具内的推广位」。1.0.9 删掉这块后当天过审。想给 DSH 做入口就用已有的筛选 chip（`DeepSeek Harness`，可筛出 39 条），功能一样不少。`sync_finder_counts()` 里与卡片相关的两条正则（`id="aiZoneN"`、`只看这 N 个 →`）现在匹配不到任何东西，**空转但无害，别为它们改代码**。
 
-**首页文案里的数字不再手改**：`--app finder` 构建时会跑 `sync_finder_counts()`，用正则把 `index.html` 里「外加 N 条装给 AI 用」「技能库 N 条为人工策展」「`#aiZoneN` N 个」「只看这 N 个 →」四处数字改成实际条数（v1.0.7 就是漏改了这几处死数字）。所以改 `ai.json` 后**直接重跑构建**，别手改 HTML。
+**首页文案里的数字不再手改**：`--app finder` 构建时会跑 `sync_finder_counts()`，用正则把 `index.html` 里「外加 N 条装给 AI 用」「技能库 N 条为人工策展」两处数字改成实际条数（v1.0.7 就是漏改了这几处死数字）。所以改 `ai.json` 后**直接重跑构建**，别手改 HTML。
 
 **小工具口径 ≠ 网站口径（v1.0.8 起）**：`ai.json` 是单一数据源（网站 `ai/` 页读它），但小工具受小红书审核，`build_minitool.py` 顶部有两张表把口径收紧：
 - `TOOL_DROP`：整条不进包（现 3 条：`DSH-APP/DSHA`「免 ROOT / 免 Termux」、`helloHub1212/dsh-windows-mcp`「操作桌面、点按钮」、`vinvcn/mattpocock-skills-zh-CN`「他人作品翻译版」）；
@@ -568,7 +568,7 @@ python scripts/build_minitool.py --check        # 只比对 tool-data.js 与 dat
 
 ## 6. 当前状态与待办
 
-> **最新状态（2026-12-04 核对）**：线上 **v1.46.0**（SW `gh-cn-v64`），**183 个项目 / 14 个分类**，子页 **`ai/` AI 技能库（97 条，其中 DSH 42 条，页顶有 DSH 专区）**，另有 `timeline/`、`weekly/`、`annual/`、5 个合辑、`list.html`。
+> **最新状态（2026-12-06 核对）**：线上 **v1.46.0**（SW `gh-cn-v64`），**183 个项目 / 14 个分类**，子页 **`ai/` AI 技能库（97 条，其中 DSH 42 条，页顶有 DSH 专区）**，另有 `timeline/`、`weekly/`、`annual/`、5 个合辑、`list.html`。小工具侧：速判器 v1.1.7、发现器 **v1.0.9**（94 条，无专区卡片）。**运营层面的最新判断（数据结论、下一步、已定论的坑）看 `当前进行中.md`，本节只记站的形态。**
 > 分类：开发者工具 21 / 学编程 20 / 手机 App 18 / 网页界面 17 / 游戏娱乐 16 / 后台服务 15 / 影音与直播 14 / AI 对话与写作 12 / 办公与效率 12 / 文件与系统 9 / AI 生成与图像 8 / AI 模型与框架 8 / 网络与下载 7 / 安全与隐私 6。
 > 首页每页 24 个 → 8 页（末页 15 卡）；**sitemap 200 条** = 183 项目 + 首页 + list.html + 合辑 5 + 周刊 4 + timeline/subscribe/annual/ai 等附加页。
 > **数字随收录变动**：项目数数 `data.js` 里的 `{n:"`；sitemap = 项目数 + 2 + 附加页；末页卡数 = 项目数 − 24×(页数−1)。
