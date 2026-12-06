@@ -31,9 +31,10 @@ _archive/
 # 极空间/Syncthing 冲突副本（两端同时改同一文件时生成）
 *.sync-conflict-*
 
-# Agnes 生图/生视频产物（体积大，不入库；脚本见 scripts/）
-content/生图/
-content/生视频/
+# 整个 content/ 是运营工作目录（笔记文案、封面图、Skill 源文件、数据记录、发布说明、生图生视频产物），
+# 一律不进仓库。站点页面与图片都在仓库根目录，没有任何页面依赖 content/。
+# 目录级排除 = 以后往里丢什么都不会被 git 收进来。靠极空间在两台间同步。
+/content/
 
 # MemSearch 记忆库（本机/个人数据）
 .memsearch/
@@ -41,5 +42,3 @@ content/生视频/
 # 交接文档（含本机路径与运营底稿，不随站点公开发布；靠极空间在两台间同步）
 /当前进行中.md
 /DSH交接手册.md
-/content/小红书数据记录.md
-/content/网站数据记录.md
