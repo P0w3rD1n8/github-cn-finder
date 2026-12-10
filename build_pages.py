@@ -31,6 +31,10 @@ OG_DIR_URL = BASE_URL + "/og"
 
 PAGE_CSS = """\
 :root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
 a{color:var(--accent);text-decoration:none}
@@ -87,6 +91,49 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs li{margin:3px 0}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
 """
 
 
@@ -267,7 +314,7 @@ def build_docs_summary(ds):
     """渲染「官方文档摘要」区块；ds 为空（无条目）返回空串；降级条目只渲染定位+日期免责。"""
     if not ds:
         return ""
-    parts = ['<section class="docs"><h2>📖 官方文档摘要</h2>']
+    parts = ['<section class="docs"><h2>官方文档摘要</h2>']
     positioning = ds.get("positioning") or ""
     if positioning:
         parts.append(
@@ -312,6 +359,18 @@ def build_docs_summary(ds):
     return "".join(parts)
 
 
+def pretty_detail(det):
+    """v1.49.0：正文行首的 emoji（🧩🛠💻🚀…）去掉，**xx** 转粗体，行首「标签：」加粗。"""
+    out = []
+    for line in str(det).split("\n"):
+        t = esc(line)
+        t = re.sub(r"^[^\w\u4e00-\u9fff*`\[\]\(（【]+", "", t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        t = re.sub(r"^([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z0-9 ]{0,7})：", r"<b>\1</b>：", t, count=1)
+        out.append(t)
+    return "\n".join(out)
+
+
 def build_project_page(n, r, ctx):
     owner = n.split("/")[0]
     repo = n.split("/")[1]
@@ -329,12 +388,12 @@ def build_project_page(n, r, ctx):
         meta_row.append('<span class="tag">' + esc(r["c"]) + "</span>")
     if r.get("l"):
         meta_row.append('<span class="tag">' + esc(r["l"]) + "</span>")
-    meta_row.append('<span class="star">⭐ ' + esc("{:,}".format(int(r.get("s") or 0))) + " 星标</span>")
+    meta_row.append('<span class="star">★ ' + esc("{:,}".format(int(r.get("s") or 0))) + " 星标</span>")
     meta_html = " · ".join(meta_row) if meta_row else ""
 
     detail_html = ""
     if det:
-        detail_html = '<section class="detail">' + esc(det) + "</section>"
+        detail_html = '<section class="detail">' + pretty_detail(det) + "</section>"
     else:
         detail_html = '<section class="detail">暂无中文详情，可前往 GitHub 查看项目原文介绍。</section>'
 
@@ -344,7 +403,7 @@ def build_project_page(n, r, ctx):
         bio = author_bio.get("b", "") if isinstance(author_bio, dict) else author_bio
         if bio:
             author_html = (
-                '<div class="detail-tip">👤 维护者 <a href="https://github.com/'
+                '<div class="detail-tip">维护者 <a href="https://github.com/'
                 + esc(owner)
                 + '" target="_blank" rel="noopener">'
                 + esc(owner)
@@ -358,13 +417,13 @@ def build_project_page(n, r, ctx):
         mirror_html = (
             '<a class="btn ghost" href="'
             + esc(gc_url)
-            + '" target="_blank" rel="noopener">⚡ GitCode 国内镜像</a>'
+            + '" target="_blank" rel="noopener">GitCode 国内镜像</a>'
         )
     elif gt_url:
         mirror_html = (
             '<a class="btn ghost" href="'
             + esc(gt_url)
-            + '" target="_blank" rel="noopener">⚡ Gitee 国内镜像</a>'
+            + '" target="_blank" rel="noopener">Gitee 国内镜像</a>'
         )
 
     # P0：JSON-LD（schema.org SoftwareApplication）。原始值不做 HTML 转义，
@@ -393,7 +452,7 @@ def build_project_page(n, r, ctx):
             return "{:,}".format(int(v)) if isinstance(v, (int, float)) else "—"
 
         stats_html = (
-            '<section class="stats"><h2>📊 项目数据</h2><div class="stat-grid">'
+            '<section class="stats"><h2>项目数据</h2><div class="stat-grid">'
             '<div><b>' + _num("s") + "</b><span>星标</span></div>"
             '<div><b>' + _num("fk") + "</b><span>Fork</span></div>"
             '<div><b>' + _num("iu") + "</b><span>未解决 Issue</span></div>"
@@ -424,13 +483,13 @@ def build_project_page(n, r, ctx):
                 + esc(BASE_URL + "/p/" + xf)
                 + '">'
                 + esc(xzh)
-                + '</a></span><span class="st">⭐ '
+                + '</a></span><span class="st">★ '
                 + esc("{:,}".format(int(x.get("s") or 0)))
                 + "</span></div>"
             )
         if rel_items:
             related_html = (
-                '<section class="related"><h2>📚 相关项目（' + esc(cat) + '）</h2>'
+                '<section class="related"><h2>相关项目（' + esc(cat) + '）</h2>'
                 + "".join(rel_items)
                 + '<a class="related-more" href="' + esc(BASE_URL + "/list.html")
                 + '">查看全部 →</a></section>'
@@ -441,7 +500,7 @@ def build_project_page(n, r, ctx):
     cat_q = urllib.parse.quote(cat) if cat else ""
     promo_html = (
         '<section class="site-promo">'
-        '<div class="sp-title">🧭 这一页来自「GitHub 中文发现器」</div>'
+        '<div class="sp-title">这一页来自「GitHub 中文发现器」</div>'
         '<div class="sp-desc">收录了 '
         + str(total_repos)
         + " 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），"
@@ -469,7 +528,7 @@ def build_project_page(n, r, ctx):
         + esc(BASE_URL + "/repos.json")
         + '",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){'
         + "if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!==\"number\")return;"
-        + 's.textContent="⭐ "+e.s.toLocaleString("en-US")+" 星标";'
+        + 's.textContent="★ "+e.s.toLocaleString("en-US")+" 星标";'
         + "var dt=new Date(d.updated);if(isNaN(dt))return;"
         + 'var t=dt.toLocaleString("zh-CN",{hour12:false});'
         + 's.title="数据截至 "+t;'
@@ -479,10 +538,11 @@ def build_project_page(n, r, ctx):
     )
 
     page = """<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__CANONICAL__">
@@ -493,7 +553,7 @@ __LDJSON__
 <meta property="og:title" content="__OGT__">
 <meta property="og:description" content="__DESC__">
 <meta property="og:image" content="__OGIMG__">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 __CSS__
 </style>
@@ -513,7 +573,7 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <header class="site-head">
-  <span class="logo">🧭 GitHub 中文发现器</span>
+  <span class="logo">GitHub 中文发现器</span>
   <a class="back" href="__HOME__">← 回首页看全部项目</a>
 </header>
 <main class="container">
@@ -530,7 +590,7 @@ var _hmt = _hmt || [];
   __AUTHOR__
   __RELATED__
   __PROMO__
-  <div class="foot-note">💡 说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
+  <div class="foot-note">说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
 </main>
 <footer>© GitHub 中文发现器 · <a href="__HOME__">返回全部精选</a></footer>
 __STARSCRIPT__
@@ -575,21 +635,22 @@ def build_list_page(repos, ctx):
             + esc(zh)
             + '</a></span><span class="ds">'
             + esc(desc)
-            + '</span><span class="st">⭐ '
+            + '</span><span class="st">★ '
             + esc("{:,}".format(int(r.get("s") or 0)))
             + "</span></div>"
         )
     today = datetime.date.today().isoformat()
     return """<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>全部精选 - GitHub 中文发现器</title>
 <meta name="description" content="GitHub 中文发现器：全部精选开源项目清单，共 __CNT__ 个，全中文介绍。">
 <link rel="canonical" href="__BASE__/list.html">
 <link rel="icon" href="__BASE__/icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 __CSS__
 </style>
@@ -609,7 +670,7 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <header class="site-head">
-  <span class="logo">🧭 GitHub 中文发现器</span>
+  <span class="logo">GitHub 中文发现器</span>
   <a class="back" href="__BASE__/">← 返回首页</a>
 </header>
 <main class="container">
