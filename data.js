@@ -188,6 +188,16 @@ const USAGE = {
   "excalidraw/excalidraw":["普通用户","设计师"],
   "zhongyang219/TrafficMonitor":["普通用户"],
   "KDE/krita":["设计师","普通用户"],
+  "storytold/photocraft":["普通用户","设计师","自媒体创作者"],
+  "Niko1221/Strata":["程序员","普通用户"],
+  "yetone/magpie":["程序员"],
+  "anefzaoui/misterdownloadmanager":["普通用户","程序员"],
+  "Ray-lea/Argus":["普通用户","程序员"],
+  "Koimsurai/Arke":["普通用户","程序员"],
+  "Minireel/HGhub":["普通用户"],
+  "firecrawl/anydoc":["程序员","自媒体创作者","普通用户"],
+  "RoutineMiku/apkstart":["普通用户","游戏玩家"],
+  "krisgfx9/Wireless-Device-Battery-Monitor":["普通用户","游戏玩家"],
 };
 
 const REPOS = [
@@ -393,6 +403,18 @@ const REPOS = [
 {n:"dani-garcia/vaultwarden",d:"自建密码库：轻量服务端，官方 Bitwarden 客户端照样能用",s:71854,l:"Rust",c:"安全与隐私"},
 {n:"AdguardTeam/AdGuardHome",d:"全屋 DNS 去广告：路由器指过来，手机电脑电视一起干净",s:38962,l:"TypeScript",c:"安全与隐私"},
 {n:"nilaoda/N_m3u8DL-RE",d:"下载 m3u8 / mpd 流媒体的命令行工具，课程回放和直播都能存",s:9147,l:"C#",c:"网络与下载"},
+
+// 2026-12-10 新增（10 个，近期黑马与新工具）
+{n:"storytold/photocraft",d:"用 Rust 从零重写的开源 Photoshop 替代品，打开大图不卡",s:83914,l:"Rust",c:"AI 生成与图像"},
+{n:"Niko1221/Strata",d:"一键在自己电脑上跑大模型，Windows、Mac、Linux 都行",s:59147,l:"C++",c:"AI 模型与框架"},
+{n:"yetone/magpie",d:"把手上几个 AI 订阅并成一个池，任何 agent 都能调用",s:47359,l:"Go",c:"开发者工具"},
+{n:"anefzaoui/misterdownloadmanager",d:"官方称比 IDM 更快的开源下载器，还能下 BT 和视频",s:23098,l:"Rust",c:"网络与下载"},
+{n:"Ray-lea/Argus",d:"比系统自带好用得多的 Windows 任务管理器",s:11496,l:"Rust",c:"文件与系统"},
+{n:"Koimsurai/Arke",d:"GPU 渲染的 Windows 文件管理器，打开大文件夹不转圈",s:7218,l:"Rust",c:"文件与系统"},
+{n:"Minireel/HGhub",d:"自己导入插件接内容的视频播放器，电脑手机都能用",s:13648,l:"Rust",c:"影音与直播"},
+{n:"firecrawl/anydoc",d:"把 Word、PPT、Excel、PDF 统统转成干净的 Markdown",s:23932,l:"Rust",c:"办公与效率"},
+{n:"RoutineMiku/apkstart",d:"Windows 上双击 APK 就能装安卓应用，每个应用独立窗口",s:11857,l:"JavaScript",c:"手机 App"},
+{n:"krisgfx9/Wireless-Device-Battery-Monitor",d:"在任务栏看无线鼠标、耳机、手柄还剩多少电",s:6872,l:"C++",c:"文件与系统"},
 ];
 /* 国内镜像直达表（2026-10-27 第三方核实报告提取）：owner/repo(小写) -> 镜像URL */
 /* GitCode：GitHub 官方合作镜像平台（gitcode.com/GitHub_Trending 或 gh_mirrors），114 个可用 */
@@ -812,6 +834,16 @@ const REPO_ZH = {
   "excalidraw/excalidraw":"Excalidraw 手绘白板",
   "zhongyang219/TrafficMonitor":"TrafficMonitor 网速悬浮窗",
   "KDE/krita":"Krita 数字绘画",
+  "storytold/photocraft":"PhotoCraft 修图",
+  "Niko1221/Strata":"Strata 本地大模型",
+  "yetone/magpie":"magpie 订阅合池",
+  "anefzaoui/misterdownloadmanager":"Mister 下载器",
+  "Ray-lea/Argus":"Argus 任务管理器",
+  "Koimsurai/Arke":"Arke 文件管理器",
+  "Minireel/HGhub":"HGhub 播放器",
+  "firecrawl/anydoc":"anydoc 文档转 Markdown",
+  "RoutineMiku/apkstart":"ApkStart 安卓运行器",
+  "krisgfx9/Wireless-Device-Battery-Monitor":"BatteryHub 外设电量",
 };
 
 /* 实测组织名单：精选库作者里已知的组织（GitHub API 逐位实测），弥补正则猜测不可靠 */
@@ -1002,6 +1034,16 @@ const DETAIL = {
 "excalidraw/excalidraw":"🎯应用场景：临时要画个流程图、架构图、示意图，想打开就画，不想注册也不想装桌面软件。\n✨主要功能：手绘风格白板，矩形/箭头/文字/自由绘制，支持多人协作、导出 PNG/SVG、可嵌入其他网页；数据默认只存在你浏览器本地。\n💻适用平台：浏览器（excalidraw.com）即可；也提供 Docker 自托管和 VS Code 插件。\n🛠怎么用起来：打开网页直接画，左侧工具栏选形状，选中元素后在面板里改颜色和连线；画完点右上角导出 PNG/SVG。",
 "zhongyang219/TrafficMonitor":"🎯应用场景：想知道现在网速多少、CPU 和内存吃不吃紧，又不想一直开着任务管理器。\n✨主要功能：在任务栏或桌面悬浮窗里实时显示网速、CPU、内存、温度；支持多网卡、换皮肤、迷你模式、开机自启。\n💻适用平台：Windows，解压即用，不需要安装。\n🛠怎么用起来：下载解压运行 TrafficMonitor.exe，右键菜单里选要显示的项目；设置里可切换「任务栏显示」或悬浮窗样式。",
 "KDE/krita":"🎯应用场景：想画插画、漫画，或者给照片做手绘效果，但不想买订阅制的绘画软件。\n✨主要功能：笔刷引擎丰富、图层与图层组、矢量与栅格混用、逐帧动画、调色板、对称绘制、绘画辅助线，能打开 PSD。\n💻适用平台：Windows / macOS / Linux，支持数位板压感。\n🛠怎么用起来：官网下载安装，新建画布后从左栏选笔刷开画；要压感就在设置里接数位板，保存为 .kra 可以保留图层。",
+  "storytold/photocraft":"🎯应用场景：想认真修图，又不想为订阅制软件买单；本来就用惯了 Photoshop 的快捷键。✨主要功能：图层、蒙版、调整图层、图层样式、文字、矢量、画笔，还能直接打开 PSD 文件；GPU 合成，几十兆的大图也顺；智能选区、对象选择在本机算，照片不上传。💻适用平台：Windows / macOS / Linux，另有 FreeBSD 与网页版。🛠怎么用起来：在 Releases 里下对应系统的安装包（Linux 有 AppImage、deb、rpm、Flatpak）→ 打开图片，按 Photoshop 的习惯操作。",
+  "Niko1221/Strata":"🎯应用场景：想在本地跑能对话、写代码、看图的大模型，又不想自己折腾推理框架和依赖。✨主要功能：一键安装包；统一推理引擎，Intel / AMD / NVIDIA / Apple 芯片都能跑；内置对话、写代码、处理图片；不用账号，数据留在本机。💻适用平台：Windows / Linux / macOS。🛠怎么用起来：下对应系统安装包 → 打开后从推荐列表选一个模型下载 → 直接开始对话。",
+  "yetone/magpie":"🎯应用场景：同时订了 Claude、ChatGPT、Copilot 好几种套餐，却各自锁死在自家客户端里，用不完也换不了。✨主要功能：每个套餐接入一次，合成一个池；Claude Code、Codex、Claude Desktop 等 agent 都能调用；一个额度用完自动切下一个；本地跑一个服务，配一次就够。💻适用平台：Windows / macOS / Linux（桌面端 + 命令行）。🛠怎么用起来：从官网或安装脚本装好 → 逐个登录你已有的套餐 → 在 agent 里指向本机地址。",
+  "anefzaoui/misterdownloadmanager":"🎯应用场景：想要一个不弹广告、不收费的 IDM 替代品，还要能接管浏览器里的下载。✨主要功能：多线程加速；浏览器扩展接管下载；支持 BT 与磁力、m3u8、播放列表、yt-dlp 类视频链接；断点续传与队列管理。💻适用平台：Windows / macOS / Linux。🛠怎么用起来：装主程序 + 浏览器扩展 → 点下载时自动接管；磁力和视频链接直接粘进「新建任务」。",
+  "Ray-lea/Argus":"🎯应用场景：电脑卡了想揪出是哪个进程在吃 CPU 或显卡，系统自带的任务管理器看不明白。✨主要功能：进程树、搜索、批量结束；每核心 CPU、频率、温度、功耗，以及内存、磁盘、网络、GPU 曲线；选个时间段点曲线，回看当时最忙的进程；把文件拖进窗口就能查谁在占用；端口与连接；托盘常驻读数。💻适用平台：Windows 10 / 11。🛠怎么用起来：下 Releases 里的安装包 → 打开即用，不用配置；想查历史就先选时间范围，再点曲线。",
+  "Koimsurai/Arke":"🎯应用场景：资源管理器一进图片多、文件多的文件夹就转圈，想换个不掉帧的。✨主要功能：单个小 exe，GPU 渲染界面；工具栏和侧栏能自己拖布局；照片按原比例排；分屏双窗同步浏览；空格键快速预览图片、RAW、PDF、Office、Markdown、代码、压缩包和音视频；边打字边搜整台电脑。💻适用平台：Windows（x64 / ARM64，安装版与便携版）。🛠怎么用起来：下 arke-setup.exe 或便携版 exe → 双击打开，把常用的按钮拖到顺手的位置。",
+  "Minireel/HGhub":"🎯应用场景：不想在好几个 App 之间来回切，想用一个播放器把浏览、搜索、播放和片库都管起来。✨主要功能：插件式内容源，导入 JS 插件就能接入不同来源；支持 HLS 与普通视频，可切线路、清晰度、解析器；本地收藏、观看历史、续播和追更；插件能更新，失败了回滚上一版。💻适用平台：Windows 与 Android 为主，其他平台还在适配。🛠怎么用起来：装好后进「插件中心 → 导入与订阅」，选插件文件或粘地址 → 启用后在首页搜内容就能播。应用本身不内置任何内容源。",
+  "firecrawl/anydoc":"🎯应用场景：要把一堆旧文档喂给 AI 或者搬进笔记，手动复制粘贴格式全乱。✨主要功能：Word、PowerPoint、Excel、OpenDocument、RTF、EPUB、CSV、PDF 统一转 Markdown；保留标题锚点、表格、脚注、代码块；Rust 写的库，带命令行、Node.js 和 Python 绑定，还能当 Agent Skill 让 AI 自己调。💻适用平台：Windows / macOS / Linux（命令行与库，跨平台）。🛠怎么用起来：装 CLI 或对应语言的包 → 一条命令把文件转成 .md；用 AI 客户端时，让它直接调用。",
+  "RoutineMiku/apkstart":"🎯应用场景：想在电脑上用某个只有安卓版的 App，又不想装一整台模拟器、顺手带回一堆广告。✨主要功能：双击 APK 自动解析安装并生成桌面图标，点开就是独立窗口；自带 QEMU 运行时，不接管也不依赖 MuMu、雷电、蓝叠、WSA；装完先做本机体检，CPU 虚拟化、显卡、内存能自动配的直接配好。💻适用平台：Windows 10 / 11（需要开启「虚拟机监控程序平台」）。🛠怎么用起来：装好后双击任意 APK → 首次可能提示开启 HypervisorPlatform，按提示重启一次 → 之后双击即用。",
+  "krisgfx9/Wireless-Device-Battery-Monitor":"🎯应用场景：无线鼠标突然没电、手柄玩到一半断连，想提前知道电量还剩多少。✨主要功能：任务栏和托盘直接显示电量；支持罗技、雷蛇、赛睿、海盗船、HyperX、Glorious、PS4 / PS5 手柄、Xbox 手柄和蓝牙设备；不用装厂商驱动；界面跟随系统语言，有简体中文。💻适用平台：Windows 10 / 11。🛠怎么用起来：下 BatteryHub-Setup 安装包 → 默认按用户安装，不要管理员权限 → 打开后把设备连上就能看到电量。",
 };
 /* 分类圆标配色 */
 const CAT_COLORS = {"AI 对话与写作":"#a371f7","AI 生成与图像":"#ff7b72","AI 模型与框架":"#d2a8ff","开发者工具":"#8250df","网页界面":"#d29922","后台服务":"#39c5cf","文件与系统":"#f78166","办公与效率":"#7ee787","网络与下载":"#58a6ff","安全与隐私":"#ffa657","影音与直播":"#ffb86c","手机 App":"#3fb950","游戏娱乐":"#f778ba","学编程":"#58a6ff"};
