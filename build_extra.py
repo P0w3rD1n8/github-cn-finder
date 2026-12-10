@@ -44,6 +44,7 @@ EXTRA_CSS = """
 .coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
 .coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
   padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:first-child{border-top:0}
 .coll-card:hover{border-color:var(--text)}
 .coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
 .coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
@@ -231,7 +232,7 @@ def weekly_pages(data):
         # v1.36.1：把涨星榜图直接嵌进本期页面，手机上长按就能存，不用记路径
         if os.path.exists(os.path.join(W_DIR, f"card-{date}.png")):
             parts.append(
-                '<h2>📸 存图转发</h2>\n'
+                '<h2>存图转发</h2>\n'
                 '<p class="note">手机长按图片保存到相册，电脑右键另存；可直接发微信群、朋友圈、小红书。</p>\n'
                 f'<a href="card-{date}.png"><img src="card-{date}.png" alt="本周涨星榜" '
                 'style="width:100%;border-radius:12px;border:1px solid var(--border);display:block"></a>\n'
@@ -252,7 +253,7 @@ def weekly_pages(data):
         d = it["date"]
         if not os.path.exists(os.path.join(W_DIR, f"card-{d}.png")):
             return ""
-        return (f'<span class="date"> · <a href="{BASE}/weekly/card-{d}.png">📸 存图</a>'
+        return (f'<span class="date"> · <a href="{BASE}/weekly/card-{d}.png">存图</a>'
                 f' · <a href="{BASE}/weekly/card-{d}-clean.png">无码版</a></span>')
 
     cards = "".join(
@@ -318,7 +319,7 @@ def build_subscribe():
     os.makedirs(os.path.join(ROOT, "subscribe"), exist_ok=True)
     feed_url = BASE + "/feed.xml"
     body = (
-        "<h1>📡 订阅更新</h1>\n"
+        "<h1>订阅更新</h1>\n"
         '<div class="intro">这个站每周更新一次「本周新增 + 周涨星榜」。'
         "用 RSS 订阅后，不用天天来刷——有新内容时阅读器会自己收到。<br>"
         "<b>不用注册、不留手机号、不装 App 也行。</b></div>\n"
@@ -327,7 +328,7 @@ def build_subscribe():
         f'<div class="d" style="word-break:break-all">{esc(feed_url)}</div>'
         '<div class="d" style="margin-top:8px">把上面这个链接粘到任意阅读器里就行。</div></div>'
         "</div>\n"
-        '<h2 id="install">📲 装到桌面（比 RSS 简单）</h2>\n'
+        '<h2 id="install">装到桌面（比 RSS 简单）</h2>\n'
         '<div class="cards">'
         '<div class="c-item"><div class="h"><span class="zh">安卓（Edge / Chrome）</span></div>'
         '<div class="d">点右上角「⋮」菜单 → 选「安装应用」或「添加到主屏幕」→ 确认。<br>'
