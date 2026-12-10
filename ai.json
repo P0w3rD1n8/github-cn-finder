@@ -703,7 +703,7 @@
    "src": "official",
    "w": "GitHub 自己出的 MCP 服务器：让 AI 直接读仓库、翻 issue、开 PR、搜代码，不用再复制粘贴。",
    "who": "一天里有一半时间在 GitHub 上翻 issue 和 PR",
-   "x": "权限要单独配，默认别给写权限；它能把 PR 直接提出来，也给错了能提出来。"
+   "x": "权限要单独配，默认只给读；一旦放开写权限，它能在你的仓库里直接开 PR、改 issue，配之前想清楚给哪几个库。"
   },
   {
    "n": "davila7/claude-code-templates",
