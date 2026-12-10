@@ -46,7 +46,7 @@
    版本 v59（v1.45.0）：新增「AI 技能库」子页 ai/（56 个 skill / 插件 / MCP，按平台 + 用途筛选）。
    版本 v61（v1.45.2）：技能页加收藏（独立存储，不混进项目收藏）；「我的」新增「AI 技能收藏」分组；仓库地址改成带 ↗ 的胶囊。
    版本 v62（v1.45.3）：收藏加写保护（读不出来不写、写完读回核对、坏值先备份）；技能收藏可导出 / 收藏码（GCA1）。 */
-const CACHE = "gh-cn-v65";
+const CACHE = "gh-cn-v66";
 const ASSETS = ["./", "./index.html", "./data.js", "./qrcode.min.js", "./manifest.json", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.svg", "./icon-maskable-512.png",
   "./list.html", "./updates.json", "./ai/index.html"];
