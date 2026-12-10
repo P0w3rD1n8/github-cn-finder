@@ -596,7 +596,27 @@ const CN_DESC = {
 "jub0t/Concat":"完全免费的开源视频剪辑，本机运行，不用订阅也不用联网",
 "maotoumao/MusicFree":"插件化、无广告的免费音乐播放器，安卓和电脑都有",
 "GhostenEditor/Ghosten-Player":"安卓/电视上的视频播放器，能直连网盘、自动刮削海报、看直播",
-
+"hiroi-sora/Umi-OCR":"解压即用的离线 OCR：截图、批量图片、PDF 都能把文字提出来",
+"CherryHQ/cherry-studio":"一个桌面客户端里用上十几种大模型，还能建知识库、画图",
+"excalidraw/excalidraw":"手绘风格白板，画流程图和示意图，不用注册登录",
+"zhongyang219/TrafficMonitor":"在任务栏或悬浮窗实时看网速、CPU 和内存占用",
+"KDE/krita":"免费的电脑数字绘画软件，插画、漫画、修图都能画",
+"cline/cline":"VS Code 里的自主编程 Agent：能读文件、改代码、跑命令，每一步都等你确认",
+"continuedev/continue":"开源 IDE 编程助手，能接本地模型，代码不出本机",
+"invoke-ai/InvokeAI":"比 WebUI 更好管的本地 AI 绘画工作台，统一画布 + 图层 + 模型管理",
+"dani-garcia/vaultwarden":"自建密码库：轻量服务端，官方 Bitwarden 客户端照样能用",
+"AdguardTeam/AdGuardHome":"全屋 DNS 去广告：路由器指过来，手机电脑电视一起干净",
+"nilaoda/N_m3u8DL-RE":"下载 m3u8 / mpd 流媒体的命令行工具，课程回放和直播都能存",
+"storytold/photocraft":"用 Rust 从零重写的开源 Photoshop 替代品，打开大图不卡",
+"Niko1221/Strata":"一键在自己电脑上跑大模型，Windows、Mac、Linux 都行",
+"yetone/magpie":"把手上几个 AI 订阅并成一个池，任何 agent 都能调用",
+"anefzaoui/misterdownloadmanager":"官方称比 IDM 更快的开源下载器，还能下 BT 和视频",
+"Ray-lea/Argus":"比系统自带好用得多的 Windows 任务管理器",
+"Koimsurai/Arke":"GPU 渲染的 Windows 文件管理器，打开大文件夹不转圈",
+"Minireel/HGhub":"自己导入插件接内容的视频播放器，电脑手机都能用",
+"firecrawl/anydoc":"把 Word、PPT、Excel、PDF 统统转成干净的 Markdown",
+"RoutineMiku/apkstart":"Windows 上双击 APK 就能装安卓应用，每个应用独立窗口",
+"krisgfx9/Wireless-Device-Battery-Monitor":"在任务栏看无线鼠标、耳机、手柄还剩多少电",
 };
 
 const AUTHORS = {
