@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.49.1";
+window.GH_VER = "v1.49.2";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -1535,27 +1535,20 @@ function buildPosterCanvas(r){
   cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d");
   const FAM = "\"PingFang SC\",\"Microsoft YaHei\",sans-serif";
+  const SERIF = "\"Songti SC\",\"STSong\",\"Noto Serif SC\",\"Source Han Serif SC\",Georgia,sans-serif";
   const font = (size, weight) => (weight||"") + " " + size + "px " + FAM;
+  const titleFont = size => "bold " + size + "px " + SERIF;
   function roundPath(x, y, w, h, rr){
     ctx.beginPath();
     ctx.moveTo(x+rr, y); ctx.arcTo(x+w, y, x+w, y+h, rr); ctx.arcTo(x+w, y+h, x, y+h, rr);
     ctx.arcTo(x, y+h, x, y, rr); ctx.arcTo(x, y, x+w, y, rr); ctx.closePath();
   }
-  /* 背景：深蓝黑渐变 + 光晕 + 圆角边框 */
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#0d1117"); bg.addColorStop(1, "#0b1e33");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const glow = (x, y, rad, col) => {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-    g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g; ctx.fillRect(x-rad, y-rad, rad*2, rad*2);
-  };
-  glow(150, 140, 260, "rgba(75,225,236,.18)");
-  glow(W-200, 300, 300, "rgba(88,166,255,.16)");
-  glow(W/2, H-140, 330, "rgba(88,166,255,.12)");
+  /* 背景：米纸底 + 细边框 + 顶部品红细线（海报是印刷品，不跟深浅主题） */
+  ctx.fillStyle = "#f7f4ee"; ctx.fillRect(0, 0, W, H);
   const P = 56, cx = W/2;
-  roundPath(P, P, W-P*2, H-P*2, 28);
-  ctx.strokeStyle = "rgba(88,166,255,.35)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = "#d9d2c4"; ctx.lineWidth = 2;
+  ctx.strokeRect(P, P, W-P*2, H-P*2);
+  ctx.fillStyle = "#b23a26"; ctx.fillRect(P+2, P+2, W-P*2-4, 5);
   ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   /* ---- 预计算：简介行数 / 标题是否两行（先测字，再定内容块位置） ---- */
   const desc = r.desc || "GitHub 上的优质开源项目";
@@ -1575,8 +1568,8 @@ function buildPosterCanvas(r){
   }
   const zh = r.zh || "未知项目";
   let titleSize = 66, titleTwo = false, t1 = zh, t2 = "";
-  ctx.font = font(titleSize, "bold");
-  while(titleSize > 40 && ctx.measureText(zh).width > maxW){ titleSize -= 4; ctx.font = font(titleSize, "bold"); }
+  ctx.font = titleFont(titleSize);
+  while(titleSize > 40 && ctx.measureText(zh).width > maxW){ titleSize -= 4; ctx.font = titleFont(titleSize); }
   if(ctx.measureText(zh).width > maxW){
     titleTwo = true;
     let best = 1, diff = 1e9;
@@ -1585,7 +1578,7 @@ function buildPosterCanvas(r){
       if(d < diff){ diff = d; best = i; }
     }
     t1 = zh.slice(0, best); t2 = zh.slice(best);
-    while(titleSize > 34 && (ctx.measureText(t1).width > maxW || ctx.measureText(t2).width > maxW)){ titleSize -= 4; ctx.font = font(titleSize, "bold"); }
+    while(titleSize > 34 && (ctx.measureText(t1).width > maxW || ctx.measureText(t2).width > maxW)){ titleSize -= 4; ctx.font = titleFont(titleSize); }
   }
   const w2 = x => x>=10000 ? (x/10000).toFixed(1).replace(/\.0$/,"")+" 万" : x;
   const starText = r.stars>=10000 ? (r.stars/10000).toFixed(1).replace(/\.0$/,"")+" 万" : r.stars;
@@ -1606,60 +1599,58 @@ function buildPosterCanvas(r){
   const topY = 122 + Math.max(0, Math.floor((QR_TOP - 40 - 122 - contentH) / 2));
   let y = topY;
   /* 品牌行 + slogan */
-  ctx.font = font(24); ctx.fillStyle = "#4be1ec";
+  ctx.font = font(24, "600"); ctx.fillStyle = "#b23a26";
   ctx.fillText("GitHub 中文发现器", cx, y + 24); y += 34;
-  ctx.font = font(18); ctx.fillStyle = "rgba(230,243,255,.55)";
+  ctx.font = font(18); ctx.fillStyle = "#8a7f6e";
   ctx.fillText("不懂英文也能轻松逛 GitHub", cx, y + 18); y += 30;
   /* 分类 chip */
   if(r.cat){
     ctx.font = font(22);
     const tw = ctx.measureText(r.cat).width, chipW = tw + 40, chipX = cx - chipW/2, chipH = 44;
     roundPath(chipX, y, chipW, chipH, 22);
-    ctx.fillStyle = "rgba(75,225,236,.12)"; ctx.fill();
-    ctx.strokeStyle = "rgba(75,225,236,.6)"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = "#4be1ec"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#efe8da"; ctx.fill();
+    ctx.strokeStyle = "#d9d2c4"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#1f1b16"; ctx.textBaseline = "middle";
     ctx.fillText(r.cat, cx, y + chipH/2 + 1);
     y += chipH + 16;
     ctx.textBaseline = "alphabetic";
   } else y += 10;
   /* 项目中文名（大字渐变，可拆两行） */
-  const tGrad = ctx.createLinearGradient(cx-320, 0, cx+320, 0);
-  tGrad.addColorStop(0, "#e6edf3"); tGrad.addColorStop(1, "#7ee7f5");
-  ctx.fillStyle = tGrad; ctx.font = font(titleSize, "bold");
+  ctx.fillStyle = "#1f1b16"; ctx.font = titleFont(titleSize);
   ctx.fillText(t1, cx, y + titleSize);
   if(titleTwo){ ctx.fillText(t2, cx, y + titleSize*2 + 14); y += titleSize*2 + 26; }
   else y += titleSize + 18;
   /* repo 路径 */
-  ctx.font = font(22); ctx.fillStyle = "#8b949e";
+  ctx.font = font(22); ctx.fillStyle = "#6f6558";
   ctx.fillText(r.n, cx, y + 22); y += 46;
   /* 星标大字（核心视觉） */
-  ctx.font = font(46, "bold"); ctx.fillStyle = "#e3b341";
+  ctx.font = font(46, "bold"); ctx.fillStyle = "#96501f";
   ctx.fillText("★ " + starText, cx, y + 46); y += 64;
   /* 语言 · 复刻 · 反馈 */
   if(metaText){
-    ctx.font = font(20); ctx.fillStyle = "rgba(230,243,255,.6)";
+    ctx.font = font(20); ctx.fillStyle = "#6f6558";
     ctx.fillText(metaText, cx, y + 20); y += 46;
   }
   /* 作者行 */
   if(ownerText){
-    ctx.font = font(20); ctx.fillStyle = "rgba(230,243,255,.62)";
+    ctx.font = font(20); ctx.fillStyle = "#6f6558";
     ctx.fillText(ownerText, cx, y + 20); y += 46;
   }
   /* 最近更新 */
   if(updText){
-    ctx.font = font(19); ctx.fillStyle = "rgba(230,243,255,.45)";
+    ctx.font = font(19); ctx.fillStyle = "#8a7f6e";
     ctx.fillText(updText, cx, y + 19); y += 40;
   }
   /* 分隔线 */
-  ctx.strokeStyle = "rgba(88,166,255,.28)"; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = "#1f1b16"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(cx-230, y); ctx.lineTo(cx+230, y); ctx.stroke();
   y += 46;
   /* 简介：白字居中，动态行距撑满中部（行距 52~72，让下边不空） */
   if(descLines.length){
-    const descTop = y;
-    const avail = QR_TOP - 40 - descTop - 30;
-    const lineH = Math.max(52, Math.min(72, Math.floor(avail / descLines.length)));
-    ctx.font = font(descFontSize); ctx.fillStyle = "#f0f6fc"; ctx.textAlign = "center";
+    const lineH = 56;
+    const avail = QR_TOP - 40 - y;
+    const descTop = y + Math.max(0, Math.floor((avail - descLines.length * lineH) / 2));
+    ctx.font = font(descFontSize); ctx.fillStyle = "#3a342c"; ctx.textAlign = "center";
     for(let j = 0; j < descLines.length; j++) ctx.fillText(descLines[j], cx, descTop + j*lineH + descFontSize - 6);
   }
   /* 底部固定区：二维码 + 扫码提示 + 网址 + 品牌尾行 */
@@ -1671,19 +1662,19 @@ function buildPosterCanvas(r){
       const holder = document.createElement("div");
       holder.style.cssText = "position:absolute;left:-9999px";
       document.body.appendChild(holder);
-      new QRCode(holder, { text: r.url, width: qrSize, height: qrSize, colorDark: "#e6edf3", colorLight: "#0d1117", correctLevel: QRCode.CorrectLevel.H });
+      new QRCode(holder, { text: r.url, width: qrSize, height: qrSize, colorDark: "#1f1b16", colorLight: "#f7f4ee", correctLevel: QRCode.CorrectLevel.H });
       const qrc = holder.querySelector("canvas");
       if(qrc){ ctx.drawImage(qrc, qrX, qrY, qrSize, qrSize); qrOk = true; }
       holder.remove();
     }
   }catch(e){ qrOk = false; }
   if(qrOk){
-    ctx.font = font(22); ctx.fillStyle = "#4be1ec";
+    ctx.font = font(22); ctx.fillStyle = "#b23a26";
     ctx.fillText("扫码直达 GitHub", cx - qrSize/2 - 130, qrY + qrSize/2);
-    ctx.font = font(17); ctx.fillStyle = "rgba(230,243,255,.5)";
+    ctx.font = font(17); ctx.fillStyle = "#8a7f6e";
     ctx.fillText("手机扫一扫 · 打开项目主页", cx - qrSize/2 - 130, qrY + qrSize/2 + 30);
   }
-  ctx.font = font(21); ctx.fillStyle = "rgba(230,243,255,.85)";
+  ctx.font = font(21); ctx.fillStyle = "#1f1b16";
   const urlText = r.url.replace("https://","");
   ctx.textAlign = "left";
   let uLines = [];
@@ -1702,8 +1693,10 @@ function buildPosterCanvas(r){
     ctx.textAlign = qrOk ? "left" : "center";
     ctx.fillText(uLines[k], qrOk ? (P + 20) : cx, uBaseY + k*28);
   }
-  ctx.textAlign = "center"; ctx.font = font(20); ctx.fillStyle = "rgba(139,148,158,.9)";
-  ctx.fillText("在「GitHub 中文发现器」上看到这个项目 · 扫一扫直达", cx, H - P - 16);
+  ctx.textAlign = "center"; ctx.font = font(20); ctx.fillStyle = "#8a7f6e";
+  ctx.strokeStyle = "#e6dfd2"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(P+40, H-P-58); ctx.lineTo(W-P-40, H-P-58); ctx.stroke();
+  ctx.fillText("在「GitHub 中文发现器」上看到这个项目 · 扫一扫直达", cx, H - P - 30);
   return cv;
 }
 function openPoster(name){
