@@ -41,7 +41,7 @@ var AI_DATA = [
   ["microsoft/playwright-mcp", "浏览器自动化", "微软官方的 Playwright MCP，跑测试、抓页面、点按钮。", "要代理自己验证「点了到底行不行」", ["cc", "codex", "cursor", "any"], "debug", "mcp", "跑起来比你手动点慢，适合验证不适合探索。", 40844, 0, "bigco", "2026-12-09"],
   ["virgiliojr94/book-to-skill", "书变技能", "把一本技术书的 PDF 拆成能随时查的 skill。", "买了书但从来不复读", ["cc", "codex"], "docs", "skill-dir", "只对有清晰结构的书有效，散文类的会拆碎。", 40089, 0, "community", "2026-12-09"],
   ["VoltAgent/awesome-agent-skills", "千技能清单", "从官方团队和社区收的 1000+ 技能。", "要按领域找", ["codex", "cursor", "any"], "list", "list", "体量大但同质化严重。", 37960, 0, "bigco", "2026-12-07"],
-  ["github/github-mcp-server", "GitHub 官方 MCP", "GitHub 自己出的 MCP 服务器：让 AI 直接读仓库、翻 issue、开 PR、搜代码，不用再复制粘贴。", "一天里有一半时间在 GitHub 上翻 issue 和 PR", ["mcp", "cursor", "cc"], "tool", "mcp", "权限要单独配，默认别给写权限；它能把 PR 直接提出来，也给错了能提出来。", 35104, 0, "official", "2026-12-09"],
+  ["github/github-mcp-server", "GitHub 官方 MCP", "GitHub 自己出的 MCP 服务器：让 AI 直接读仓库、翻 issue、开 PR、搜代码，不用再复制粘贴。", "一天里有一半时间在 GitHub 上翻 issue 和 PR", ["mcp", "cursor", "cc"], "tool", "mcp", "权限要单独配，默认只给读；一旦放开写权限，它能在你的仓库里直接开 PR、改 issue，配之前想清楚给哪几个库。", 35104, 0, "official", "2026-12-09"],
   ["davila7/claude-code-templates", "模板库", "Claude Code 的模板 / 组件 / hooks 合集，一条命令装一套。", "刚上手 Claude Code，不知道配什么", ["cc"], "code", "cc-plugin", "模板体积大，装完先看它往你目录里写了什么。", 34930, 0, "community", "2026-12-10"],
   ["oraios/serena", "语义代码检索", "按语义找代码、按符号改代码的 MCP，比全文搜索准。", "项目大到 grep 找不动", ["cc", "codex", "cursor", "any"], "debug", "mcp", "首次索引要等，大仓库别指望立刻可用。", 32095, 0, "community", "2026-12-04"],
   ["yamadashy/repomix", "整仓打包", "把一个仓库连同目录结构打成一个文件，方便整个丢给模型看，还带 token 数估算。", "要问「这个项目整体怎么设计的」", ["cc", "codex", "cursor", "any"], "tool", "tool", "仓库大了 token 爆得很快，先看它给的 token 估算再决定丢多少。", 29774, 0, "community", "2026-12-06"],
