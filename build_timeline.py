@@ -25,22 +25,24 @@ OUT_DIR = os.path.join(ROOT, "timeline")
 NOTES_FILE = os.path.join(ROOT, "timeline-notes.json")
 
 EXTRA_CSS = """
-.tl-intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);
-  border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;margin:14px 0}
-.tl-day{margin:22px 0 0}
-.tl-date{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
-.tl-date .cnt{font-weight:400;font-size:12px;color:var(--text2);margin-left:8px}
-.tl-ev{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0}
-.tl-sub{font-size:12px;color:var(--text2);margin-bottom:6px}
-.tl-add a,.tl-del span{display:inline-block;margin:2px 8px 2px 0;font-size:13px;color:var(--accent);text-decoration:none}
-.tl-del span{color:#8b949e;text-decoration:line-through}
-.tl-tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-left:6px}
-.tl-tag.add{background:rgba(63,185,80,.14);color:#3fb950;border:1px solid rgba(63,185,80,.35)}
-.tl-tag.del{background:rgba(248,81,73,.14);color:#f85149;border:1px solid rgba(248,81,73,.35)}
-.tl-tag.feat{background:rgba(163,113,247,.14);color:#a371f7;border:1px solid rgba(163,113,247,.35)}
-/* v1.45.1：功能更新块（人工补的那部分） */
-.tl-ev.note{border-left:3px solid #a371f7}
-.tl-notes{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--text)}
+.tl-intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.tl-day{margin:28px 0 0}
+.tl-date{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text);
+  border-bottom:1px solid var(--text);padding-bottom:6px;margin-bottom:2px}
+.tl-date .cnt{font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--text2);margin-left:8px}
+.tl-ev{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.tl-ev.note{border-left:0}
+.tl-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--text2);margin-bottom:6px}
+.tl-add a,.tl-del span{display:inline-block;margin:2px 12px 2px 0;font-size:13px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
+.tl-add a:hover{border-color:var(--text)}
+.tl-del span{color:var(--text2);text-decoration:line-through}
+.tl-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;border-radius:0;
+  padding:0;margin-left:8px;color:var(--text2)}
+.tl-tag.add{color:#3f7f46}
+.tl-tag.del{color:#9a4a45}
+.tl-tag.feat{color:#7a5aa8}
+.tl-notes{margin:0;padding-left:18px;font-size:13px;line-height:1.85;color:var(--text)}
 .tl-notes li{margin:3px 0}
 .tl-notes b{color:var(--text);font-weight:600}
 .tl-notes span{color:var(--text2)}
@@ -202,14 +204,14 @@ def build():
         parts.append("</div>")
 
     body = (
-        "<h1>🕒 更新记录</h1>\n"
+        "<h1>更新记录</h1>\n"
         f'<div class="tl-intro">这个站一直在加东西：收录库改过 <b>{len(events)}</b> 次，'
         f'累计新增 <b>{total_added}</b> 个项目，目前收录 <b>{total}</b> 个；'
         f'此外还有 <b>{sum(len(v) for v in notes.values())}</b> 条页面功能更新。<br>'
         f'下面是按日期倒序的全部记录（下架的多为版权风险或低人气项目，改名的是作者换了仓库地址）。</div>\n'
         + "".join(parts)
         + f'<nav class="sub" style="margin-top:24px"><a href="../">回首页</a>'
-          f'<a href="../c/">📚 专题合辑</a><a href="../weekly/">📮 每周精选</a></nav>'
+          f'<a href="../c/">专题合辑</a><a href="../weekly/">每周精选</a></nav>'
     )
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -235,15 +237,16 @@ def build():
         json.dump(upd, f, ensure_ascii=False, separators=(",", ":"))
 
     html = (
-        '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        '<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>\n'
         "<title>更新记录 - GitHub 中文发现器</title>\n"
         '<meta name="description" content="GitHub 中文发现器的收录时间线：哪天新增了哪些项目、下架了哪些、哪些仓库改了名。">\n'
         f'<link rel="canonical" href="{bp.BASE_URL}/timeline/">\n'
         f'<link rel="icon" href="{bp.BASE_URL}/icon.svg" type="image/svg+xml">\n'
-        '<meta name="theme-color" content="#0d1117">\n'
+        '<meta name="theme-color" content="#131211">\n'
         f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}\n</style>\n</head>\n<body>\n"
-        '<header class="site-head"><span class="logo">🧭 GitHub 中文发现器</span>'
+        '<header class="site-head"><span class="logo">GitHub 中文发现器</span>'
         f'<a class="back" href="{bp.BASE_URL}/">← 返回首页</a></header>\n'
         f'<main class="container">\n{body}\n</main>\n'
         + bp.render_nav("update") +

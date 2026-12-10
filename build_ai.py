@@ -112,7 +112,80 @@ h2.sec .m{font-size:12px;color:var(--text2);font-weight:400}
 footer{margin-top:26px;font-size:12px;color:var(--text2);line-height:1.9}
 footer a{color:var(--accent);text-decoration:none}
 @media(min-width:640px){h1{font-size:27px}.guide{columns:2;column-gap:26px}}
+/* ===== v1.49.0 纸上目录：与主站 index.html 同一套 token 与版式 ===== */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
+.wrap{max-width:1120px}
+h1{font-family:var(--serif);font-size:38px;font-weight:600;margin:34px 0 8px;letter-spacing:.005em}
+.sub{font-size:13px;line-height:1.75}
+.nav2{padding:18px 0 0;gap:22px;font-size:12px}
+.nav2 a{color:var(--text2)}
+.nav2 a:hover{color:var(--accent);text-decoration:none}
+.lead{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:14px 0;margin:20px 0;color:var(--text2);font-size:12.5px}
+.zone{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:14px 0;margin:20px 0 2px}
+.zone .zt{font-family:var(--serif);font-size:17px}
+.zone .zn{border:0;border-radius:0;padding:0;color:var(--text2);font-size:10.5px;font-family:var(--mono)}
+.zone p{color:var(--text2);font-size:12.5px}
+.zone .zb{background:none;border:0;border-bottom:1px solid var(--accent);border-radius:0;
+  padding:0 0 2px;color:var(--accent);font-weight:500;font-size:13px}
+.zone .zb:hover{filter:none}
+.zone .zm{border:0;color:var(--text2);font-size:11.5px}
+h2.sec{font-family:var(--serif);font-size:18px;margin:36px 0 10px;
+  border-bottom:1px solid var(--text);padding-bottom:10px}
+.filters{box-shadow:none;border-bottom:1px solid var(--border);padding:14px 0 16px;margin-bottom:0}
+.frow{gap:18px;margin:8px 0;align-items:center}
+.frow .lab{width:auto;line-height:1.6;font-size:10.5px;font-family:var(--mono);
+  letter-spacing:.04em;align-self:center}
+.chip{background:none;border:0;border-radius:0;padding:0 0 2px;font-size:12.5px;
+  color:var(--text2);border-bottom:1px solid transparent}
+.chip:hover{color:var(--text)}
+.chip.on{background:none;border:0;border-bottom-color:var(--accent);color:var(--text);font-weight:500}
+.count{font-family:var(--mono);font-size:11px}
+.cards{grid-template-columns:1fr;gap:0}
+.card{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:18px 0}
+.card:hover{border-color:var(--border)}
+.card .top{padding-right:0;gap:12px}
+.card .zh{font-family:var(--serif);font-size:17px;font-weight:600}
+.card .rn{display:inline;border:0;border-radius:0;padding:0;background:none;
+  font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.card .rn:hover{color:var(--accent)}
+.card .st{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.card .fav{position:static;font-size:11px;filter:none;opacity:1;color:var(--text2);
+  font-family:inherit;line-height:1.4;border-bottom:1px solid transparent;padding:0 0 1px}
+.card .fav.on{color:var(--accent);border-bottom-color:var(--accent)}
+.card .w{font-size:13px;color:var(--text2);margin-top:8px}
+.card .who{font-size:11.5px;color:var(--text2);opacity:.9}
+.card .tags{margin-top:10px;gap:16px;align-items:baseline}
+.tag{background:none;color:var(--text2);font-size:11px;padding:0;border-radius:0}
+.tag.u{background:none;color:var(--text2);margin-left:auto}
+.tag.m{background:none;color:var(--accent)}
+.card .tags .fit{font-size:10.5px;font-family:var(--mono);color:var(--text2)}
+.src{background:none !important;font-family:var(--mono);font-size:10.5px;padding:0;color:var(--text2)}
+.card .how{border-top:0;padding-top:0;margin-top:8px;font-size:11.5px;color:var(--text2)}
+.card .how b{color:var(--text);font-weight:500}
+.card .x{color:var(--star);font-size:11.5px}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border);padding:0}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em}
+.site-head .back{color:var(--text2);font-size:12px}
+.tabbar{background:var(--nav);border-top:1px solid var(--border)}
+@media(min-width:960px){
+  .cards{grid-template-columns:1fr 1fr;column-gap:64px}
+  .tabbar{display:none}
+  body{padding-bottom:24px}
+  .filters{top:0}
+}
+.guide code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:0 2px;font-family:var(--mono)}
+.rule{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:14px 0}
+footer{margin-top:36px;border-top:1px solid var(--border);padding-top:16px;font-size:11.5px}
 """
+
 
 
 def esc(s):
@@ -166,7 +239,7 @@ def build():
             f'<button class="fav" data-n="{esc(it["n"])}" data-zh="{esc(it["zh"])}" '
             f'data-s="{it["s"]}" data-u="{esc(uses[it["u"]])}" '
             f'data-p="{esc(" / ".join(plats[p] for p in it["p"]))}" '
-            f'aria-label="收藏" aria-pressed="false">🤍</button></span></div>'
+            f'aria-label="收藏" aria-pressed="false">收藏</button></span></div>'
             f'<p class="w">{esc(it["w"])}</p>'
             f'<p class="who">适合：{esc(it["who"])}</p>'
             f'<div class="tags"><span class="fit">适配</span>{tags}{use_tag}{mine}</div>'
@@ -321,7 +394,7 @@ def build():
     var bs = document.querySelectorAll(".card .fav");
     for(var i = 0; i < bs.length; i++){
       var b = bs[i], on = state.names.has(b.dataset.n);
-      b.textContent = on ? "❤️" : "🤍";
+      b.textContent = on ? "已收藏" : "收藏";
       b.className = on ? "fav on" : "fav";
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
@@ -360,8 +433,9 @@ def build():
 """
 
     page = (
-        '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        '<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>\n'
         "<title>AI 技能库 · 装给 AI 的 skill、插件和 MCP 服务器</title>\n"
         '<meta name="description" content="按平台和用途整理的 AI 技能库：Claude Code、Codex、Cursor、DeepSeek Harness 的 skill、插件与 MCP 服务器中文说明，写清每个装完会发生什么、适合哪个 AI。">\n'
         f'<link rel="canonical" href="{BASE}/ai/">\n'
@@ -374,7 +448,7 @@ def build():
         '<meta name="twitter:card" content="summary_large_image">\n'
         f"<style>\n{bp.PAGE_CSS}{AI_CSS}\n</style>\n"
         "</head>\n<body>\n"
-        f'<header class="site-head"><span class="logo">🧭 {SITE}</span>'
+        f'<header class="site-head"><span class="logo">{SITE}</span>'
         f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
         + body +
         "\n" + FAV_SCRIPT +

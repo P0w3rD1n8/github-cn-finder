@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>Immich 照片备份 - GitHub 中文发现器</title>
 <meta name="description" content="自托管照片备份，手机照片存到自己服务器">
 <link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/p/immich-app-immich.html">
@@ -13,9 +14,13 @@
 <meta property="og:title" content="Immich 照片备份（immich-app/immich）- GitHub 中文发现器">
 <meta property="og:description" content="自托管照片备份，手机照片存到自己服务器">
 <meta property="og:image" content="https://p0w3rd1n8.github.io/github-cn-finder/og/immich-app-immich.png">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
 a{color:var(--accent);text-decoration:none}
@@ -72,6 +77,49 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs li{margin:3px 0}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
 
 </style>
 <!-- 百度统计（v1.22）：全站访问统计；v1.38.3 起与首页一致——只在正式域名、非自动化浏览器上报 -->
@@ -90,29 +138,29 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <header class="site-head">
-  <span class="logo">🧭 GitHub 中文发现器</span>
+  <span class="logo">GitHub 中文发现器</span>
   <a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 回首页看全部项目</a>
 </header>
 <main class="container">
   <h1>Immich 照片备份 <span class="en">immich-app/immich</span></h1>
-  <div class="meta-row"><span class="tag">手机 App</span> · <span class="tag">TypeScript</span> · <span class="star">⭐ 117,342 星标</span></div>
+  <div class="meta-row"><span class="tag">手机 App</span> · <span class="tag">TypeScript</span> · <span class="star">★ 117,342 星标</span></div>
   <p class="desc">自托管照片备份，手机照片存到自己服务器</p>
-  <section class="stats"><h2>📊 项目数据</h2><div class="stat-grid"><div><b>121,195</b><span>星标</span></div><div><b>7,820</b><span>Fork</span></div><div><b>646</b><span>未解决 Issue</span></div><div><b>TypeScript</b><span>语言</span></div><div><b>2026-12-09</b><span>最后提交</span></div><div><b>正常维护</b><span>状态</span></div></div><p class="note">数据来自 GitHub 官方 API，采集于 2026-12-10。未解决 Issue 多不代表项目不好，只说明作者手头积压了多少；星标数是热度参考，不是质量保证。</p></section>
-  <section class="detail">🎯应用场景：自建谷歌相册，照片存在自己服务器上。
-✨主要功能：手机照片自动备份、人脸识别、AI 相册搜索。
-💻适用平台：Windows / Mac / Linux / NAS 部署，手机 App 使用。
-🛠怎么用起来：有 Docker 的环境一条命令部署，手机装 App 扫码连接；NAS 玩家的最爱。</section>
+  <section class="stats"><h2>项目数据</h2><div class="stat-grid"><div><b>121,195</b><span>星标</span></div><div><b>7,820</b><span>Fork</span></div><div><b>646</b><span>未解决 Issue</span></div><div><b>TypeScript</b><span>语言</span></div><div><b>2026-12-09</b><span>最后提交</span></div><div><b>正常维护</b><span>状态</span></div></div><p class="note">数据来自 GitHub 官方 API，采集于 2026-12-10。未解决 Issue 多不代表项目不好，只说明作者手头积压了多少；星标数是热度参考，不是质量保证。</p></section>
+  <section class="detail"><b>应用场景</b>：自建谷歌相册，照片存在自己服务器上。
+<b>主要功能</b>：手机照片自动备份、人脸识别、AI 相册搜索。
+<b>适用平台</b>：Windows / Mac / Linux / NAS 部署，手机 App 使用。
+<b>怎么用起来</b>：有 Docker 的环境一条命令部署，手机装 App 扫码连接；NAS 玩家的最爱。</section>
   <div class="links">
     <a class="btn" href="https://github.com/immich-app/immich" target="_blank" rel="noopener">去 GitHub 查看 ↗</a>
-    <a class="btn ghost" href="https://gitcode.com/GitHub_Trending/im/immich" target="_blank" rel="noopener">⚡ GitCode 国内镜像</a>
+    <a class="btn ghost" href="https://gitcode.com/GitHub_Trending/im/immich" target="_blank" rel="noopener">GitCode 国内镜像</a>
   </div>
-  <section class="docs"><h2>📖 官方文档摘要</h2><div class="blk"><div class="lbl">官方定位</div><p>高性能的自托管照片与视频管理方案，官方 README 自带简体中文版（readme_i18n/README_zh_CN.md）。</p></div><div class="blk"><div class="lbl">亮点特性</div><ul><li>手机端 App 打开即自动备份，支持后台备份、按相册选择性备份、防重复</li><li>多用户、相册与共享相册、伙伴共享、公开分享、归档与收藏一应俱全</li><li>支持 RAW 格式、EXIF/地图元数据查看、LivePhoto/MotionPhoto 备份与回放、360° 全景展示</li><li>人脸识别与聚类、按元数据/物体/人脸/CLIP 语义搜索、『几年前的今天』回忆、全局地图</li><li>支持 OAuth 登录与 API Key，可自定义存储结构，移动端支持离线浏览</li></ul></div><div class="blk"><div class="lbl">快速开始</div><ol><li>先读安装要求与指南：https://docs.immich.app/install/requirements</li><li>主文档站与更多入口：https://immich.app/</li><li>想先在线试用 Demo：打开 https://demo.immich.app ，账号 <code>demo@immich.app</code>，密码 <code>demo</code></li><li>手机 App 连接 Demo 时，服务器地址填 <code>https://demo.immich.app</code></li></ol></div><div class="blk"><div class="lbl">求助渠道</div><p>官方文档 https://docs.immich.app/ ；路线图 https://immich.app/roadmap ；Discord https://discord.immich.app ；问题反馈走 GitHub Issues</p></div><div class="foot">整理日期：2026-10-29 · 内容翻译整理自官方 README，非官方发布，仅供参考</div></section>
+  <section class="docs"><h2>官方文档摘要</h2><div class="blk"><div class="lbl">官方定位</div><p>高性能的自托管照片与视频管理方案，官方 README 自带简体中文版（readme_i18n/README_zh_CN.md）。</p></div><div class="blk"><div class="lbl">亮点特性</div><ul><li>手机端 App 打开即自动备份，支持后台备份、按相册选择性备份、防重复</li><li>多用户、相册与共享相册、伙伴共享、公开分享、归档与收藏一应俱全</li><li>支持 RAW 格式、EXIF/地图元数据查看、LivePhoto/MotionPhoto 备份与回放、360° 全景展示</li><li>人脸识别与聚类、按元数据/物体/人脸/CLIP 语义搜索、『几年前的今天』回忆、全局地图</li><li>支持 OAuth 登录与 API Key，可自定义存储结构，移动端支持离线浏览</li></ul></div><div class="blk"><div class="lbl">快速开始</div><ol><li>先读安装要求与指南：https://docs.immich.app/install/requirements</li><li>主文档站与更多入口：https://immich.app/</li><li>想先在线试用 Demo：打开 https://demo.immich.app ，账号 <code>demo@immich.app</code>，密码 <code>demo</code></li><li>手机 App 连接 Demo 时，服务器地址填 <code>https://demo.immich.app</code></li></ol></div><div class="blk"><div class="lbl">求助渠道</div><p>官方文档 https://docs.immich.app/ ；路线图 https://immich.app/roadmap ；Discord https://discord.immich.app ；问题反馈走 GitHub Issues</p></div><div class="foot">整理日期：2026-10-29 · 内容翻译整理自官方 README，非官方发布，仅供参考</div></section>
   
-  <section class="related"><h2>📚 相关项目（手机 App）</h2><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/flutter-flutter.html">Flutter 跨平台</a></span><span class="st">⭐ 180,383</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Genymobile-scrcpy.html">scrcpy 投屏控制</a></span><span class="st">⭐ 153,255</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/react-react-native.html">React Native</a></span><span class="st">⭐ 126,806</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/termux-termux-app.html">Termux 手机终端</a></span><span class="st">⭐ 63,494</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/expo-expo.html">Expo App 开发</a></span><span class="st">⭐ 53,109</span></div><a class="related-more" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 →</a></section>
-  <section class="site-promo"><div class="sp-title">🧭 这一页来自「GitHub 中文发现器」</div><div class="sp-desc">收录了 193 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），按分类和人群筛，不用懂英文。</div><div class="sp-links"><a class="sp-btn" href="https://p0w3rd1n8.github.io/github-cn-finder/?cat=%E6%89%8B%E6%9C%BA%20App">看「手机 App」分类的更多项目 →</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页逛逛</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 193 个 →</a></div></section>
-  <div class="foot-note">💡 说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
+  <section class="related"><h2>相关项目（手机 App）</h2><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/flutter-flutter.html">Flutter 跨平台</a></span><span class="st">★ 180,383</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Genymobile-scrcpy.html">scrcpy 投屏控制</a></span><span class="st">★ 153,255</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/react-react-native.html">React Native</a></span><span class="st">★ 126,806</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/termux-termux-app.html">Termux 手机终端</a></span><span class="st">★ 63,494</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/expo-expo.html">Expo App 开发</a></span><span class="st">★ 53,109</span></div><a class="related-more" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 →</a></section>
+  <section class="site-promo"><div class="sp-title">这一页来自「GitHub 中文发现器」</div><div class="sp-desc">收录了 193 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），按分类和人群筛，不用懂英文。</div><div class="sp-links"><a class="sp-btn" href="https://p0w3rd1n8.github.io/github-cn-finder/?cat=%E6%89%8B%E6%9C%BA%20App">看「手机 App」分类的更多项目 →</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页逛逛</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 193 个 →</a></div></section>
+  <div class="foot-note">说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
 </main>
 <footer>© GitHub 中文发现器 · <a href="https://p0w3rd1n8.github.io/github-cn-finder/">返回全部精选</a></footer>
-<script>(function(){var k="immich-app/immich";var s=document.querySelector(".star");if(!s)return;fetch("https://p0w3rd1n8.github.io/github-cn-finder/repos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!=="number")return;s.textContent="⭐ "+e.s.toLocaleString("en-US")+" 星标";var dt=new Date(d.updated);if(isNaN(dt))return;var t=dt.toLocaleString("zh-CN",{hour12:false});s.title="数据截至 "+t;var u=document.createElement("span");u.style.cssText="font-size:11px;color:#8b949e;font-weight:400";u.textContent=" · 数据截至 "+t;s.appendChild(u);}).catch(function(){});})();</script>
+<script>(function(){var k="immich-app/immich";var s=document.querySelector(".star");if(!s)return;fetch("https://p0w3rd1n8.github.io/github-cn-finder/repos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!=="number")return;s.textContent="★ "+e.s.toLocaleString("en-US")+" 星标";var dt=new Date(d.updated);if(isNaN(dt))return;var t=dt.toLocaleString("zh-CN",{hour12:false});s.title="数据截至 "+t;var u=document.createElement("span");u.style.cssText="font-size:11px;color:#8b949e;font-weight:400";u.textContent=" · 数据截至 "+t;s.appendChild(u);}).catch(function(){});})();</script>
 </body>
 </html>

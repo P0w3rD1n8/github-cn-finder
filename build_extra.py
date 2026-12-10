@@ -29,30 +29,32 @@ SITE = "GitHub 中文发现器"
 BASE = bp.BASE_URL
 
 EXTRA_CSS = """
-.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
-.c-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.c-item .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.c-item .zh{font-size:15px;font-weight:600;color:var(--text)}
-.c-item .repo{font-size:12px;color:var(--text2)}
-.c-item .st{margin-left:auto;color:var(--star);font-size:12px}
-.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.c-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+.c-item .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-item .zh{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text)}
+.c-item .repo{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.c-item .st{margin-left:auto;color:var(--star);font-size:10.5px;font-family:var(--mono)}
+.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.65}
 .c-item a{color:inherit;text-decoration:none}
-.c-item:hover{border-color:var(--accent)}
-.intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;margin:14px 0}
-.note{font-size:12px;color:var(--text2);margin-top:10px}
-.coll-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
-.coll-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
-.coll-card:hover{border-color:var(--accent)}
-.coll-card h2{font-size:16px;margin:0 0 4px}
-.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.6}
-.issue{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.c-item:hover{border-color:var(--text)}
+.intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.note{font-size:11.5px;color:var(--text2);margin-top:10px}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:hover{border-color:var(--text)}
+.coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
+.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
+.issue{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
 .issue a{color:var(--accent);text-decoration:none}
-.issue .date{color:var(--text2);font-size:12px;margin-left:8px}
+.issue .date{font-family:var(--mono);color:var(--text2);font-size:10.5px;margin-left:8px}
 ol.rank{padding-left:22px;font-size:13.5px;line-height:1.9}
-ol.rank .st{color:var(--star)}
-.delta{color:#3fb950;font-weight:600}
+ol.rank .st{color:var(--star);font-family:var(--mono);font-size:11px}
+.delta{color:#3f7f46;font-weight:600}
 nav.sub{margin:18px 0 0;font-size:13px}
-nav.sub a{color:var(--accent);text-decoration:none;margin-right:14px}
+nav.sub a{color:var(--accent);text-decoration:none;margin-right:16px}
 """
 
 
@@ -62,16 +64,17 @@ def esc(s):
 
 def page(title, desc, body, canonical):
     return (
-        '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        '<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>\n'
         f"<title>{esc(title)}</title>\n"
         f'<meta name="description" content="{esc(desc)}">\n'
         f'<link rel="canonical" href="{esc(canonical)}">\n'
         f'<link rel="icon" href="{BASE}/icon.svg" type="image/svg+xml">\n'
-        '<meta name="theme-color" content="#0d1117">\n'
+        '<meta name="theme-color" content="#131211">\n'
         f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}\n</style>\n"
         "</head>\n<body>\n"
-        '<header class="site-head"><span class="logo">🧭 ' + SITE + '</span>'
+        '<header class="site-head"><span class="logo">' + SITE + '</span>'
         f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
         '<main class="container">\n' + body + "\n</main>\n</body>\n</html>\n"
     )
@@ -104,17 +107,17 @@ def build_collections(data):
                 '<div class="c-item"><div class="h">'
                 f'<a class="zh" href="{BASE}/p/{esc(owner)}-{esc(repo)}.html">{esc(zh)}</a>'
                 f'<span class="repo">{esc(n)}</span>'
-                f'<span class="st">⭐ {int(r.get("s") or 0):,}</span></div>'
+                f'<span class="st">★ {int(r.get("s") or 0):,}</span></div>'
                 f'<div class="d">{esc(desc)}</div></div>'
             )
         body = (
             f"<h1>{esc(col['title'])}</h1>\n"
             f'<div class="intro"><b>{esc(col.get("subtitle", ""))}</b><br>{esc(col.get("desc", ""))}'
-            + (f'<div class="note">💡 {esc(col["note"])}</div>' if col.get("note") else "")
+            + (f'<div class="note">{esc(col["note"])}</div>' if col.get("note") else "")
             + "</div>\n"
             f'<div class="cards">{"".join(items)}</div>\n'
             f'<nav class="sub"><a href="{BASE}/c/">← 全部合辑</a><a href="{BASE}/">回首页</a>'
-            f'<a href="{BASE}/weekly/">📮 每周精选</a></nav>'
+            f'<a href="{BASE}/weekly/">每周精选</a></nav>'
         )
         html_text = page(
             f"{col['title']} - {SITE}",
@@ -131,7 +134,7 @@ def build_collections(data):
             f'（{len(col["items"])} 个）</p></a>'
         )
     index_body = (
-        "<h1>📚 专题合辑</h1>\n"
+        "<h1>专题合辑</h1>\n"
         f'<div class="intro">按「使用场景」把项目串起来，比按分类翻更省事。'
         f'共 {len(cols)} 个专题，每个专题都是人工挑选。</div>\n'
         f'<div class="coll-grid">{"".join(cards)}</div>\n'
@@ -177,7 +180,7 @@ def weekly_pages(data):
         date = snap.get("date", "")
         stars = snap.get("stars", {})
         prev = snaps[i - 1] if i > 0 else None
-        parts = [f"<h1>📮 第 {i + 1} 期 · {esc(date)}</h1>"]
+        parts = [f"<h1>第 {i + 1} 期 · {esc(date)}</h1>"]
         new_names, gains = [], []
         if prev:
             prev_stars = prev.get("stars", {})
@@ -204,21 +207,21 @@ def weekly_pages(data):
                 f' <span class="delta">+{d:,}</span> <span class="st">（{s:,}）</span></li>'
                 for d, n, s in gains[:10]
             )
-            parts.append("<h2>🚀 本周涨星 Top 10</h2>\n<ol class=\"rank\">" + rows + "</ol>")
+            parts.append("<h2>本周涨星 Top 10</h2>\n<ol class=\"rank\">" + rows + "</ol>")
 
         if new_names:
             rows = "".join(
                 f'<li><a href="{BASE}/p/{esc(n.split("/")[0])}-{esc(n.split("/")[1])}.html">{esc(zh_of(n))}</a></li>'
                 for n in new_names[:10]
             )
-            parts.append(f"<h2>🆕 本周新增（{len(new_names)} 个）</h2>\n<ol class=\"rank\">" + rows + "</ol>")
+            parts.append(f"<h2>本周新增（{len(new_names)} 个）</h2>\n<ol class=\"rank\">" + rows + "</ol>")
 
         top = sorted(stars.items(), key=lambda kv: -kv[1])[:10]
         rows = "".join(
             f'<li><a href="{BASE}/p/{esc(n.split("/")[0])}-{esc(n.split("/")[1])}.html">{esc(zh_of(n))}</a>'
-            f' <span class="st">⭐ {s:,}</span></li>' for n, s in top
+            f' <span class="st">★ {s:,}</span></li>' for n, s in top
         )
-        parts.append("<h2>🔥 当前总榜 Top 10</h2>\n<ol class=\"rank\">" + rows + "</ol>")
+        parts.append("<h2>当前总榜 Top 10</h2>\n<ol class=\"rank\">" + rows + "</ol>")
 
         stale = [(n, m.get("pa", ""), m.get("ar")) for n, m in repo_meta.items() if m.get("ar")]
         if stale:
@@ -260,12 +263,12 @@ def weekly_pages(data):
         for it in reversed(issues)
     )
     index_body = (
-        "<h1>📮 每周精选</h1>\n"
+        "<h1>每周精选</h1>\n"
         '<div class="intro">每周更新一期：本周新增项目、涨星最快 Top 10、当前总榜、归档提醒。'
         '每期还配一张<b>涨星榜图</b>，可直接存下来转发到微信群、朋友圈、小红书。'
         '也可以 <a href="' + BASE + '/feed.xml">用 RSS 订阅</a>。</div>\n'
         + (cards or '<p class="note">还没有周快照，CI 每周会自动写入。</p>')
-        + f'<nav class="sub"><a href="{BASE}/">回首页</a><a href="{BASE}/c/">📚 专题合辑</a></nav>'
+        + f'<nav class="sub"><a href="{BASE}/">回首页</a><a href="{BASE}/c/">专题合辑</a></nav>'
     )
     with open(os.path.join(W_DIR, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page(f"每周精选 - {SITE}", "GitHub 中文发现器每周精选", index_body, f"{BASE}/weekly/"))
@@ -346,10 +349,10 @@ def build_subscribe():
         '<div class="c-item"><div class="h"><span class="zh">3. 等更新</span></div>'
         '<div class="d">之后每周出一期，阅读器里会多一条，点开就是完整内容。</div></div>'
         "</div>\n"
-        '<p class="note">💡 如果不想折腾阅读器：直接来站里看 '
-        f'<a href="{BASE}/weekly/">📮 每周精选</a> 也一样，内容完全一样。</p>\n'
+        '<p class="note">如果不想折腾阅读器：直接来站里看 '
+        f'<a href="{BASE}/weekly/">每周精选</a> 也一样，内容完全一样。</p>\n'
         f'<nav class="sub" style="margin-top:24px"><a href="{BASE}/">回首页</a>'
-        f'<a href="{BASE}/weekly/">📮 每周精选</a><a href="{BASE}/timeline/">🕒 更新记录</a></nav>'
+        f'<a href="{BASE}/weekly/">每周精选</a><a href="{BASE}/timeline/">更新记录</a></nav>'
     )
     html_text = page("订阅更新 - " + SITE, "用 RSS 订阅 GitHub 中文发现器的每周更新", body,
                      BASE + "/subscribe/")

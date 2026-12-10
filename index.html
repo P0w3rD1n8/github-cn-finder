@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.48.0";
+window.GH_VER = "v1.49.0";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -126,7 +126,7 @@ header{
 .cat.active{background:var(--accent);color:#fff;font-weight:600}
 /* 页面 */
 main{padding:14px 16px}
-.page{display:none;animation:fade .25s ease}
+.page{padding-top:26px;display:none;animation:fade .25s ease}
 .page.show{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* 卡片 */
@@ -514,6 +514,236 @@ a.nav-item{text-decoration:none;color:inherit}
 .poster-hint{font-size:11.5px;color:var(--text2);margin-top:10px;text-align:center}
 #posterDownloadBtn{background:var(--accent);color:#fff}
 #closePosterBtn{background:var(--chip);color:var(--text)}
+
+/* ==================================================================
+   v1.49.0「纸上目录」——一条方向，不是一次清理
+   暖纸底 + 宋体标题 + 单一砖红；项目不装进卡片盒，改成目录行。
+   深色是同一套骨架的「墨色」变体，不再是 GitHub 默认蓝。
+   ================================================================== */
+:root{
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",monospace;
+  --bg:#131211;--card:#191715;--card2:#211e1a;--border:rgba(236,231,223,.12);
+  --text:#ece7df;--text2:#94897b;--accent:#e2603c;--accent2:#d9a05b;
+  --star:#d9b26a;--chip:#26221d;--shadow:rgba(0,0,0,.45);--nav:rgba(19,18,17,.94);--bright:#f6f1e6;
+  --name1:#e2603c;--name2:#ece7df;
+}
+html[data-theme="light"]{
+  --bg:#f7f4ee;--card:#fffdf8;--card2:#f0ebe1;--border:rgba(31,27,22,.14);
+  --text:#1f1b16;--text2:#6f6558;--accent:#b23a26;--accent2:#8a5a2b;
+  --star:#96501f;--chip:#ece6da;--shadow:rgba(60,50,40,.10);--nav:rgba(247,244,238,.94);--bright:#fff;
+  --name1:#b23a26;--name2:#1f1b16;
+}
+body{background:var(--bg)}
+header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.header-inner{height:72px;padding:0 16px;gap:16px}
+.logo{gap:10px;font-size:19px;font-weight:600}
+.logo svg{width:20px;height:20px}
+.logo-text{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.02em}
+#themeBtn{width:34px;height:34px;border-radius:4px;background:none;border:1px solid var(--border);color:var(--text2)}
+/* 桌面导航：手机仍用底部 tabbar，桌面收进页眉（同一个 .nav-item，状态自动同步） */
+.top-nav{display:none;margin-left:auto;align-items:center;gap:24px;font-size:13px}
+.top-nav .nav-item{flex:0 0 auto;flex-direction:row;gap:0;padding:6px 0;font-size:13px;
+  color:var(--text2);border-bottom:1px solid transparent;position:static;text-decoration:none}
+.top-nav .nav-item svg,.top-nav .nav-badge{display:none}
+.top-nav .nav-item.active{color:var(--text);border-bottom-color:var(--accent)}
+.top-nav .nav-item:hover{color:var(--text)}
+.ver-chip{display:none;font-family:var(--mono);font-size:10.5px;color:var(--text2);
+  border:1px solid var(--border);border-radius:3px;padding:1px 5px;letter-spacing:.04em;white-space:nowrap}
+/* 分类：胶囊 → 下划线文字 */
+.cats-wrap{border-bottom:1px solid var(--border)}
+.cats{gap:0;padding:0 16px}
+.cat{padding:13px 0;margin-right:24px;border-radius:0;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--text2);font-size:13px;font-weight:400}
+.cat.active{background:none;color:var(--text);font-weight:500;border-bottom-color:var(--accent)}
+.usage-cats{padding:0 16px 10px}
+.usage-cats .cat{padding:6px 0;margin-right:18px;border-bottom-width:1px}
+.usage-cats .cat.active{border:0;border-bottom:1px solid var(--accent)}
+/* 首屏 */
+.hero{display:grid;grid-template-columns:1fr;gap:22px;margin:32px 0 24px}
+.hero h1{font-family:var(--serif);font-size:35px;line-height:1.25;font-weight:600;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{color:var(--text2);font-size:13.5px;line-height:1.8;margin-top:12px;max-width:36em}
+.hero-figs{display:flex;gap:40px}
+.hero-fig i{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--text2);letter-spacing:.05em}
+.hero-fig b{display:block;font-family:var(--serif);font-size:38px;line-height:1.15;font-weight:600;
+  margin-top:2px;font-variant-numeric:tabular-nums}
+/* 搜索：一整块，不是一个胶囊 */
+.search-wrap{gap:0;border:1px solid var(--border);background:var(--card);border-radius:4px;
+  padding:0;overflow:hidden;margin-bottom:20px;top:auto;border-bottom-color:var(--border)}
+#searchInput{border:0;border-radius:0;background:none;padding:15px 16px;font-size:14.5px}
+#searchInput:focus{border:0}
+#searchBtn{border-radius:0;background:var(--text);color:var(--bg);padding:0 26px;font-size:13.5px;font-weight:500}
+/* 细碎入口：胶囊 → 细线文字 */
+.annual-banner{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:12px 0;margin:0 0 6px}
+.annual-banner .ab-tag{background:none;border:0;padding:0;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);letter-spacing:.06em}
+.annual-banner .ab-text{font-size:12.5px;color:var(--text2)}
+.annual-banner .ab-text b{color:var(--text);font-weight:500}
+.annual-banner:hover{border-color:var(--border)}
+.mirror-stats{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding:2px 0 12px}
+.mirror-stats b{color:var(--text);font-weight:400}
+.update-strip{font-size:11.5px;padding:0 0 10px}
+.quick-links{gap:0;flex-wrap:wrap;padding:0 0 16px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.quick-links a{background:none;border:0;border-radius:0;padding:0;margin-right:22px;font-size:12.5px;
+  color:var(--text2);text-decoration:none}
+.quick-links a:hover{color:var(--text);border:0}
+.quick-links a.weekly{background:none;color:var(--accent);border:0;font-weight:500}
+.intent{margin:22px 0 18px}
+.intent-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--text2)}
+.intent-grid{gap:0;border-top:1px solid var(--border)}
+.intent-btn{background:none;border:0;border-radius:0;border-bottom:1px solid var(--border);
+  padding:12px 4px 12px 0;align-items:flex-start;font-size:12.5px;color:var(--text)}
+.intent-btn:hover{color:var(--accent);border-color:var(--border)}
+.intent-btn:active{transform:none;color:var(--accent)}
+/* 今日推荐 / 本周涨星 / 最近上新：盒子 → 栏目 */
+.daily-pick{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:0 0 16px;margin:0;box-shadow:none}
+.daily-pick:hover{border-color:var(--border);box-shadow:none}
+.daily-pick .dp-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--text2);
+  font-weight:400;margin-bottom:8px}
+.daily-pick .dp-head b,.daily-pick .dp-head span{color:var(--accent)}
+.daily-pick .dp-name{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em}
+.daily-pick .dp-desc{font-size:12.5px;margin-top:5px}
+.dp-sub,.dp-delta{font-family:var(--mono);font-size:10.5px}
+.weekgrow .wg-head{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.05em;color:var(--text2);font-weight:400;
+  border-bottom:1px solid var(--text);padding-bottom:9px;margin:30px 0 0}
+.weekgrow .wg-head b{color:var(--text);font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.01em}
+.weekgrow .wg-upd{margin-left:auto;font-family:var(--mono);font-size:10px;opacity:1}
+.weekgrow .wg-row{display:flex;align-items:baseline;gap:14px;background:none;border:0;
+  border-bottom:1px solid var(--border);border-radius:0;padding:11px 0;margin:0}
+.weekgrow .wg-row:hover{border-color:var(--border)}
+.weekgrow .wg-row:hover .wg-name{color:var(--accent)}
+.weekgrow .wg-rank{flex:0 0 22px;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--text2)}
+.weekgrow .wg-name{font-size:14px;font-weight:500}
+.weekgrow .wg-delta{flex:0 0 auto;margin-left:auto;font-family:var(--mono);font-size:12px;
+  font-weight:400;color:var(--accent)}
+.recent-adds{border-bottom:1px solid var(--border);padding:0 0 14px}
+.ra-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em}
+.ra-chip{background:none;border:0;border-radius:0;padding:0;margin-right:18px;font-size:12.5px;color:var(--text2)}
+.ra-chip:hover{color:var(--text)}
+/* 排序 / 人群：胶囊 → 文字 */
+.sort-tabs{gap:22px;border-bottom:1px solid var(--border);padding-bottom:0;margin-bottom:0}
+.sort-tab{padding:0 0 12px;border-radius:0;background:none;border:0;font-size:12.5px;
+  border-bottom:1px solid transparent}
+.sort-tab.active{background:none;color:var(--text);font-weight:500;border-bottom-color:var(--accent)}
+.usage-toggle{padding:0 0 12px;border-radius:0;background:none;border:0;font-size:12.5px;color:var(--text2)}
+.usage-toggle.active{background:none;color:var(--text);border:0;border-bottom:1px solid var(--accent)}
+.filter-row{align-items:flex-end;gap:26px;margin-bottom:0;border-bottom:1px solid var(--border)}
+.usage-panel{margin:0 0 14px;padding:16px 0;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
+/* ===== 目录行：项目不再装进卡片盒 ===== */
+.card{display:grid;grid-template-columns:1fr 104px;gap:0 32px;align-items:start;
+  background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:16px 0;margin:0;box-shadow:none;cursor:pointer;position:relative;transition:none}
+.card:hover .repo-name{color:var(--accent)}
+.card:active{transform:none}
+.card-top{display:none}
+.row-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.row-title .repo-name{flex:0 0 auto}
+.row-no{font-family:var(--mono);font-size:11px;color:var(--text2);min-width:20px;letter-spacing:.02em}
+.repo-name{font-size:16px;font-weight:600;letter-spacing:.01em;transition:color .15s}
+.repo-path{font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:.01em}
+.repo-path .author-name{color:inherit;font-weight:400}
+.repo-path .author-name:hover{color:var(--accent)}
+.repo-desc{font-size:13px;color:var(--text2);margin:6px 0 0;line-height:1.72;max-width:48em}
+.repo-meta{gap:16px;font-size:11.5px;margin-top:8px;color:var(--text2)}
+.repo-meta .tag{background:none;border:0;padding:0;font-size:11.5px;color:var(--text2)}
+.repo-meta .tag.src,.repo-meta .tag.en,.repo-meta .tag.act-live,.repo-meta .tag.act-warn,.repo-meta .tag.act-dead{background:none;border:0;padding:0;color:var(--text2);font-weight:400}
+.repo-meta .tag.en{opacity:.7}
+.repo-meta .tag.act-warn{color:var(--accent2)}
+.repo-meta .tag.act-dead{color:var(--accent)}
+.lang-dot{width:8px;height:8px}
+.row-links{display:flex;gap:18px;margin-top:10px;font-size:11.5px;align-items:center;flex-wrap:wrap}
+.row-links .link{color:var(--text2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.row-links .link:hover{color:var(--text);border-bottom-color:var(--border)}
+.row-links .expand-hint{margin:0;text-align:left;font-size:11.5px;color:var(--text2);padding-bottom:1px;border-bottom:1px solid transparent}
+.row-links .expand-hint:hover{color:var(--text);border-bottom-color:var(--border)}
+.card.open .expand-hint{color:var(--accent)}
+.row-side{text-align:right;min-width:0}
+.row-star{font-family:var(--mono);font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.row-star i{display:block;font-style:normal;font-size:10px;color:var(--text2);font-family:inherit;margin-top:3px;letter-spacing:.06em}
+.row-delta{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-top:5px;font-variant-numeric:tabular-nums}
+.row-act{display:flex;gap:14px;justify-content:flex-end;margin-top:12px}
+.row-act .share-btn,.row-act .fav-btn,.row-act .cmp-btn{background:none;border:0;border-radius:0;padding:0;
+  font-family:inherit;font-size:11.5px;color:var(--text2);cursor:pointer;line-height:1.4;transition:color .15s}
+.row-act .share-btn:hover,.row-act .fav-btn:hover,.row-act .cmp-btn:hover{color:var(--text)}
+.row-act .fav-btn.on,.row-act .cmp-btn.on{color:var(--accent)}
+.card .repo-detail{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.rank-badge{display:none}
+/* 分页 / 空态 / 提示 */
+.pager{border-top:1px solid var(--border);justify-content:flex-start;gap:2px;padding:16px 0 0;margin:0}
+.pager .pg{background:none;border:0;border-radius:0;font-family:var(--mono);font-size:12px;color:var(--text2)}
+.pager .pg:hover:not(:disabled){background:none;color:var(--text)}
+.pager .pg.on{background:none;color:var(--text);box-shadow:inset 0 -1px 0 var(--accent)}
+.pager .pg-info{font-family:var(--mono);font-size:10.5px}
+.pager .pg-ell{font-family:var(--mono);font-size:11px}
+.notice{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  font-family:var(--mono);font-size:11px;padding:0 0 12px;margin-bottom:0;color:var(--text2)}
+.notice.warn{color:var(--accent)}
+/* 我的 */
+.profile{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:0 0 18px;margin:0 0 4px;text-align:left;
+  display:grid;grid-template-columns:44px 1fr;gap:2px 14px;align-items:center}
+.profile .avatar{grid-row:1/3;width:44px;height:44px;margin:0;border-radius:4px;font-size:18px;
+  background:none;border:1px solid var(--border)}
+.profile h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.01em}
+.profile p{margin:0}
+.sec-title{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.01em;
+  margin:34px 0 6px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.sec-title .count{font-family:var(--mono);font-size:10.5px}
+.about-box{background:none;border:0;border-radius:0;padding:0;font-size:13px;line-height:1.95;color:var(--text2)}
+.about-box b{color:var(--text)}
+.about-box a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:1px}
+.about-box a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.dict-entry{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:14px 0;font-size:13.5px;color:var(--text)}
+.dict-entry:active{transform:none}
+.copy-fav-btn{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:0 0 2px;margin-left:0;font-size:11.5px;color:var(--text2)}
+.copy-fav-btn:hover{color:var(--text)}
+/* 弹窗沿用原有结构，只换配色与字体 */
+.modal{border-radius:0;border:1px solid var(--border);border-bottom:none}
+.modal-title{font-family:var(--serif);font-size:17px;font-weight:600}
+.modal-btns button{border-radius:4px}
+/* 胶囊残留 */
+.week-next a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;
+  border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;text-decoration:none;margin:0}
+.week-next a:hover{border-color:var(--border)}
+.week-next .wn-go{color:var(--accent);white-space:nowrap;font-weight:500;font-size:12px}
+.poster-btn{display:inline-block;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  padding:0 0 1px;margin-left:10px;font-size:11.5px;color:var(--text2);vertical-align:middle}
+.poster-btn:active{transform:none;background:none;color:var(--accent)}
+.update-strip .us-dot{background:var(--accent)}
+/* ===== 桌面版式 ===== */
+@media (min-width:960px){
+  body{max-width:1120px;padding-bottom:48px}
+  main{padding:0 0 48px}
+  nav{display:none}
+  .header-inner{height:76px;padding:0}
+  .top-nav{display:flex}
+  .ver-chip{display:inline-block}
+  .cats{padding:0}
+  .hero{grid-template-columns:1fr auto;align-items:end;gap:72px;margin:52px 0 28px}
+  .hero h1{font-size:44px}
+  .hero-figs{border-left:1px solid var(--border);padding-left:30px;flex-direction:column;gap:18px}
+  #homeList,#rankList{display:block}
+  .search-wrap{margin-bottom:26px}
+  .quick-links a,.intent-btn{font-size:13px}
+  .card{grid-template-columns:1fr 140px;gap:0 36px;padding:20px 0}
+  .row-star{font-size:16px}
+  .repo-desc{font-size:13.5px}
+}
+@media (max-width:959px){
+  .card{grid-template-columns:1fr;gap:0}
+  .row-side{display:flex;align-items:baseline;gap:14px;justify-content:flex-start;text-align:left;margin-top:12px}
+  .row-side .row-star{font-size:13px}
+  .row-side .row-star i{display:inline;margin:0 0 0 4px;font-size:10px}
+  .row-side .row-delta{margin-top:0}
+  .row-act{margin-top:0;margin-left:auto;gap:12px}
+  .row-links{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -532,6 +762,14 @@ a.nav-item{text-decoration:none;color:inherit}
       <svg viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
       <span class="logo-text">GitHub 中文发现器</span>
     </div>
+    <div class="top-nav" id="topNav">
+      <div class="nav-item active" data-page="home">发现</div>
+      <div class="nav-item" data-page="rank">榜单</div>
+      <a class="nav-item" href="ai/">技能库</a>
+      <div class="nav-item" data-page="me">我的</div>
+      <a class="nav-item" href="weekly/">每周精选</a>
+      <span class="ver-chip" id="navVer">v1.49.0</span>
+    </div>
     <button id="themeBtn" title="切换主题"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg></button>
   </div>
   <div class="cats-wrap"><div class="cats" id="catBar"></div></div>
@@ -542,19 +780,23 @@ a.nav-item{text-decoration:none;color:inherit}
   <section class="page show" id="page-home">
     <h1 class="sr-only">GitHub 中文发现器</h1>
     <div class="from-welcome" id="fromWelcome"></div>
+    <section class="hero">
+      <div class="hero-l">
+        <h1>用中文，<br>把开源软件<em>挑明白</em></h1>
+        <p class="hero-sub">不从星标排行说起——先看它解决什么问题、在你的系统上能不能跑、出问题去哪找答案。</p>
+      </div>
+      <div class="hero-figs">
+        <div class="hero-fig"><i>收录项目</i><b id="heroCount">193</b></div>
+        <div class="hero-fig"><i>国内镜像直达</i><b id="heroMirror">151</b></div>
+      </div>
+    </section>
     <a class="annual-banner" href="annual/2026.html" id="annualBanner">
-      <span class="ab-tag">年度</span>
-      <span class="ab-text"><b>2026 年度精选</b> · 20 个今年最值得知道的开源项目</span>
+      <span class="ab-tag">2026 年度精选</span>
+      <span class="ab-text">20 个今年最值得知道的开源项目</span>
       <span class="ab-arrow">→</span>
     </a>
-    <div class="banner">
-      <div class="b-text">
-        <div class="b-title">GitHub 中文发现器</div>
-        <div class="b-sub">不懂英文也能轻松逛 GitHub，每日为你挑一个好项目</div>
-      </div>
-    </div>
     <div class="search-wrap">
-      <input id="searchInput" type="search" placeholder="输入中文或英文关键词，如：AI、画图、Vue" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="输入中文或英文关键词，如：AI、画图" autocomplete="off">
       <button id="searchBtn">搜索</button>
     </div>
     <!-- v1.32.0：首屏意图入口——新访客不用理解分类体系，点一下就到 -->
@@ -605,50 +847,50 @@ a.nav-item{text-decoration:none;color:inherit}
     </div>
     <div class="newstars" id="newStars"></div>
     <div id="rankList" class="rank-list">
-      <div class="empty"><span class="big">🏆</span>点击进入榜单查看 Top 20</div>
+      <div class="empty"><span class="big"></span>点击进入榜单查看 Top 20</div>
     </div>
   </section>
 
   <!-- 我的页 -->
   <section class="page" id="page-me">
     <div class="profile">
-      <div class="avatar">🧭</div>
+      <div class="avatar">中</div>
       <h2>GitHub 中文发现器</h2>
       <p>不懂英文，也能轻松逛 GitHub</p>
     </div>
-    <div class="sec-title"><span class="sec-title-t">⭐ 我的收藏</span><span class="count" id="favCount"></span><span class="fav-btns"><button class="copy-fav-btn" id="codeFavBtn">📋 收藏码</button><button class="copy-fav-btn" id="linkFavBtn">🔗 生成链接</button><button class="copy-fav-btn" id="exportFavBtn">📤 导出</button><button class="copy-fav-btn" id="importFavBtn">📥 导入</button></span></div>
+    <div class="sec-title"><span class="sec-title-t">我的收藏</span><span class="count" id="favCount"></span><span class="fav-btns"><button class="copy-fav-btn" id="codeFavBtn">收藏码</button><button class="copy-fav-btn" id="linkFavBtn">生成链接</button><button class="copy-fav-btn" id="exportFavBtn">导出</button><button class="copy-fav-btn" id="importFavBtn">导入</button></span></div>
     <div id="favList"></div>
-    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里，不会上传。换设备用「📋 收藏码」：复制一段文字发给自己，另一台点「导入」粘贴整段即可（不依赖打开网站）。⚠️ 两个已知边界：收藏超过 30 个时只输出纯收藏码（微信长文本会折叠）；收藏码少一个字符就解不出来，会提示「认不出收藏码」，别手抄。技能页的收藏另存一份，不参与这里的收藏码和导出。</span></div>
+    <div class="fav-tools"><span class="fav-tools-hint">收藏只存在这台设备的浏览器里，不会上传。换设备用「收藏码」：复制一段文字发给自己，另一台点「导入」粘贴整段即可（不依赖打开网站）。两个已知边界：收藏超过 30 个时只输出纯收藏码（微信长文本会折叠）；收藏码少一个字符就解不出来，会提示「认不出收藏码」，别手抄。技能页的收藏另存一份，不参与这里的收藏码和导出。</span></div>
     <div id="aiFavBox"></div>
-    <div class="sec-title">📖 新手词典</div>
+    <div class="sec-title">新手词典</div>
     <button class="dict-entry" id="dictEntry">GitHub 黑话大白话速查（Repository / PR / Fork…）<span class="dict-arrow">→</span></button>
-    <div class="sec-title">ℹ️ 关于</div>
+    <div class="sec-title">关于</div>
     <div class="about-box">
       <b>GitHub 中文发现器</b><span class="ver" id="appVer"></span> 是一个纯前端的单页小应用，帮中文用户发现 GitHub 上的优质开源项目。<br>
       · 内置 <b><span id="repoCount">177</span> 个精选项目</b>，每条都有大白话中文简介，专为英文小白翻译<br>
-      · 📂 <a class="repo-link" href="list.html" target="_blank" rel="noopener">全部精选项目（网页版）</a>——每页都有中文介绍和国内镜像直达<br>
+      · <a class="repo-link" href="list.html" target="_blank" rel="noopener">全部精选项目（网页版）</a>——每页都有中文介绍和国内镜像直达<br>
       · 星标等数据由 GitHub Actions <b>定时自动抓取真实值</b>（间隔约数小时，页面会显示数据时间），不靠手填数字<br>
       · 搜索时会同时查询 <b>GitHub 官方接口</b>，网络不通时自动只展示本地精选<br>
-      · 收藏保存在你的浏览器本地（不跨设备），不会被上传；换设备用「📋 收藏码」或「📤 导出」带走。<br>
-      · 手机上也可以在小工具里收藏：容器存储不随浏览器清缓存而丢，但同样**不跨设备**，而且小工具暂时没有导出功能 —— 两边各留一份最稳。<br>
+      · 收藏保存在你的浏览器本地（不跨设备），不会被上传；换设备用「收藏码」或「导出」带走。<br>
+      · 手机上也可以在小工具里收藏：容器存储不随浏览器清缓存而丢，但同样<b>不跨设备</b>，而且小工具暂时没有导出功能 —— 两边各留一份最稳。<br>
       · 访问统计：本站使用百度统计记录匿名访问数据（页面浏览、来源渠道），用于了解内容受欢迎程度；不会读取你的收藏和搜索内容<br>
-      · 📮 联系/合作：<b class="contact-mail" id="contactMail">11589839@qq.com</b>（点一下复制）<br>
-      · 🌐 项目主页：<a class="repo-link" href="https://github.com/P0w3rD1n8/github-cn-finder" target="_blank" rel="noopener">GitHub 仓库</a>（点⭐支持 / 反馈问题）<br>
-      · 🗓 每周一期 <a class="repo-link" href="weekly/">📮 每周精选</a> · 📡 <a class="repo-link" href="feed.xml">RSS 订阅</a>（<a class="repo-link" href="subscribe/">怎么用</a> / <a class="repo-link" href="subscribe/#install">装到桌面</a>）<br>
+      · 联系/合作：<b class="contact-mail" id="contactMail">11589839@qq.com</b>（点一下复制）<br>
+      · 项目主页：<a class="repo-link" href="https://github.com/P0w3rD1n8/github-cn-finder" target="_blank" rel="noopener">GitHub 仓库</a>（点 Star 支持 / 反馈问题）<br>
+      · 每周一期 <a class="repo-link" href="weekly/">每周精选</a> · <a class="repo-link" href="feed.xml">RSS 订阅</a>（<a class="repo-link" href="subscribe/">怎么用</a> / <a class="repo-link" href="subscribe/#install">装到桌面</a>）<br>
       <br>
       项目还在成长中，我知道它还不够好：精选项目数量有限、部分中文介绍可能不够准确、功能也在不断完善中。<br>
-      如果你有<b>好项目推荐、翻译修正或功能建议</b>，欢迎随时告诉我 📮，每一条建议我都会认真看。<br>
+      如果你有<b>好项目推荐、翻译修正或功能建议</b>，欢迎随时告诉我，每一条建议我都会认真看。<br>
       <b>后续计划</b>：持续扩充精选库 · 一键生成项目海报 · 实时新星推荐 · 更多人群分类。<br>
       <div class="about-disc"><b>免责声明</b>：本站为个人兴趣项目，内容仅供学习参考，不构成任何形式的推荐或担保。项目中文介绍为人工整理，可能存在偏差；星标等数据由程序自动抓取，以 GitHub 官方信息为准。使用任何项目前，请以该项目官方文档为准，自行评估风险（尤其涉及安装运行、自托管或隐私数据的项目）。页内国内镜像链接指向 GitCode / Gitee 等第三方平台，由对应平台同步维护，并非本站自建，请以镜像平台实际内容为准。</div>
     </div>
-    <button class="app-share-btn" id="appShareBtn">📤 分享这个应用</button>
+    <button class="app-share-btn" id="appShareBtn">分享这个应用</button>
   </section>
 </main>
 
 <!-- 分享弹窗 -->
 <div class="modal-mask" id="shareModal">
   <div class="modal">
-    <div class="modal-title">📤 分享项目</div>
+    <div class="modal-title">分享项目</div>
     <pre class="share-text" id="shareText"></pre>
     <div class="modal-btns">
       <button id="copyBtn">一键复制</button>
@@ -660,10 +902,10 @@ a.nav-item{text-decoration:none;color:inherit}
 <!-- 项目海报弹窗（v1.23.0） -->
 <div class="modal-mask" id="posterModal">
   <div class="modal modal-poster">
-    <div class="modal-title">🖼 项目海报<span style="font-weight:400;font-size:12px;color:var(--text2)">（可保存发小红书 / 朋友圈）</span></div>
+    <div class="modal-title">项目海报<span style="font-weight:400;font-size:12px;color:var(--text2)">（可保存发小红书 / 朋友圈）</span></div>
     <div class="poster-wrap" id="posterWrap"></div>
     <div class="modal-btns">
-      <button id="posterDownloadBtn">💾 保存图片</button>
+      <button id="posterDownloadBtn">保存图片</button>
       <button id="closePosterBtn">关闭</button>
     </div>
     <div class="poster-hint">手机用户：也可以直接长按图片保存到相册</div>
@@ -673,7 +915,7 @@ a.nav-item{text-decoration:none;color:inherit}
 <!-- 新手词典弹窗 -->
 <div class="modal-mask" id="dictModal">
   <div class="modal">
-    <div class="modal-title">📖 GitHub 新手词典</div>
+    <div class="modal-title">GitHub 新手词典</div>
     <input class="dict-search" id="dictSearch" placeholder="搜词，支持中文或英文，如：Fork / 仓库 / PR" autocomplete="off">
     <div class="dict-list" id="dictList"></div>
     <div class="modal-btns">
@@ -703,7 +945,7 @@ a.nav-item{text-decoration:none;color:inherit}
 <!-- 作者详情弹窗 -->
 <div class="modal-mask" id="authorModal">
   <div class="modal">
-    <div class="modal-title" id="authorModalTitle">👤 作者详情</div>
+    <div class="modal-title" id="authorModalTitle">作者详情</div>
     <div id="authorModalBody">
       <div class="loading"><span class="spin"></span>正在加载作者信息…</div>
     </div>
@@ -747,7 +989,7 @@ function showDataError(){
   if (document.body.dataset.dataErrorShown) return;
   document.body.dataset.dataErrorShown = "1";
   document.body.innerHTML = '<div style="max-width:520px;margin:0 auto;padding:56px 22px;font-family:-apple-system,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;line-height:2;font-size:15px;text-align:center">'
-    + '<div style="font-size:44px">😵</div><b style="font-size:17px">数据没能加载出来</b><br>'
+    + '<div style="font-size:44px">—</div><b style="font-size:17px">数据没能加载出来</b><br>'
     + '页面依赖的 <code>data.js</code> 没有取到，通常是网络波动，或被广告/脚本拦截插件挡住了。<br><br>'
     + '<a href="./" style="display:inline-block;padding:10px 22px;border-radius:10px;background:#0969da;color:#fff;text-decoration:none">重新加载</a>'
     + '<div style="margin-top:26px;font-size:12px;color:#8b949e">如果反复失败，可先访问 <a href="https://github.com/P0w3rD1n8/github-cn-finder" style="color:#0969da">GitHub 仓库</a> 反馈</div></div>';
@@ -896,7 +1138,7 @@ function renderAiFavs(){
   const snap = readAiSnap();
   const names = Object.keys(snap);
   if(!names.length){ box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="sec-title">🤖 AI 技能收藏 <span class="count">共 ${names.length} 个</span>`
+  box.innerHTML = `<div class="sec-title">AI 技能收藏 <span class="count">共 ${names.length} 个</span>`
     + `<a class="copy-fav-btn" href="ai/" style="text-decoration:none">去技能页</a></div>`
     + `<div class="ai-fav-chips">`
     + names.map(n=>{
@@ -945,7 +1187,7 @@ window.addEventListener("storage", ev=>{
   document.querySelectorAll("[data-fav]").forEach(b=>{
     const n = b.getAttribute("data-fav");
     b.classList.toggle("on", favs.has(n));
-    b.textContent = favs.has(n) ? "❤️" : "🤍";
+    b.textContent = favs.has(n) ? "已收藏" : "收藏";
   });
   renderFavs();
 });
@@ -985,7 +1227,7 @@ function toggleFav(name, el){
   saveFavs();
   document.querySelectorAll(`[data-fav="${CSS.escape(name)}"]`).forEach(b=>{
     b.classList.toggle("on", favs.has(name));
-    b.textContent = favs.has(name) ? "❤️" : "🤍";
+    b.textContent = favs.has(name) ? "已收藏" : "收藏";
   });
   renderFavs();
 }
@@ -1026,12 +1268,12 @@ function buildDetailHTML(r){
   // 命令行小白提示：详情涉及命令行操作时，自动追加大白话安抚（对所有项目生效，不用逐条维护）
   const CLI_MARKS = ["pip install","npm install","npm create","npx ","yarn ","命令行","终端","docker","git clone","brew install","apt install","node.js","python 环境","敲 ollama","运行命令"];
   if(detHTML && CLI_MARKS.some(m=>detHTML.toLowerCase().includes(m))){
-    detHTML += `<div class="detail-tip">👀 小白提示：这段涉及【命令行】操作，是给爱折腾的玩家准备的。看不懂没关系——先看🎯应用场景了解它是干嘛的；想体验同类功能，网上通常有更简单的图形版或网页版。</div>`;
+    detHTML += `<div class="detail-tip">小白提示：这段涉及【命令行】操作，是给爱折腾的玩家准备的。看不懂没关系——先看应用场景了解它是干嘛的；想体验同类功能，网上通常有更简单的图形版或网页版。</div>`;
   }
   // 统一提示：搭建/安装命令有时效性，避免过时误导小白（对所有项目生效，不用逐条维护）
-  if(detHTML) detHTML += `<div class="detail-tip">💡 提示：安装或搭建命令可能随版本更新而变化，具体以官方文档为准。</div>`;
+  if(detHTML) detHTML += `<div class="detail-tip">提示：安装或搭建命令可能随版本更新而变化，具体以官方文档为准。</div>`;
   // 数据快照（复刻/反馈从卡片收进详情，避免卡片术语堆叠）
-  if(detHTML) detHTML += `<div class="detail-tip">📊 数据快照：⭐ ${fmt(r.s)} 星标 · 🍴 ${fmt(forkOf(r))} 复刻 · 💬 ${fmt(issueOf(r))} 反馈（GitHub 实时统计）</div>`;
+  if(detHTML) detHTML += `<div class="detail-tip">数据快照：${fmt(r.s)} 星标 · ${fmt(forkOf(r))} 复制 · ${fmt(issueOf(r))} 反馈（GitHub 实时统计）</div>`;
   // 最近更新：小白判断"这项目还活着吗"的关键信息（repos.json 的 pushed_at，旧版采集了但没用上）
   if(detHTML && r.pa){
     let stale = "";
@@ -1039,19 +1281,19 @@ function buildDetailHTML(r){
     if(days >= 730) stale = "（已两年多没更新，基本停止维护，建议只用现成版本）";
     else if(days >= 365) stale = "（一年多没更新，可能不再维护，入手前留意）";
     else if(days >= 180) stale = "（半年多没更新，更新节奏较慢）";
-    detHTML += `<div class="detail-tip">🕒 最近更新：${esc(r.pa)}${stale}</div>`;
+    detHTML += `<div class="detail-tip">最近更新：${esc(r.pa)}${stale}</div>`;
   }
   // 如实告知 + 境内镜像直达（合规：只放境内公开镜像平台链接，不提供任何通道）
   if(detHTML){
-    detHTML += `<div class="detail-tip">🌐 访问提示：GitHub 为境外站点，打开或加载速度受本地网络环境影响，属正常现象。</div>`;
+    detHTML += `<div class="detail-tip">访问提示：GitHub 为境外站点，打开或加载速度受本地网络环境影响，属正常现象。</div>`;
     const mkey = (r.n||"").toLowerCase();
     const gcUrl = GC_MIRRORS[mkey], gtUrl = GT_MIRRORS[mkey];
     if(gcUrl){
-      detHTML += `<div class="detail-tip">⚡ 国内镜像直达：<a class="detail-link" href="${esc(gcUrl)}" target="_blank" rel="noopener">GitCode 镜像</a>（GitCode 官方镜像计划，平台统一同步 GitHub 热门项目，非作者自建，内容以 GitHub 原文为准）。</div>`;
+      detHTML += `<div class="detail-tip">国内镜像直达：<a class="detail-link" href="${esc(gcUrl)}" target="_blank" rel="noopener">GitCode 镜像</a>（GitCode 官方镜像计划，平台统一同步 GitHub 热门项目，非作者自建，内容以 GitHub 原文为准）。</div>`;
     }else if(gtUrl){
-      detHTML += `<div class="detail-tip">⚡ 国内镜像直达：<a class="detail-link" href="${esc(gtUrl)}" target="_blank" rel="noopener">Gitee 官方镜像</a>（Gitee 官方镜像计划，平台统一同步，非作者自建，内容以 GitHub 原文为准）。</div>`;
+      detHTML += `<div class="detail-tip">国内镜像直达：<a class="detail-link" href="${esc(gtUrl)}" target="_blank" rel="noopener">Gitee 官方镜像</a>（Gitee 官方镜像计划，平台统一同步，非作者自建，内容以 GitHub 原文为准）。</div>`;
     }else{
-      detHTML += `<div class="detail-tip">ℹ️ 该项目国内暂无平台官方镜像，请访问 GitHub 官方页面查看原文。</div>`;
+      detHTML += `<div class="detail-tip">该项目国内暂无平台官方镜像，请访问 GitHub 官方页面查看原文。</div>`;
     }
   }
   if(detHTML) detHTML += similarHTML(r);
@@ -1102,73 +1344,66 @@ function similarHTML(r){
     const attr = has ? "" : ` target="_blank" rel="noopener"`;
     return `<a class="sim-item" href="${href}"${attr}><span class="sim-name">${esc(repoZh(x.n))}</span><span class="sim-meta">星标 ${fmt(x.s)} · ${esc(x.c)}</span></a>`;
   }).join("");
-  return `<div class="detail-tip sim-wrap"><div class="sim-h">🔎 相似项目（同分类 / 同语言 / 人气相近）</div><div class="sim-list">${items}</div></div>`;
+  return `<div class="detail-tip sim-wrap"><div class="sim-h">相似项目（同分类 / 同语言 / 人气相近）</div><div class="sim-list">${items}</div></div>`;
 }
 
 /* 卡片渲染 */
 // v1.21：精选库 152 项均有静态落地页（p/{owner}-{repo}.html），标题改链站内页；
 // GitHub 实时搜索结果无落地页，保持链 GitHub 原仓库。
 const PAGEMAP = new Set(REPOS.map(r => (r.n || "").toLowerCase()));
-function cardHTML(r, src, rank, delta){
+function cardHTML(r, src, rank, delta, idx){
   KNOWN[r.n]=r;   // 登记快照：收藏时能存下完整信息
-  const on = favs.has(r.n) ? " on" : "";
+  const on = favs.has(r.n);
   const repoShort = r.n.split("/")[1];
-  // owner / 类型：实时数据从 API 字段取，精选库用路径推导
   const owner = r.owner || r.n.split("/")[0];
   let ownerType = r.ownerType;
   if(!ownerType){ const ai = authorInfo(owner); ownerType = ai.t; }
-  const typeLabel = ownerType==="org" ? "组织" : "个人";
-  // v1.19 懒渲染：详情不内联，展开时由事件委托注入（hasDet 只做轻量预判，详情构建见 buildDetailHTML）
-  // 图标：实时数据用 owner 头像；精选库用项目名首字母 + 分类配色圆标
-  const letter = (r.n.split("/")[1]||r.n).charAt(0).toUpperCase();
-  const icon = r.av
-    ? `<img class="repo-icon" src="${esc(r.av)}&s=96" loading="lazy" alt="">`
-    : `<span class="repo-icon" style="background:${CAT_COLORS[r.c]||"var(--accent)"}">${esc(letter)}</span>`;
-  const hasDet = !!(DETAIL[r.n] || r.en);   // 轻量预判是否有详情区（懒渲染：展开时才注入内容）
-  // 卡片直达按钮：GitHub 主按钮 + 国内镜像（GitCode 优先，其次 Gitee，无镜像只出主按钮）
+  // v1.49.0：目录行——序号 / 名称 / 一句话 / 分类语言活跃度 / 右侧星数，细线分隔，不再装卡片盒
+  const hasDet = !!(DETAIL[r.n] || r.en);
   const mkey2 = (r.n || "").toLowerCase();
   const gcU = GC_MIRRORS[mkey2], gtU = GT_MIRRORS[mkey2];
-  const mirrorBtn = gcU
-    ? `<a class="btn btn-ghost" href="${esc(gcU)}" target="_blank" rel="noopener">GitCode 国内镜像</a>`
-    : gtU
-      ? `<a class="btn btn-ghost" href="${esc(gtU)}" target="_blank" rel="noopener">Gitee 国内镜像</a>`
-      : "";
-  const hasPage = PAGEMAP.has((r.n || "").toLowerCase());
+  const mirrorHref = gcU || gtU;
+  const mirrorTxt = gcU ? "GitCode 镜像" : gtU ? "Gitee 镜像" : "";
+  const hasPage = PAGEMAP.has(mkey2);
   const tHref = hasPage ? `p/${owner}-${repoShort}.html` : `https://github.com/${esc(r.n)}`;
+  const tAttr = hasPage ? "" : ` target="_blank" rel="noopener"`;
+  const no = rank ? String(rank) : (idx ? String(idx) : "");
+  const act = (()=>{ const a = activityOf(r); return a ? `<span class="tag ${a.cls}" title="${esc(a.title)}">${a.text}</span>` : ""; })();
   return `<div class="card" data-n="${esc(r.n)}">
-    ${rank?`<span class="rank-badge${rank<=3?" top":""}">第${rank}名</span>`:""}
-    <div class="card-top">
-      ${icon}
-      <a class="repo-name" href="${tHref}"${hasPage ? "" : ` target="_blank" rel="noopener"`}>${esc(repoZh(r.n))}${hasPage ? "" : `<span class="go-ico">↗</span>`}</a>
-      <button class="share-btn" data-share="${esc(r.n)}" title="分享">📤 分享</button>
-      <button class="fav-btn${on}" data-fav="${esc(r.n)}" onclick="toggleFav('${esc(r.n).replace(/'/g,"\\'")}')" title="收藏">${favs.has(r.n)?"❤️":"🤍"}</button>
+    <div class="row-main">
+      <div class="row-title">
+        ${no?`<span class="row-no">${no.length<2?"0"+no:no}</span>`:""}
+        <a class="repo-name" href="${tHref}"${tAttr}>${esc(repoZh(r.n))}</a>
+        <span class="repo-path"><a class="author-name" href="https://github.com/${esc(owner)}" target="_blank" rel="noopener" data-author="${esc(owner)}" data-authortype="${ownerType}">${esc(owner)}</a>/${esc(repoShort)}</span>
+      </div>
+      <div class="repo-desc">${esc(r.d)}</div>
+      <div class="repo-meta">
+        <span class="tag">${esc(r.c)}</span>
+        <span class="meta-item"><span class="lang-dot" style="background:${LANG_COLORS[r.l]||"#8b949e"}"></span>${esc(r.l)||"多语言"}</span>
+        ${act}
+        ${r.en?`<span class="tag en" title="英文简介">英文简介</span>`:""}
+        ${src?`<span class="tag src">${src}</span>`:""}
+      </div>
+      <div class="row-links">
+        ${hasDet?`<span class="expand-hint">详情 <span class="arr">▾</span></span>`:""}
+        <a class="link" href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener">GitHub ↗</a>
+        ${mirrorHref?`<a class="link" href="${esc(mirrorHref)}" target="_blank" rel="noopener">${mirrorTxt} ↗</a>`:""}
+      </div>
     </div>
-    <div class="repo-path">${esc(r.n)}</div>
-    <div class="author-line">
-      <a class="author-name" href="https://github.com/${esc(owner)}" target="_blank" rel="noopener" data-author="${esc(owner)}" data-authortype="${ownerType}">${esc(owner)}</a>
-      <span class="author-type ${ownerType}">${typeLabel}</span>
+    <div class="row-side">
+      <div class="row-star">${fmt(r.s)}<i>星标</i></div>
+      ${typeof delta==="number"&&delta>0?`<div class="row-delta">▲ ${fmt(delta)}</div>`:""}
+      <div class="row-act">
+        <button class="share-btn" data-share="${esc(r.n)}" title="分享">分享</button>
+        <button class="fav-btn${on?" on":""}" data-fav="${esc(r.n)}" onclick="toggleFav('${esc(r.n).replace(/'/g,"\\'")}')" title="收藏">${on?"已收藏":"收藏"}</button>
+        <button class="cmp-btn${cmpSet.has(r.n)?" on":""}" data-cmp="${esc(r.n)}" title="加入对比（最多 3 个）">对比</button>
+      </div>
     </div>
-    <div class="repo-desc">${esc(r.d)}</div>
-    <div class="repo-meta">
-      <span class="meta-item" title="星标：GitHub 上点赞这个项目的人数"><span class="lbl">星标</span> <span style="color:var(--star)">${fmt(r.s)}</span></span>
-      <span class="meta-item" title="项目使用的编程语言"><span class="lang-dot" style="background:${LANG_COLORS[r.l]||"#8b949e"}"></span>${esc(r.l)||"多语言"}</span>
-      <span class="tag" title="项目所属分类">${esc(r.c)}</span>
-      ${(()=>{ const a = activityOf(r); return a ? `<span class="tag ${a.cls}" title="${esc(a.title)}">${a.text}</span>` : ""; })()}
-      ${r.en?`<span class="tag en" title="英文简介">EN</span>`:""}
-      ${typeof delta==="number"&&delta>0?`<span class="tag up" title="近 24 小时新增的星标数">▲ ${fmt(delta)}</span>`:""}
-      ${src?`<span class="tag src">${src}</span>`:""}
-      ${favs.has(r.n)?`<span class="meta-item fav-count" title="你已收藏这个项目">🔖 <span class="lbl">已收藏</span></span>`:""}
-    </div>
-    ${hasDet?`<div class="expand-hint">了解详情 <span class="arr">▾</span></div><div class="repo-detail" data-det="1"></div>`:""}
-    <div class="card-actions">
-      <a class="btn btn-main" href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener">去 GitHub 查看 ↗</a>
-      ${mirrorBtn}
-      <button class="cmp-btn${cmpSet.has(r.n)?" on":""}" data-cmp="${esc(r.n)}" title="加入对比（最多 3 个）">⇄ 对比</button>
-    </div>
+    ${hasDet?'<div class="repo-detail" data-det="1"></div>':""}
   </div>`;
 }
 function renderList(el, list, src){
-  el.innerHTML = list.length ? list.map(r=>cardHTML(r,src)).join("") : `<div class="empty"><span class="big">🌵</span>这里空空如也</div>`;
+  el.innerHTML = list.length ? list.map((r,i)=>cardHTML(r,src,0,undefined,i+1)).join("") : `<div class="empty"><span class="big"></span>这里空空如也</div>`;
 }
 
 /* 无障碍增强：div 按钮（分类/排序/导航/人群）补 role+tabindex，支持键盘 Enter/Space 触发。
@@ -1342,11 +1577,11 @@ function buildPosterCanvas(r){
   const starText = r.stars>=10000 ? (r.stars/10000).toFixed(1).replace(/\.0$/,"")+" 万" : r.stars;
   const metaBits = [];
   if(r.lang) metaBits.push(r.lang);
-  if(r.forks) metaBits.push("🍴 复刻 " + w2(r.forks));
-  if(r.issues) metaBits.push("💬 反馈 " + w2(r.issues));
+  if(r.forks) metaBits.push("复刻 " + w2(r.forks));
+  if(r.issues) metaBits.push("反馈 " + w2(r.issues));
   const metaText = metaBits.join(" · ");
-  const ownerText = r.owner ? ("👤 作者：" + r.owner + (r.ownerType==="org" ? "（组织）" : "")) : "";
-  const updText = r.pa ? ("📅 最近更新：" + r.pa) : "";
+  const ownerText = r.owner ? ("作者：" + r.owner + (r.ownerType==="org" ? "（组织）" : "")) : "";
+  const updText = r.pa ? ("最近更新：" + r.pa) : "";
   /* 内容块总高 → 垂直居中（简介行距留弹性，简介短时放大行距撑满中部） */
   const headerH = 34 + 30 + (r.cat ? 60 : 10)
     + (titleTwo ? titleSize*2 + 26 : titleSize + 18)
@@ -1358,7 +1593,7 @@ function buildPosterCanvas(r){
   let y = topY;
   /* 品牌行 + slogan */
   ctx.font = font(24); ctx.fillStyle = "#4be1ec";
-  ctx.fillText("🧭 GitHub 中文发现器", cx, y + 24); y += 34;
+  ctx.fillText("GitHub 中文发现器", cx, y + 24); y += 34;
   ctx.font = font(18); ctx.fillStyle = "rgba(230,243,255,.55)";
   ctx.fillText("不懂英文也能轻松逛 GitHub", cx, y + 18); y += 30;
   /* 分类 chip */
@@ -1385,7 +1620,7 @@ function buildPosterCanvas(r){
   ctx.fillText(r.n, cx, y + 22); y += 46;
   /* 星标大字（核心视觉） */
   ctx.font = font(46, "bold"); ctx.fillStyle = "#e3b341";
-  ctx.fillText("⭐ " + starText, cx, y + 46); y += 64;
+  ctx.fillText("★ " + starText, cx, y + 46); y += 64;
   /* 语言 · 复刻 · 反馈 */
   if(metaText){
     ctx.font = font(20); ctx.fillStyle = "rgba(230,243,255,.6)";
@@ -1485,7 +1720,7 @@ function isCuratedAuthor(owner){ return !!AUTHORS[owner] || ownedReposTop3(owner
 function openAuthorModal(owner, ownerType){
   _curAuthor = owner;
   _curAuthorType = ownerType;
-  $("#authorModalTitle").textContent = (ownerType==="org"?"🏢 ":"👤 ") + esc(owner);
+  $("#authorModalTitle").textContent = (ownerType==="org"?"机构 · ":"个人 · ") + esc(owner);
   $("#authorVisitBtn").onclick = ()=> window.open(`https://github.com/${owner}`, "_blank");
   $("#authorModalBody").innerHTML = `<div class="loading"><span class="spin"></span>正在加载作者信息…</div>`;
   $("#authorModal").classList.add("show");
@@ -1561,7 +1796,7 @@ async function fetchAuthorFromAPI(owner, ownerType){
         </div>
       </div>
       <div class="author-bio">${esc(ai.b)}</div>
-      <div style="font-size:12px;color:var(--accent2)">⚠️ 作者代表作加载失败（可能网络受限），点击下方按钮去 GitHub 主页查看。</div>
+      <div style="font-size:12px;color:var(--accent2)">作者代表作加载失败（可能网络受限），点击下方按钮去 GitHub 主页查看。</div>
     `;
   }
 }
@@ -1620,7 +1855,7 @@ function renderHome(reset){
   if(homePage > pages) homePage = pages;
   const start = (homePage-1) * HOME_PAGE_SIZE;
   const shown = list.slice(start, start + HOME_PAGE_SIZE);
-  $("#homeList").innerHTML = shown.map(r=>cardHTML(r)).join("")
+  $("#homeList").innerHTML = shown.map((r,i)=>cardHTML(r,"",0,undefined,start+i+1)).join("")
     + (total>HOME_PAGE_SIZE ? pagerHTML(homePage, pages, total) : "");
   syncURL();
 }
@@ -1682,6 +1917,9 @@ function renderMirrorStats(){
   const ok = REPOS.filter(r=>{ const k=(r.n||"").toLowerCase(); return GC_MIRRORS[k]||GT_MIRRORS[k]; }).length;
   const no = total - ok;
   $("#mirrorStats").innerHTML = `精选 <b>${total}</b> 个项目 · <b>${ok}</b> 个国内镜像直达 · <span class="m-no">${no}</span> 个暂无（点卡片详情查看）`;
+  const hc = $("#heroCount"), hm = $("#heroMirror");
+  if(hc) hc.textContent = total;
+  if(hm) hm.textContent = ok;
 }
 /* 今日推荐：每天自动换一个精选项目（按本地时区换日，北京早上 8 点前仍是前一天） */
 function fmtLocalU(s){
@@ -1805,11 +2043,11 @@ function initFromWelcome(raw){
      第二次加载时会话里已记着「显示过」→ 直接 return → 欢迎条被刷新吃掉，
      而渠道新访客恰好就是触发 SW 的那次访问。改成看元素里有没有内容。 */
   if(el.innerHTML.trim()) return;
-  el.innerHTML = `<div class="fw-title">👋 从${esc(label)}来的？先看这三个</div>
+  el.innerHTML = `<div class="fw-title">从${esc(label)}来的？先看这三个</div>
     <div class="fw-links">
-      <button class="fw-btn" data-intent="手机 App">📱 手机 App</button>
-      <button class="fw-btn" data-intent="实用工具">💻 装机必装</button>
-      <button class="fw-btn" data-intent="AI 人工智能">🤖 AI 工具</button>
+      <button class="fw-btn" data-intent="手机 App">手机 App</button>
+      <button class="fw-btn" data-intent="实用工具">装机必装</button>
+      <button class="fw-btn" data-intent="AI 人工智能">AI 工具</button>
     </div>`;
   el.classList.add("show");
   el.querySelectorAll(".fw-btn").forEach(btn=>{
@@ -1829,7 +2067,7 @@ function renderUpdates(){
     const week = d.events.filter(e=> new Date(e.date+"T00:00:00").getTime() >= weekAgo);
     const weekAdd = week.reduce((s,e)=> s + e.added.length, 0);
     const last = d.events[0];
-    strip.innerHTML = '<span class="us-dot"></span>star 定时自动同步'
+    strip.innerHTML = '<span class="us-dot"></span>定时自动同步'
       + (DATA_UPDATED ? ` · 数据 ${fmtLocalU(DATA_UPDATED)}` : "")
       + (weekAdd ? ` · <b>本周上新 ${weekAdd} 个</b>` : ` · 最近上新 ${esc(last.date)}`)
       + ' · <a href="timeline/">全部更新记录 →</a>';
@@ -1922,7 +2160,7 @@ async function doSearch(){
 
   const local = localSearch(q);
   box.innerHTML = `<div class="loading"><span class="spin"></span>正在搜索 GitHub…</div>`;
-  if(local.length) box.innerHTML = `<div class="notice">📚 精选库命中 ${local.length} 个项目</div>` + local.map(r=>cardHTML(r,"精选")).join("") + `<div class="loading"><span class="spin"></span>正在从 GitHub 补充更多结果…</div>`;
+  if(local.length) box.innerHTML = `<div class="notice">精选库命中 ${local.length} 个项目</div>` + local.map(r=>cardHTML(r,"精选")).join("") + `<div class="loading"><span class="spin"></span>正在从 GitHub 补充更多结果…</div>`;
 
   // 调 GitHub 官方接口，失败自动降级
   cancelPendingSearch();
@@ -1943,21 +2181,21 @@ async function doSearch(){
         return {n:it.full_name, d:t.d, en:t.en, s:it.stargazers_count, fk:it.forks_count, iu:it.open_issues_count, av:it.owner&&it.owner.avatar_url, owner:it.owner&&it.owner.login, ownerType:it.owner&&(it.owner.type==="Organization"?"org":"user"), l:it.language||"", c:"GitHub 实时"};
       });
     box.innerHTML =
-      (local.length? `<div class="notice">📚 精选库命中 ${local.length} 个 · 🌐 GitHub 实时补充 ${remote.length} 个</div>` + local.map(r=>cardHTML(r,"精选")).join("") : "")
+      (local.length? `<div class="notice">精选库命中 ${local.length} 个 · GitHub 实时补充 ${remote.length} 个</div>` + local.map(r=>cardHTML(r,"精选")).join("") : "")
       + (remote.length? remote.map(r=>cardHTML(r,"GitHub")).join("") : "")
-      + (!local.length && !remote.length ? `<div class="empty"><span class="big">😅</span>没有找到相关项目，换个关键词试试</div>` : "");
+      + (!local.length && !remote.length ? `<div class="empty"><span class="big"></span>没有找到相关项目，换个关键词试试</div>` : "");
     clearTimeout(killTimer);
   }catch(err){
     clearTimeout(killTimer);
     if(err.name==="AbortError"){
       // 被新的搜索取代：什么都不做；若是超时兜底，则展示本地结果
       if(abortCtrl !== myCtrl && abortCtrl !== null) return;
-      box.innerHTML = `<div class="notice warn">⚠️ GitHub 接口响应太慢，先为你展示本地精选结果</div>`
-        + (local.length? local.map(r=>cardHTML(r,"精选")).join("") : `<div class="empty"><span class="big">😅</span>精选库中也没有匹配项，换个关键词试试</div>`);
+      box.innerHTML = `<div class="notice warn">GitHub 接口响应太慢，先为你展示本地精选结果</div>`
+        + (local.length? local.map(r=>cardHTML(r,"精选")).join("") : `<div class="empty"><span class="big"></span>精选库中也没有匹配项，换个关键词试试</div>`);
       return;
     }
-    box.innerHTML = `<div class="notice warn">⚠️ GitHub 接口暂时不可用（可能网络受限），已为你展示本地精选结果</div>`
-      + (local.length? local.map(r=>cardHTML(r,"精选")).join("") : `<div class="empty"><span class="big">😅</span>精选库中也没有匹配项，换个关键词试试</div>`);
+    box.innerHTML = `<div class="notice warn">GitHub 接口暂时不可用（可能网络受限），已为你展示本地精选结果</div>`
+      + (local.length? local.map(r=>cardHTML(r,"精选")).join("") : `<div class="empty"><span class="big"></span>精选库中也没有匹配项，换个关键词试试</div>`);
   }
 }
 $("#searchBtn").addEventListener("click", ()=>{ clearTimeout(searchTimer); doSearch(); });
@@ -1999,12 +2237,12 @@ function renderDayGrowthRank(box){
   if(withD.length < 5){
     // 快照不足（首次采集/数据未加载）：兜底按总星标展示，口径写清楚
     const list = [...REPOS].sort((a,b)=>b.s-a.s).slice(0,20);
-    box.innerHTML = `<div class="notice">🔥 星标增速榜：快照数据准备中（数据定时采集），先按总星标展示</div>`
+    box.innerHTML = `<div class="notice">星标增速榜：快照数据准备中（数据定时采集），先按总星标展示</div>`
       + list.map((r,i)=>cardHTML(r,"精选",i+1)).join("");
     return;
   }
   const ranked = [...withD].sort((a,b)=>(delta24(b)-delta24(a)) || (b.s-a.s)).slice(0,20);
-  box.innerHTML = `<div class="notice">🔥 星标增速榜 · 近 24 小时${stamp}</div>`
+  box.innerHTML = `<div class="notice">星标增速榜 · 近 24 小时${stamp}</div>`
     + ranked.map((r,i)=>cardHTML(r,"精选",i+1,delta24(r))).join("");
 }
 function rangeSince(){
@@ -2029,7 +2267,7 @@ async function loadRank(){
     if(!res.ok) throw new Error(res.status);
     const data = await res.json();
     if(!data.items || !data.items.length){
-      box.innerHTML = `<div class="notice warn">😅 ${RANK_TITLES[rankRange]}：这个时间段暂时没有符合条件的新项目，换个时间段看看</div>`;
+      box.innerHTML = `<div class="notice warn"> ${RANK_TITLES[rankRange]}：这个时间段暂时没有符合条件的新项目，换个时间段看看</div>`;
       return;
     }
     /* 违禁词过滤：破解/成人/灰产类仓库不进榜单 */
@@ -2039,16 +2277,16 @@ async function loadRank(){
       return {n:it.full_name, d:t.d, en:t.en, s:it.stargazers_count, fk:it.forks_count, iu:it.open_issues_count, av:it.owner&&it.owner.avatar_url, owner:it.owner&&it.owner.login, ownerType:it.owner&&(it.owner.type==="Organization"?"org":"user"), l:it.language||"", c:"GitHub 实时"};
     });
     if(!list.length){
-      box.innerHTML = `<div class="notice warn">😅 ${RANK_TITLES[rankRange]}：这个时间段暂无可展示的热门项目</div>`;
+      box.innerHTML = `<div class="notice warn"> ${RANK_TITLES[rankRange]}：这个时间段暂无可展示的热门项目</div>`;
       return;
     }
-    box.innerHTML = `<div class="notice">🏆 GitHub ${RANK_TITLES[rankRange]} Top 20（实时数据${since?"，"+since+" 后创建":""}${data.incomplete_results?" · ⚠️ 结果过多，仅显示前 20 条":""}${safe.length<data.items.length?" · 已过滤违规类项目"+ (data.items.length-safe.length)+" 个":""}）</div>`
+    box.innerHTML = `<div class="notice"> GitHub ${RANK_TITLES[rankRange]} Top 20（实时数据${since?"，"+since+" 后创建":""}${data.incomplete_results?" · 结果过多，仅显示前 20 条":""}${safe.length<data.items.length?" · 已过滤违规类项目"+ (data.items.length-safe.length)+" 个":""}）</div>`
       + list.map((r,i)=>cardHTML(r,"GitHub",i+1)).join("");
   }catch(err){
     rankLoaded = false;   // 失败不锁死：下次进入榜单页可重试
     // API 失败时降级：用精选库内置 star 数排序
     const list = [...REPOS].sort((a,b)=>b.s-a.s).slice(0,20);
-    box.innerHTML = `<div class="notice warn">⚠️ GitHub 接口暂时不可用，已降级展示精选库 Top 20（点榜单标签可重试）</div>`
+    box.innerHTML = `<div class="notice warn">GitHub 接口暂时不可用，已降级展示精选库 Top 20（点榜单标签可重试）</div>`
       + list.map((r,i)=>cardHTML(r,"精选",i+1)).join("");
   }
 }
@@ -2094,7 +2332,7 @@ function renderFavs(){
   if(!favs.size){
     box.innerHTML = aiN
       ? `<div class="fav-mini-empty">还没有项目收藏 —— 点首页项目卡片右上角的心形</div>`
-      : `<div class="empty" style="padding:24px"><span class="big">🤍</span>还没有收藏<br>点项目卡片右上角的心形即可收藏<div style="margin-top:14px;font-size:12px;color:#9a9a9a;line-height:1.8;text-align:left">从别的 App 打开过？<b>微信、小红书、Safari、桌面图标，各自存各自的收藏，互不相通</b>。<br>在原来那个入口点「📋 收藏码」，回到这里点「📥 导入」粘贴，就能把收藏搬过来。</div></div>`;
+      : `<div class="empty" style="padding:24px">还没有收藏<br>点项目卡片右上角的心形即可收藏<div style="margin-top:14px;font-size:12px;color:#9a9a9a;line-height:1.8;text-align:left">从别的 App 打开过？<b>微信、小红书、Safari、桌面图标，各自存各自的收藏，互不相通</b>。<br>在原来那个入口点「收藏码」，回到这里点「导入」粘贴，就能把收藏搬过来。</div></div>`;
     return;
   }
   box.innerHTML = [...favs].map(name=>{
@@ -2112,8 +2350,8 @@ $("#exportFavBtn").addEventListener("click", ()=>{
   const aiAll = readAiSnap();
   const aiNames = Object.keys(aiAll);
   if(!favs.size && !aiNames.length){
-    btn.textContent = "🤍 还没有收藏";
-    setTimeout(()=>{ btn.textContent = "📤 导出"; }, 1500);
+    btn.textContent = "还没有收藏";
+    setTimeout(()=>{ btn.textContent = "导出"; }, 1500);
     return;
   }
   // v1.45.3：技能收藏一起导出，否则换设备 / 换浏览器就只剩项目那一半
@@ -2125,8 +2363,8 @@ $("#exportFavBtn").addEventListener("click", ()=>{
   a.download = `github-cn-finder-收藏备份-${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
-  btn.textContent = "✅ 已导出";
-  setTimeout(()=>{ btn.textContent = "📤 导出"; }, 1800);
+  btn.textContent = "已导出";
+  setTimeout(()=>{ btn.textContent = "导出"; }, 1800);
 });
 /* 导入：隐藏 file input 读文件 + 粘贴文本兜底 */
 $("#importFavBtn").addEventListener("click", ()=>{
@@ -2199,13 +2437,13 @@ function parseFavsInput(text){
   return out;
 }
 function importFavsText(text, btn){
-  const done = (ok, msg)=>{ if(!btn) return; btn.textContent = ok?msg:msg; setTimeout(()=>{ btn.textContent = "📥 导入"; }, 2600); };
-  if(!text || !text.trim()){ done(false,"❌ 内容为空"); return; }
+  const done = (ok, msg)=>{ if(!btn) return; btn.textContent = ok?msg:msg; setTimeout(()=>{ btn.textContent = "导入"; }, 2600); };
+  if(!text || !text.trim()){ done(false,"内容为空"); return; }
   const parsed = parseFavsInput(text);
-  if(!parsed){ done(false,"❌ 认不出收藏码/JSON"); return; }
+  if(!parsed){ done(false,"认不出收藏码/JSON"); return; }
   const names = parsed.names.filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
   const aiIn = (parsed.aiNames || []).filter(x=>/^[^\/\s]+\/[^\/\s]+$/.test(x));
-  if(!names.length && !aiIn.length){ done(false,"❌ 收藏格式不对（应为 owner/repo）"); return; }
+  if(!names.length && !aiIn.length){ done(false,"收藏格式不对（应为 owner/repo）"); return; }
   const added = [];
   names.forEach(n=>{
     if(!favs.has(n)){
@@ -2220,7 +2458,7 @@ function importFavsText(text, btn){
   if(aiIn.length){
     const cur = readAiSnap(true);
     if(cur === null){
-      done(false, "⚠️ 技能收藏读不出来，未改动");
+      done(false, "技能收藏读不出来，未改动");
       renderFavs();
       return;
     }
@@ -2238,15 +2476,15 @@ function importFavsText(text, btn){
   const bits = [];
   if(added.length) bits.push(`项目 ${added.length} 个`);
   if(aiAdded) bits.push(`技能 ${aiAdded} 个`);
-  done(true, bits.length ? `✅ 导入${bits.join(" / ")}` : "ℹ️ 全部已存在，无新增");
+  done(true, bits.length ? `导入${bits.join(" / ")}` : " 全部已存在，无新增");
 }
 /* 收藏码：GCF1:<base64url>，一行纯文本，微信发给自己 / 备忘录都行，不依赖能打开网站（v1.43.0） */
 $("#codeFavBtn").addEventListener("click", ()=>{
   const btn = $("#codeFavBtn");
-  const reset = ()=>{ btn.textContent = "📋 收藏码"; };
+  const reset = ()=>{ btn.textContent = "收藏码"; };
   const aiAll = readAiSnap();
   const aiNames = Object.keys(aiAll);
-  if(!favs.size && !aiNames.length){ btn.textContent = "🤍 还没有收藏"; setTimeout(reset, 1500); return; }
+  if(!favs.size && !aiNames.length){ btn.textContent = "还没有收藏"; setTimeout(reset, 1500); return; }
   const b64url = (str)=> btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   let code = "", aiCode = "";
   try{
@@ -2284,10 +2522,10 @@ $("#codeFavBtn").addEventListener("click", ()=>{
   const fallback = ()=>{ prompt("复制下面这段（发给自己的微信/备忘录，另一台设备导入时粘贴整段）：", payload); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(payload)
-      .then(()=>{ btn.textContent = "✅ 已复制"; setTimeout(reset, 2200); })
-      .catch(()=>{ btn.textContent = "📋 手动复制"; fallback(); setTimeout(reset, 2200); });
+      .then(()=>{ btn.textContent = "已复制"; setTimeout(reset, 2200); })
+      .catch(()=>{ btn.textContent = "手动复制"; fallback(); setTimeout(reset, 2200); });
   }else{
-    btn.textContent = "📋 手动复制";
+    btn.textContent = "手动复制";
     fallback();
     setTimeout(reset, 2200);
   }
@@ -2296,9 +2534,9 @@ $("#codeFavBtn").addEventListener("click", ()=>{
 /* 生成收藏链接（v1.42.0）：把收藏拼成 ?ids=… 一条地址，存书签或发给自己，换设备打开即可恢复 */
 $("#linkFavBtn").addEventListener("click", ()=>{
   const btn = $("#linkFavBtn");
-  const reset = ()=>{ btn.textContent = "🔗 生成链接"; };
+  const reset = ()=>{ btn.textContent = "生成链接"; };
   if(!favs.size){
-    btn.textContent = "🤍 还没有收藏";
+    btn.textContent = "还没有收藏";
     setTimeout(reset, 1500);
     return;
   }
@@ -2308,7 +2546,7 @@ $("#linkFavBtn").addEventListener("click", ()=>{
   u.searchParams.set("ids", [...favs].join(","));
   const url = u.href;
   if(url.length > 8000){
-    btn.textContent = "⚠️ 收藏太多";
+    btn.textContent = "收藏太多";
     setTimeout(reset, 2000);
     alert("收藏有 " + favs.size + " 个，链接会很长（" + url.length + " 字符），有些 App 会截断。\n建议改用「导出」备份成文件。");
     return;
@@ -2316,10 +2554,10 @@ $("#linkFavBtn").addEventListener("click", ()=>{
   const fallback = ()=>{ prompt("复制这条地址（存书签或发给自己，另一台设备打开即可恢复）：", url); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(url)
-      .then(()=>{ btn.textContent = "✅ 链接已复制"; setTimeout(reset, 2000); })
-      .catch(()=>{ btn.textContent = "📋 手动复制"; fallback(); setTimeout(reset, 2000); });
+      .then(()=>{ btn.textContent = "链接已复制"; setTimeout(reset, 2000); })
+      .catch(()=>{ btn.textContent = "手动复制"; fallback(); setTimeout(reset, 2000); });
   }else{
-    btn.textContent = "📋 手动复制";
+    btn.textContent = "手动复制";
     fallback();
     setTimeout(reset, 2000);
   }
@@ -2330,8 +2568,8 @@ const copyFavEl = $("#copyFavBtn");
 if(copyFavEl) copyFavEl.addEventListener("click", ()=>{
   const btn = $("#copyFavBtn");
   if(!favs.size){
-    btn.textContent = "🤍 还没有收藏";
-    setTimeout(()=>{ btn.textContent = "📋 复制清单"; }, 1500);
+    btn.textContent = "还没有收藏";
+    setTimeout(()=>{ btn.textContent = "复制清单"; }, 1500);
     return;
   }
   const lines = [...favs].map(name=>{
@@ -2341,15 +2579,15 @@ if(copyFavEl) copyFavEl.addEventListener("click", ()=>{
   });
   const text = `我的 GitHub 中文发现器收藏（共 ${favs.size} 个）：\n` + lines.join("\n");
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-    .then(()=>{ btn.textContent = "✅ 已复制"; setTimeout(()=>{ btn.textContent = "📋 复制清单"; }, 1800); })
-    .catch(()=>{ btn.textContent = "复制失败"; setTimeout(()=>{ btn.textContent = "📋 复制清单"; }, 1800); });
+    .then(()=>{ btn.textContent = "已复制"; setTimeout(()=>{ btn.textContent = "复制清单"; }, 1800); })
+    .catch(()=>{ btn.textContent = "复制失败"; setTimeout(()=>{ btn.textContent = "复制清单"; }, 1800); });
 });
 
 /* 联系邮箱：点一下复制 */
 $("#contactMail").addEventListener("click", ()=>{
   const t = $("#contactMail");
   (navigator.clipboard ? navigator.clipboard.writeText("11589839@qq.com") : Promise.reject())
-    .then(()=>{ t.textContent = "✅ 已复制"; setTimeout(()=>{ t.textContent = "11589839@qq.com"; }, 1800); })
+    .then(()=>{ t.textContent = "已复制"; setTimeout(()=>{ t.textContent = "11589839@qq.com"; }, 1800); })
     .catch(()=>{});
 });
 
@@ -2648,7 +2886,7 @@ window.addEventListener("pageshow", e=>{
 </script>
 <!-- 更新提示 toast（v1.22.2 / v1.23.1 修复：class 控制显示，不再依赖 hidden） -->
 <div class="update-toast" id="updateToast">
-  <span>✨ 网站已更新到最新版</span>
+  <span>网站已更新到最新版</span>
   <button id="updateReloadBtn">刷新</button>
   <button class="update-dismiss" id="updateDismissBtn">✕</button>
 </div>

@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>每周精选 · 2026-11-14 - GitHub 中文发现器</title>
 <meta name="description" content="GitHub 中文发现器每周精选：本周新增、涨星榜、总榜。">
 <link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/weekly/2026-11-14">
 <link rel="icon" href="https://p0w3rd1n8.github.io/github-cn-finder/icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
 a{color:var(--accent);text-decoration:none}
@@ -66,43 +71,88 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs li{margin:3px 0}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
 
-.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
-.c-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.c-item .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.c-item .zh{font-size:15px;font-weight:600;color:var(--text)}
-.c-item .repo{font-size:12px;color:var(--text2)}
-.c-item .st{margin-left:auto;color:var(--star);font-size:12px}
-.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.c-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+.c-item .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-item .zh{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text)}
+.c-item .repo{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.c-item .st{margin-left:auto;color:var(--star);font-size:10.5px;font-family:var(--mono)}
+.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.65}
 .c-item a{color:inherit;text-decoration:none}
-.c-item:hover{border-color:var(--accent)}
-.intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;margin:14px 0}
-.note{font-size:12px;color:var(--text2);margin-top:10px}
-.coll-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
-.coll-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
-.coll-card:hover{border-color:var(--accent)}
-.coll-card h2{font-size:16px;margin:0 0 4px}
-.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.6}
-.issue{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.c-item:hover{border-color:var(--text)}
+.intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.note{font-size:11.5px;color:var(--text2);margin-top:10px}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:hover{border-color:var(--text)}
+.coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
+.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
+.issue{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
 .issue a{color:var(--accent);text-decoration:none}
-.issue .date{color:var(--text2);font-size:12px;margin-left:8px}
+.issue .date{font-family:var(--mono);color:var(--text2);font-size:10.5px;margin-left:8px}
 ol.rank{padding-left:22px;font-size:13.5px;line-height:1.9}
-ol.rank .st{color:var(--star)}
-.delta{color:#3fb950;font-weight:600}
+ol.rank .st{color:var(--star);font-family:var(--mono);font-size:11px}
+.delta{color:#3f7f46;font-weight:600}
 nav.sub{margin:18px 0 0;font-size:13px}
-nav.sub a{color:var(--accent);text-decoration:none;margin-right:14px}
+nav.sub a{color:var(--accent);text-decoration:none;margin-right:16px}
 
 </style>
 </head>
 <body>
-<header class="site-head"><span class="logo">🧭 GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
+<header class="site-head"><span class="logo">GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
 <main class="container">
-<h1>📮 第 2 期 · 2026-11-14</h1>
+<h1>第 2 期 · 2026-11-14</h1>
 <div class="intro"><b>本期看点</b><br>本周没有新增项目，涨星最快的是 REA AI 逆向拆解（+18,652）。</div>
-<h2>🚀 本周涨星 Top 10</h2>
+<h2>本周涨星 Top 10</h2>
 <ol class="rank"><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/morluto-rea.html">REA AI 逆向拆解</a> <span class="delta">+18,652</span> <span class="st">（458,140）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/mattpocock-skills.html">Matt Pocock 编程技能包</a> <span class="delta">+6,787</span> <span class="st">（323,959）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/debpalash-VoiceStudio.html">VoiceStudio 本地声音工坊</a> <span class="delta">+6,774</span> <span class="st">（110,124）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Gathin23-cleanyourtv.html">CleanYourTV 电视去广告</a> <span class="delta">+3,917</span> <span class="st">（57,518）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/affaan-m-ECC.html">ECC AI 编程增强包</a> <span class="delta">+3,690</span> <span class="st">（302,553）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/obra-superpowers.html">Superpowers 开发方法论</a> <span class="delta">+3,472</span> <span class="st">（317,321）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/thedotmack-claude-mem.html">Claude Mem 记忆扩展</a> <span class="delta">+2,670</span> <span class="st">（116,904）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/multica-ai-andrej-karpathy-skills.html">Karpathy AI 写码守则</a> <span class="delta">+2,485</span> <span class="st">（232,941）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/firecrawl-firecrawl.html">Firecrawl 网页抓取</a> <span class="delta">+2,241</span> <span class="st">（201,625）</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/hugohe3-ppt-master.html">PPT Master 文档转幻灯片</a> <span class="delta">+2,215</span> <span class="st">（76,658）</span></li></ol>
-<h2>🔥 当前总榜 Top 10</h2>
-<ol class="rank"><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/codecrafters-io-build-your-own-x.html">手把手造轮子</a> <span class="st">⭐ 562,390</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/public-apis-public-apis.html">Public APIs 接口大全</a> <span class="st">⭐ 498,837</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/freeCodeCamp-freeCodeCamp.html">freeCodeCamp 编程学习</a> <span class="st">⭐ 459,106</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/morluto-rea.html">REA AI 逆向拆解</a> <span class="st">⭐ 458,140</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/EbookFoundation-free-programming-books.html">免费编程书大全</a> <span class="st">⭐ 401,564</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/openclaw-openclaw.html">OpenClaw 私人 AI 助手</a> <span class="st">⭐ 394,412</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/donnemartin-system-design-primer.html">系统设计指南</a> <span class="st">⭐ 377,826</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/nilbuild-developer-roadmap.html">程序员路线图</a> <span class="st">⭐ 371,974</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/jwasham-coding-interview-university.html">面试自学计划</a> <span class="st">⭐ 364,361</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/mattpocock-skills.html">Matt Pocock 编程技能包</a> <span class="st">⭐ 323,959</span></li></ol>
+<h2>当前总榜 Top 10</h2>
+<ol class="rank"><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/codecrafters-io-build-your-own-x.html">手把手造轮子</a> <span class="st">★ 562,390</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/public-apis-public-apis.html">Public APIs 接口大全</a> <span class="st">★ 498,837</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/freeCodeCamp-freeCodeCamp.html">freeCodeCamp 编程学习</a> <span class="st">★ 459,106</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/morluto-rea.html">REA AI 逆向拆解</a> <span class="st">★ 458,140</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/EbookFoundation-free-programming-books.html">免费编程书大全</a> <span class="st">★ 401,564</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/openclaw-openclaw.html">OpenClaw 私人 AI 助手</a> <span class="st">★ 394,412</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/donnemartin-system-design-primer.html">系统设计指南</a> <span class="st">★ 377,826</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/nilbuild-developer-roadmap.html">程序员路线图</a> <span class="st">★ 371,974</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/jwasham-coding-interview-university.html">面试自学计划</a> <span class="st">★ 364,361</span></li><li><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/mattpocock-skills.html">Matt Pocock 编程技能包</a> <span class="st">★ 323,959</span></li></ol>
 <h2>⚠️ 已归档提醒</h2><p class="note">0 A.D. 即时战略、IOPaint AI 修图、AutoGen 多智能体 已被作者归档，不再更新。</p>
 <h2>📸 存图转发</h2>
 <p class="note">手机长按图片保存到相册，电脑右键另存；可直接发微信群、朋友圈、小红书。</p>

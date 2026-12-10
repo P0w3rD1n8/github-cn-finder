@@ -113,7 +113,7 @@ def main():
                 f'<span class="ann-name">{esc(zh.get(n) or repo)}</span>'
                 f'<span class="ann-repo">{esc(n)}</span>'
                 f'<div class="ann-why">{esc(it["why"])}</div>'
-                f'<div class="ann-meta">⭐ {int(star):,} · {esc(m.get("c", ""))}</div>'
+                f'<div class="ann-meta">★ {int(star):,} · {esc(m.get("c", ""))}</div>'
                 f"</span></a>"
             )
         parts.append("</div>")
@@ -121,13 +121,14 @@ def main():
     parts.append(
         '<div class="ann-foot">这份榜单是人工挑的，标准是「中文用户用得上」而不是 star 高。'
         '没选上的不代表不好——全部 162 个都在 <a href="../list.html">完整清单</a> 里。<br>'
-        f'<a href="../">← 回首页</a> · <a href="../timeline/">🕒 更新记录</a> · <a href="../c/">📚 专题合辑</a></div>'
+        f'<a href="../">← 回首页</a> · <a href="../timeline/">更新记录</a> · <a href="../c/">专题合辑</a></div>'
     )
 
     body = "\n".join(parts)
     page = (
-        '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+        '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+        '<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>\n'
         f'<title>{esc(cfg["title"])} - GitHub 中文发现器</title>\n'
         f'<meta name="description" content="{esc(cfg["subtitle"])}">\n'
         f'<link rel="canonical" href="{bp.BASE_URL}/annual/{year}.html">\n'
@@ -135,9 +136,9 @@ def main():
         f'<meta property="og:title" content="{esc(cfg["title"])} - GitHub 中文发现器">\n'
         f'<meta property="og:description" content="{esc(cfg["subtitle"])}">\n'
         f'<meta property="og:image" content="{bp.BASE_URL}/og/annual-{year}.png">\n'
-        '<meta name="theme-color" content="#0d1117">\n'
+        '<meta name="theme-color" content="#131211">\n'
         f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}\n</style>\n</head>\n<body>\n"
-        '<header class="site-head"><span class="logo">🧭 GitHub 中文发现器</span>'
+        '<header class="site-head"><span class="logo">GitHub 中文发现器</span>'
         f'<a class="back" href="{bp.BASE_URL}/">← 返回首页</a></header>\n'
         f'<main class="container">\n{body}\n</main>\n</body>\n</html>\n'
     )

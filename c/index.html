@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>专题合辑 - GitHub 中文发现器</title>
 <meta name="description" content="按场景组织的开源项目清单">
 <link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/c/">
 <link rel="icon" href="https://p0w3rd1n8.github.io/github-cn-finder/icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
 a{color:var(--accent);text-decoration:none}
@@ -66,38 +71,83 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs li{margin:3px 0}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
 
-.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
-.c-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.c-item .h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.c-item .zh{font-size:15px;font-weight:600;color:var(--text)}
-.c-item .repo{font-size:12px;color:var(--text2)}
-.c-item .st{margin-left:auto;color:var(--star);font-size:12px}
-.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.6}
+.cards{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.c-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+.c-item .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-item .zh{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text)}
+.c-item .repo{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.c-item .st{margin-left:auto;color:var(--star);font-size:10.5px;font-family:var(--mono)}
+.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.65}
 .c-item a{color:inherit;text-decoration:none}
-.c-item:hover{border-color:var(--accent)}
-.intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.7;margin:14px 0}
-.note{font-size:12px;color:var(--text2);margin-top:10px}
-.coll-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
-.coll-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
-.coll-card:hover{border-color:var(--accent)}
-.coll-card h2{font-size:16px;margin:0 0 4px}
-.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.6}
-.issue{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.c-item:hover{border-color:var(--text)}
+.intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.note{font-size:11.5px;color:var(--text2);margin-top:10px}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:hover{border-color:var(--text)}
+.coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
+.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
+.issue{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
 .issue a{color:var(--accent);text-decoration:none}
-.issue .date{color:var(--text2);font-size:12px;margin-left:8px}
+.issue .date{font-family:var(--mono);color:var(--text2);font-size:10.5px;margin-left:8px}
 ol.rank{padding-left:22px;font-size:13.5px;line-height:1.9}
-ol.rank .st{color:var(--star)}
-.delta{color:#3fb950;font-weight:600}
+ol.rank .st{color:var(--star);font-family:var(--mono);font-size:11px}
+.delta{color:#3f7f46;font-weight:600}
 nav.sub{margin:18px 0 0;font-size:13px}
-nav.sub a{color:var(--accent);text-decoration:none;margin-right:14px}
+nav.sub a{color:var(--accent);text-decoration:none;margin-right:16px}
 
 </style>
 </head>
 <body>
-<header class="site-head"><span class="logo">🧭 GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
+<header class="site-head"><span class="logo">GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
 <main class="container">
-<h1>📚 专题合辑</h1>
+<h1>专题合辑</h1>
 <div class="intro">按「使用场景」把项目串起来，比按分类翻更省事。共 5 个专题，每个专题都是人工挑选。</div>
 <div class="coll-grid"><a class="coll-card" href="https://p0w3rd1n8.github.io/github-cn-finder/c/zhuangji.html"><h2>装机必备：新电脑先装这 10 个</h2><p>重装系统、换了新电脑，照着装一遍就够用（10 个）</p></a><a class="coll-card" href="https://p0w3rd1n8.github.io/github-cn-finder/c/zimeiti.html"><h2>自媒体工具箱：拍、剪、配音、做图一条龙</h2><p>一个人做视频，这 9 个开源工具能顶一个工作室（9 个）</p></a><a class="coll-card" href="https://p0w3rd1n8.github.io/github-cn-finder/c/aibendi.html"><h2>AI 本地部署入门：在自己电脑上跑大模型</h2><p>不想按次付费、不想上传隐私，就从这几个开始（8 个）</p></a><a class="coll-card" href="https://p0w3rd1n8.github.io/github-cn-finder/c/zijian.html"><h2>自建服务入门：把数据放回自己家</h2><p>照片、影视、笔记、代码、自动化，都能自己托管（8 个）</p></a><a class="coll-card" href="https://p0w3rd1n8.github.io/github-cn-finder/c/lingjichu.html"><h2>零基础学编程：从这 10 个开始</h2><p>不用先买课，这些免费资源够你从入门到找工作（10 个）</p></a></div>
 <nav class="sub"><a href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页</a><a href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">全部项目</a></nav>

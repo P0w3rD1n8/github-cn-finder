@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
 <title>aria2 下载工具 - GitHub 中文发现器</title>
 <meta name="description" content="命令行高速下载神器，多线程断点续传">
 <link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/p/aria2-aria2.html">
@@ -13,9 +14,13 @@
 <meta property="og:title" content="aria2 下载工具（aria2/aria2）- GitHub 中文发现器">
 <meta property="og:description" content="命令行高速下载神器，多线程断点续传">
 <meta property="og:image" content="https://p0w3rd1n8.github.io/github-cn-finder/og/aria2-aria2.png">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#131211">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
 a{color:var(--accent);text-decoration:none}
@@ -72,6 +77,49 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .docs li{margin:3px 0}
 .docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
 .docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
 
 </style>
 <!-- 百度统计（v1.22）：全站访问统计；v1.38.3 起与首页一致——只在正式域名、非自动化浏览器上报 -->
@@ -90,29 +138,29 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <header class="site-head">
-  <span class="logo">🧭 GitHub 中文发现器</span>
+  <span class="logo">GitHub 中文发现器</span>
   <a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 回首页看全部项目</a>
 </header>
 <main class="container">
   <h1>aria2 下载工具 <span class="en">aria2/aria2</span></h1>
-  <div class="meta-row"><span class="tag">网络与下载</span> · <span class="tag">C++</span> · <span class="star">⭐ 43,295 星标</span></div>
+  <div class="meta-row"><span class="tag">网络与下载</span> · <span class="tag">C++</span> · <span class="star">★ 43,295 星标</span></div>
   <p class="desc">命令行高速下载神器，多线程断点续传</p>
-  <section class="stats"><h2>📊 项目数据</h2><div class="stat-grid"><div><b>43,773</b><span>星标</span></div><div><b>3,963</b><span>Fork</span></div><div><b>1,191</b><span>未解决 Issue</span></div><div><b>C++</b><span>语言</span></div><div><b>2026-06-25</b><span>最后提交</span></div><div><b>正常维护</b><span>状态</span></div></div><p class="note">数据来自 GitHub 官方 API，采集于 2026-12-10。未解决 Issue 多不代表项目不好，只说明作者手头积压了多少；星标数是热度参考，不是质量保证。</p></section>
-  <section class="detail">🎯应用场景：命令行高速下载神器。
-✨主要功能：多线程下载、断点续传、支持多种下载协议。
-💻适用平台：Windows / Mac / Linux，命令行操作。
-🛠怎么用起来：包管理器安装，aria2c 链接 直接下载；可配合图形界面使用，适合批量下载。</section>
+  <section class="stats"><h2>项目数据</h2><div class="stat-grid"><div><b>43,773</b><span>星标</span></div><div><b>3,963</b><span>Fork</span></div><div><b>1,191</b><span>未解决 Issue</span></div><div><b>C++</b><span>语言</span></div><div><b>2026-06-25</b><span>最后提交</span></div><div><b>正常维护</b><span>状态</span></div></div><p class="note">数据来自 GitHub 官方 API，采集于 2026-12-10。未解决 Issue 多不代表项目不好，只说明作者手头积压了多少；星标数是热度参考，不是质量保证。</p></section>
+  <section class="detail"><b>应用场景</b>：命令行高速下载神器。
+<b>主要功能</b>：多线程下载、断点续传、支持多种下载协议。
+<b>适用平台</b>：Windows / Mac / Linux，命令行操作。
+<b>怎么用起来</b>：包管理器安装，aria2c 链接 直接下载；可配合图形界面使用，适合批量下载。</section>
   <div class="links">
     <a class="btn" href="https://github.com/aria2/aria2" target="_blank" rel="noopener">去 GitHub 查看 ↗</a>
-    <a class="btn ghost" href="https://gitcode.com/gh_mirrors/ar/aria2" target="_blank" rel="noopener">⚡ GitCode 国内镜像</a>
+    <a class="btn ghost" href="https://gitcode.com/gh_mirrors/ar/aria2" target="_blank" rel="noopener">GitCode 国内镜像</a>
   </div>
   
   
-  <section class="related"><h2>📚 相关项目（网络与下载）</h2><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/localsend-localsend.html">LocalSend 局域网传文件</a></span><span class="st">⭐ 95,952</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/syncthing-syncthing.html">Syncthing 同步</a></span><span class="st">⭐ 89,788</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/agalwood-Motrix.html">Motrix 下载管理器</a></span><span class="st">⭐ 57,510</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/AlistGo-alist.html">AList 网盘聚合</a></span><span class="st">⭐ 50,365</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/qBittorrent-qBittorrent.html">qBittorrent 下载器</a></span><span class="st">⭐ 41,154</span></div><a class="related-more" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 →</a></section>
-  <section class="site-promo"><div class="sp-title">🧭 这一页来自「GitHub 中文发现器」</div><div class="sp-desc">收录了 193 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），按分类和人群筛，不用懂英文。</div><div class="sp-links"><a class="sp-btn" href="https://p0w3rd1n8.github.io/github-cn-finder/?cat=%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%B8%8B%E8%BD%BD">看「网络与下载」分类的更多项目 →</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页逛逛</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 193 个 →</a></div></section>
-  <div class="foot-note">💡 说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
+  <section class="related"><h2>相关项目（网络与下载）</h2><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/localsend-localsend.html">LocalSend 局域网传文件</a></span><span class="st">★ 95,952</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/syncthing-syncthing.html">Syncthing 同步</a></span><span class="st">★ 89,788</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/agalwood-Motrix.html">Motrix 下载管理器</a></span><span class="st">★ 57,510</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/AlistGo-alist.html">AList 网盘聚合</a></span><span class="st">★ 50,365</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/qBittorrent-qBittorrent.html">qBittorrent 下载器</a></span><span class="st">★ 41,154</span></div><a class="related-more" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 →</a></section>
+  <section class="site-promo"><div class="sp-title">这一页来自「GitHub 中文发现器」</div><div class="sp-desc">收录了 193 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），按分类和人群筛，不用懂英文。</div><div class="sp-links"><a class="sp-btn" href="https://p0w3rd1n8.github.io/github-cn-finder/?cat=%E7%BD%91%E7%BB%9C%E4%B8%8E%E4%B8%8B%E8%BD%BD">看「网络与下载」分类的更多项目 →</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页逛逛</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 193 个 →</a></div></section>
+  <div class="foot-note">说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
 </main>
 <footer>© GitHub 中文发现器 · <a href="https://p0w3rd1n8.github.io/github-cn-finder/">返回全部精选</a></footer>
-<script>(function(){var k="aria2/aria2";var s=document.querySelector(".star");if(!s)return;fetch("https://p0w3rd1n8.github.io/github-cn-finder/repos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!=="number")return;s.textContent="⭐ "+e.s.toLocaleString("en-US")+" 星标";var dt=new Date(d.updated);if(isNaN(dt))return;var t=dt.toLocaleString("zh-CN",{hour12:false});s.title="数据截至 "+t;var u=document.createElement("span");u.style.cssText="font-size:11px;color:#8b949e;font-weight:400";u.textContent=" · 数据截至 "+t;s.appendChild(u);}).catch(function(){});})();</script>
+<script>(function(){var k="aria2/aria2";var s=document.querySelector(".star");if(!s)return;fetch("https://p0w3rd1n8.github.io/github-cn-finder/repos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!=="number")return;s.textContent="★ "+e.s.toLocaleString("en-US")+" 星标";var dt=new Date(d.updated);if(isNaN(dt))return;var t=dt.toLocaleString("zh-CN",{hour12:false});s.title="数据截至 "+t;var u=document.createElement("span");u.style.cssText="font-size:11px;color:#8b949e;font-weight:400";u.textContent=" · 数据截至 "+t;s.appendChild(u);}).catch(function(){});})();</script>
 </body>
 </html>
