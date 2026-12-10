@@ -1,7 +1,7 @@
 # GitHub 中文发现器 🧭
 
 > 不懂英文，也能轻松逛 GitHub
-> 当前版本：**v1.47.0**（2026-12-10）
+> 当前版本：**v1.48.0**（2026-12-10）
 
 一个面向中文用户的 GitHub 优质开源项目发现工具，把 GitHub 上最值得关注的项目翻译成大白话，让完全不懂英文、不懂编程的小白也能轻松找到好东西。
 
@@ -56,6 +56,7 @@
 
 ## 📜 版本历史
 
+**v1.48.0（2026-12-10）**：界面按 [unslop](https://github.com/heydamir/unslop) 的迹象清单做了一轮只读审计后的试点（CC BY 4.0，作者 Damir Sokolovsky）。只改表面、不动信息架构：① 页头去掉蓝→紫→粉渐变文字，改纯文本色；主题按钮 ☀️/🌙 换成 16px 线稿图标；② 三处蓝紫渐变洗色（年度横幅、首页横幅、来路提示）和两处渐变头像改成中性面 + 发丝线，年度横幅留一条 2px 红色左边线当唯一强调；③ 清掉首屏与卡片上的装饰性 emoji（⚡🏆🧭💻🤖📚📱🧩📮🎬🏠📋🔖👥🌐🔥📈🗓✨⭐），星数改等宽数字，功能性图标（📤🤍）先保留；④ 字重 800→600。正文 emoji 从 122 个降到 68 个，无 JS 报错。Service Worker v66。审计清单与前后对照截图在本地 content/unslop-审计-1210.md（不入库）。
 **v1.47.0（2026-12-10）**：项目 **183 → 193 条**，10 个新项目全部按「找到了但不敢装」这条线筛出来，四段详情和人群标签齐全：PhotoCraft（Rust 重写 Photoshop，83.9k★）、Strata（一键本地大模型，59.1k★）、magpie（AI 订阅合并成池，47.4k★）、Mister 下载器（比 IDM 快，23.1k★）、Argus 任务管理器（11.5k★）、Arke 文件管理器（GPU 渲染，7.2k★）、HGhub 播放器（插件式内容源，13.6k★）、anydoc（文档转 Markdown，23.9k★）、ApkStart 安卓运行器（11.9k★）、BatteryHub 外设电量（6.9k★）。数据口径同前：星标与推送日截至当日抓取，2026-12-02 那版快照未重抓（GitHub 未认证 API 当时限流）。Service Worker v65。
 **v1.46.0（2026-12-04）**：AI 技能库 72 → **97 条**，DSH 从 17 涨到 **42 条**，并新开「DSH 专区」。① 用 10 组 GitHub 搜索（dsh plugin / deepseek harness / topic:dsh-plugin 等）扫出 163 个候选，按「未收录、未归档、近三个月有提交、星数 ≥200」筛出 25 条：dsh-Go、dsh-TUI、dsh-web、DS-Bot、壁纸引擎、桌面宠物、余额小鲸鱼、dsh-ops、远程访问、安卓直装版、任务面板、有道 LobsterAI、Matt Pocock 技能中文版、Windows 桌面自动化、多智能体团队、口袋访问、mnemon、浏览器接管、图像生成、免费搜索、视觉路由、Blender 直连、Univer Office、配置备份迁移、DSH 手册；② 页面顶部加「DSH 专区」块（42 个 / 一键 `?p=dsh` 只看 DSH，标题同步切成专区版）；③ 主站项目数、核对日期、og 描述改成从数据里取，不再写死。破甲/破限类 6 个一律不收。
 **v1.45.4（2026-12-03）**：AI 技能库扩到 **72 条**。① 按仓库 README 的实测证据（提到 cursor / codex ≥3 次）给 25 条补标平台，Codex 12→35、Cursor 11→35；② 新增 9 条：GitHub 官方 MCP、官方 MCP 服务器集、repomix、addyosmani 工程流程技能、UI UX Pro Max、AGENTS.md 规范、Cursor 规则生成、歸藏设计、DSH 插件清单。仓库改名巡检同日复跑：183 个全部正常，0 改名 0 删除。
@@ -433,6 +434,10 @@
 如果你有合作想法、希望推荐优质项目、或者想交流产品建议，欢迎联系我：
 
 - 邮箱：`11589839@qq.com`（也可在仓库 About 简介中找到）
+
+## 🙏 设计参考
+
+界面加固参考了 [unslop](https://github.com/heydamir/unslop)（作者 [Damir Sokolovsky](https://x.com/heydamir)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）的「slop 迹象」清单与 tokens 建议；只借用了它的判断顺序，配色与信息架构仍是本站自己的。
 
 ## 📄 License
 

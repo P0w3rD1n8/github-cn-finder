@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.47.0";
+window.GH_VER = "v1.48.0";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -139,7 +139,7 @@ main{padding:14px 16px}
 .card-top{display:flex;align-items:center;gap:8px}
 .repo-icon{width:28px;height:28px;border-radius:50%;flex:0 0 auto;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-weight:800;font-size:11px;box-shadow:0 2px 6px var(--shadow)}
+  color:#fff;font-weight:600;font-size:11px;box-shadow:0 2px 6px var(--shadow)}
 img.repo-icon{object-fit:cover;background:var(--chip)}
 .repo-name{flex:1;font-size:14.5px;font-weight:700;word-break:break-all;
   text-decoration:none;line-height:1.3;color:var(--text);letter-spacing:.1px;
@@ -159,8 +159,8 @@ img.repo-icon{object-fit:cover;background:var(--chip)}
 .author-type.user{background:rgba(88,166,255,.12);color:var(--accent);border-color:rgba(88,166,255,.3)}
 /* 作者弹窗内元素 */
 .author-hero{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.author-hero .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a371f7);
-  display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:800;flex:0 0 auto;overflow:hidden}
+.author-hero .avatar{width:48px;height:48px;border-radius:50%;background:var(--card2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--text2);font-weight:600;flex:0 0 auto;overflow:hidden}
 .author-hero .avatar img{width:100%;height:100%;object-fit:cover}
 .author-hero .info{flex:1}
 .author-hero .name{font-size:16px;font-weight:700;color:var(--text);word-break:break-all}
@@ -218,8 +218,8 @@ table.cmp .best{color:#3fb950;font-weight:700}
 table.cmp a{color:var(--accent);text-decoration:none}
 .rank-tabs{padding:0 0 12px}
 /* 首页横幅 */
-.banner{background:linear-gradient(135deg,rgba(88,166,255,.14),rgba(163,113,247,.14));
-  border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-bottom:10px;
+.banner{background:var(--card);
+  border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:10px;
   display:flex;align-items:center;gap:11px}
 .banner .b-icon{font-size:26px;flex:0 0 auto}
 .banner .b-text{flex:1;min-width:0}
@@ -340,8 +340,9 @@ table.cmp a{color:var(--accent);text-decoration:none}
 .rating{color:var(--star);font-weight:600}
 .fav-count{margin-left:auto}
 /* 页头渐变标题 */
-.logo-text{background:linear-gradient(120deg,#58a6ff,#a371f7 55%,#f778ba);
-  -webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px;font-weight:800}
+.logo-text{color:var(--text);font-size:17px;font-weight:600}
+/* unslop P0：比较类数字用等宽字形，列表里才对得齐 */
+.wg-delta,.dp-delta,.meta-item,.author-repo .s,.sim-meta,.rating{font-variant-numeric:tabular-nums}
 /* 榜单排名角标 */
 .card{position:relative}
 .rank-badge{position:absolute;top:-9px;left:12px;z-index:2;background:var(--chip);
@@ -365,14 +366,13 @@ table.cmp a{color:var(--accent);text-decoration:none}
 /* v1.30.0：首页顶部年度精选横幅 */
 .annual-banner{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:11px 14px;border-radius:12px;
   text-decoration:none;color:var(--text);
-  background:linear-gradient(135deg,rgba(163,113,247,.22),rgba(88,166,255,.18));
-  border:1px solid rgba(163,113,247,.45)}
-.annual-banner:hover{border-color:#a371f7;text-decoration:none}
-.annual-banner .ab-tag{flex:0 0 auto;font-size:11px;font-weight:700;color:#0d1117;background:#a371f7;
-  border-radius:6px;padding:2px 7px}
+  background:var(--card);border:1px solid var(--border);border-left:2px solid var(--accent2)}
+.annual-banner:hover{border-color:var(--border);border-left-color:var(--accent2);text-decoration:none}
+.annual-banner .ab-tag{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--text2);
+  border:1px solid var(--border);border-radius:4px;padding:1px 6px}
 .annual-banner .ab-text{flex:1;min-width:0;font-size:12.5px;color:var(--text);line-height:1.5}
-.annual-banner .ab-text b{color:#c9a7ff}
-.annual-banner .ab-arrow{flex:0 0 auto;color:#a371f7;font-weight:700}
+.annual-banner .ab-text b{color:var(--text);font-weight:600}
+.annual-banner .ab-arrow{flex:0 0 auto;color:var(--text2);font-weight:400}
 /* v1.29.0：让"一直在更新"在首页第一屏就能看到 */
 .update-strip{display:none;font-size:11.5px;color:var(--text2);padding:0 2px 8px;line-height:1.7}
 .update-strip.show{display:block}
@@ -389,7 +389,7 @@ table.cmp a{color:var(--accent);text-decoration:none}
 .week-next .wn-go{color:var(--accent);white-space:nowrap;font-weight:600}
 /* v1.34.0：从社交平台（?from=xhs / dy）进来的访客，给三个最热入口 */
 .from-welcome{display:none;margin:0 0 10px;padding:12px 14px;border-radius:12px;
-  background:linear-gradient(135deg,rgba(255,45,85,.16),rgba(163,113,247,.14));
+  background:var(--card2);
   border:1px solid rgba(255,45,85,.35)}
 .from-welcome.show{display:block}
 .from-welcome .fw-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:9px}
@@ -441,7 +441,7 @@ table.cmp a{color:var(--accent);text-decoration:none}
 /* 我的 */
 .profile{background:var(--card);border:1px solid var(--border);border-radius:14px;
   padding:12px 16px;text-align:center;margin-bottom:10px}
-.profile .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a371f7);
+.profile .avatar{width:40px;height:40px;border-radius:50%;background:var(--card2);border:1px solid var(--border);color:var(--text2);
   display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 6px}
 .profile h2{font-size:15px}
 .profile p{font-size:12px;color:var(--text2);margin-top:2px}
@@ -532,7 +532,7 @@ a.nav-item{text-decoration:none;color:inherit}
       <svg viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
       <span class="logo-text">GitHub 中文发现器</span>
     </div>
-    <button id="themeBtn" title="切换主题">☀️</button>
+    <button id="themeBtn" title="切换主题"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg></button>
   </div>
   <div class="cats-wrap"><div class="cats" id="catBar"></div></div>
 </header>
@@ -543,12 +543,11 @@ a.nav-item{text-decoration:none;color:inherit}
     <h1 class="sr-only">GitHub 中文发现器</h1>
     <div class="from-welcome" id="fromWelcome"></div>
     <a class="annual-banner" href="annual/2026.html" id="annualBanner">
-      <span class="ab-tag">🏆 年度</span>
+      <span class="ab-tag">年度</span>
       <span class="ab-text"><b>2026 年度精选</b> · 20 个今年最值得知道的开源项目</span>
       <span class="ab-arrow">→</span>
     </a>
     <div class="banner">
-      <span class="b-icon">🧭</span>
       <div class="b-text">
         <div class="b-title">GitHub 中文发现器</div>
         <div class="b-sub">不懂英文也能轻松逛 GitHub，每日为你挑一个好项目</div>
@@ -562,34 +561,34 @@ a.nav-item{text-decoration:none;color:inherit}
     <div class="intent" id="intentBox">
       <div class="intent-title">第一次来？直接点你想找的：</div>
       <div class="intent-grid">
-        <button class="intent-btn" data-intent="实用工具">💻<span>装机必装</span></button>
-        <button class="intent-btn" data-intent="AI 人工智能">🤖<span>AI 工具</span></button>
-        <button class="intent-btn" data-intent="学编程">📚<span>学编程</span></button>
-        <button class="intent-btn" data-intent="手机 App">📱<span>手机 App</span></button>
+        <button class="intent-btn" data-intent="实用工具"><span>装机必装</span></button>
+        <button class="intent-btn" data-intent="AI 人工智能"><span>AI 工具</span></button>
+        <button class="intent-btn" data-intent="学编程"><span>学编程</span></button>
+        <button class="intent-btn" data-intent="手机 App"><span>手机 App</span></button>
       </div>
     </div>
     <div class="mirror-stats" id="mirrorStats"></div>
     <div class="update-strip" id="updateStrip"></div>
     <div class="week-next" id="weekNext"></div>
     <div class="quick-links" id="quickLinks">
-      <a href="ai/">🧩 AI 技能库</a>
-      <a href="c/zhuangji.html">💻 装机必备</a>
-      <a href="weekly/" class="weekly">📮 每周精选</a>
-      <a href="c/zimeiti.html">🎬 自媒体工具箱</a>
-      <a href="c/aibendi.html">🤖 本地 AI 入门</a>
-      <a href="c/zijian.html">🏠 自建服务</a>
-      <a href="c/lingjichu.html">📚 零基础学编程</a>
-      <a href="list.html">📋 全部项目</a>
+      <a href="ai/">AI 技能库</a>
+      <a href="c/zhuangji.html">装机必备</a>
+      <a href="weekly/" class="weekly">每周精选</a>
+      <a href="c/zimeiti.html">自媒体工具箱</a>
+      <a href="c/aibendi.html">本地 AI 入门</a>
+      <a href="c/zijian.html">自建服务</a>
+      <a href="c/lingjichu.html">零基础学编程</a>
+      <a href="list.html">全部项目</a>
     </div>
     <div id="dailyPick"></div>
     <div id="weekGrow" class="weekgrow"></div>
     <div class="recent-adds" id="recentAdds"></div>
     <div class="filter-row">
       <div class="sort-tabs" id="sortTabs">
-        <div class="sort-tab active" data-sort="star">⭐ 热门</div>
-        <div class="sort-tab" data-sort="fav">🔖 我的收藏优先</div>
+        <div class="sort-tab active" data-sort="star">热门</div>
+        <div class="sort-tab" data-sort="fav">我的收藏优先</div>
       </div>
-      <div class="usage-toggle" id="usageToggle">👥 人群：<span id="usageLabel">全部</span></div>
+      <div class="usage-toggle" id="usageToggle">人群：<span id="usageLabel">全部</span></div>
     </div>
     <div class="usage-panel" id="usagePanel"></div>
     <div id="homeList"></div>
@@ -1057,7 +1056,7 @@ function buildDetailHTML(r){
   }
   if(detHTML) detHTML += similarHTML(r);
   /* v1.23.0：生成海报入口（一键出图，发小红书/朋友圈的素材机） */
-  detHTML += `<button class="poster-btn" onclick="event.stopPropagation();openPoster('${esc(r.n).replace(/'/g,"\\'")}')">🖼 生成海报</button>`;
+  detHTML += `<button class="poster-btn" onclick="event.stopPropagation();openPoster('${esc(r.n).replace(/'/g,"\\'")}')">生成海报</button>`;
   return detHTML;
 }
 
@@ -1101,7 +1100,7 @@ function similarHTML(r){
     const owner2 = x.n.split("/")[0], repo2 = x.n.split("/")[1];
     const href = has ? `p/${esc(owner2)}-${esc(repo2)}.html` : `https://github.com/${esc(x.n)}`;
     const attr = has ? "" : ` target="_blank" rel="noopener"`;
-    return `<a class="sim-item" href="${href}"${attr}><span class="sim-name">${esc(repoZh(x.n))}</span><span class="sim-meta">⭐ ${fmt(x.s)} · ${esc(x.c)}</span></a>`;
+    return `<a class="sim-item" href="${href}"${attr}><span class="sim-name">${esc(repoZh(x.n))}</span><span class="sim-meta">星标 ${fmt(x.s)} · ${esc(x.c)}</span></a>`;
   }).join("");
   return `<div class="detail-tip sim-wrap"><div class="sim-h">🔎 相似项目（同分类 / 同语言 / 人气相近）</div><div class="sim-list">${items}</div></div>`;
 }
@@ -1130,9 +1129,9 @@ function cardHTML(r, src, rank, delta){
   const mkey2 = (r.n || "").toLowerCase();
   const gcU = GC_MIRRORS[mkey2], gtU = GT_MIRRORS[mkey2];
   const mirrorBtn = gcU
-    ? `<a class="btn btn-ghost" href="${esc(gcU)}" target="_blank" rel="noopener">⚡ GitCode 国内镜像</a>`
+    ? `<a class="btn btn-ghost" href="${esc(gcU)}" target="_blank" rel="noopener">GitCode 国内镜像</a>`
     : gtU
-      ? `<a class="btn btn-ghost" href="${esc(gtU)}" target="_blank" rel="noopener">⚡ Gitee 国内镜像</a>`
+      ? `<a class="btn btn-ghost" href="${esc(gtU)}" target="_blank" rel="noopener">Gitee 国内镜像</a>`
       : "";
   const hasPage = PAGEMAP.has((r.n || "").toLowerCase());
   const tHref = hasPage ? `p/${owner}-${repoShort}.html` : `https://github.com/${esc(r.n)}`;
@@ -1151,7 +1150,7 @@ function cardHTML(r, src, rank, delta){
     </div>
     <div class="repo-desc">${esc(r.d)}</div>
     <div class="repo-meta">
-      <span class="meta-item" title="星标：GitHub 上点赞这个项目的人数">⭐ <span class="lbl">星标</span> <span style="color:var(--star)">${fmt(r.s)}</span></span>
+      <span class="meta-item" title="星标：GitHub 上点赞这个项目的人数"><span class="lbl">星标</span> <span style="color:var(--star)">${fmt(r.s)}</span></span>
       <span class="meta-item" title="项目使用的编程语言"><span class="lang-dot" style="background:${LANG_COLORS[r.l]||"#8b949e"}"></span>${esc(r.l)||"多语言"}</span>
       <span class="tag" title="项目所属分类">${esc(r.c)}</span>
       ${(()=>{ const a = activityOf(r); return a ? `<span class="tag ${a.cls}" title="${esc(a.title)}">${a.text}</span>` : ""; })()}
@@ -1682,7 +1681,7 @@ function renderMirrorStats(){
   const total = REPOS.length;
   const ok = REPOS.filter(r=>{ const k=(r.n||"").toLowerCase(); return GC_MIRRORS[k]||GT_MIRRORS[k]; }).length;
   const no = total - ok;
-  $("#mirrorStats").innerHTML = `🌐 精选 <b>${total}</b> 个项目 · <b>${ok}</b> 个国内镜像直达 · <span class="m-no">${no}</span> 个暂无（点卡片详情查看）`;
+  $("#mirrorStats").innerHTML = `精选 <b>${total}</b> 个项目 · <b>${ok}</b> 个国内镜像直达 · <span class="m-no">${no}</span> 个暂无（点卡片详情查看）`;
 }
 /* 今日推荐：每天自动换一个精选项目（按本地时区换日，北京早上 8 点前仍是前一天） */
 function fmtLocalU(s){
@@ -1712,14 +1711,14 @@ function pickHot(){
     const cand = WEEKLY_TOP.slice(0, 5);
     const it = cand[dayIdx % cand.length];
     const r = REPOS_MAP.get(it.n);
-    if(r) return { r, label: "本周最热", delta: `一周 +${it.delta.toLocaleString()} ⭐` };
+    if(r) return { r, label: "本周最热", delta: `一周 +${it.delta.toLocaleString()}` };
   }
   // 次选：近 24 小时涨星
   const grew = REPOS.map(r => ({ r, g: growth24(r) })).filter(o => typeof o.g === "number" && o.g > 0)
     .sort((a, b) => b.g - a.g).slice(0, 5);
   if(grew.length){
     const pick = grew[dayIdx % grew.length];
-    return { r: pick.r, label: "近 24 小时最热", delta: `24h +${pick.g.toLocaleString()} ⭐` };
+    return { r: pick.r, label: "近 24 小时最热", delta: `24h +${pick.g.toLocaleString()}` };
   }
   return { r: REPOS[dayIdx % REPOS.length], label: "今日推荐", delta: "" };
 }
@@ -1729,10 +1728,10 @@ function renderDailyPick(){
   const owner = (r.n || "").split("/")[0], repo = (r.n || "").split("/")[1];
   const href = hasPage ? `p/${esc(owner)}-${esc(repo)}.html` : `https://github.com/${esc(r.n)}`;
   $("#dailyPick").innerHTML = `<div class="daily-pick" title="查看这个项目">
-    <div class="dp-head">🔥 ${label}${delta?`<span class="dp-delta" style="font-size:11.5px;color:#3fb950;font-weight:600;margin-left:8px">${delta}</span>`:""}${DATA_UPDATED?`<span class="dp-upd" style="font-size:11px;color:var(--text2);font-weight:400;margin-left:8px">数据 ${fmtLocalU(DATA_UPDATED)}</span>`:""}</div>
+    <div class="dp-head">${label}${delta?`<span class="dp-delta" style="font-size:11.5px;color:#3fb950;font-weight:600;margin-left:8px">${delta}</span>`:""}${DATA_UPDATED?`<span class="dp-upd" style="font-size:11px;color:var(--text2);font-weight:400;margin-left:8px">数据 ${fmtLocalU(DATA_UPDATED)}</span>`:""}</div>
     <div class="dp-name">${esc(repoZh(r.n))}<span class="go-ico">${hasPage?"→":"↗"}</span><span class="dp-sub">${esc(r.n)}</span></div>
     <div class="dp-desc">${esc(r.d)}</div>
-    <button class="poster-btn" onclick="event.stopPropagation();openPoster('${esc(r.n).replace(/'/g,"\\'")}')">🖼 生成海报</button>
+    <button class="poster-btn" onclick="event.stopPropagation();openPoster('${esc(r.n).replace(/'/g,"\\'")}')">生成海报</button>
   </div>`;
   $("#dailyPick").querySelector(".daily-pick").addEventListener("click", ()=>{
     if(hasPage){ location.href = href; }
@@ -1759,7 +1758,7 @@ function renderWeekGrow(){
   if(!el) return;
   const { label, list } = weekTopList();
   if(!list.length){ el.innerHTML = ""; return; }
-  el.innerHTML = `<div class="wg-head">📈 ${label} Top 5${DATA_UPDATED?`<span class="wg-upd">数据 ${fmtLocalU(DATA_UPDATED)}</span>`:""}</div>` +
+  el.innerHTML = `<div class="wg-head">${label} Top 5${DATA_UPDATED?`<span class="wg-upd">数据 ${fmtLocalU(DATA_UPDATED)}</span>`:""}</div>` +
     list.map((o,i)=>{
       const hasPage = PAGEMAP.has((o.n||"").toLowerCase());
       const owner = (o.n||"").split("/")[0], repo = (o.n||"").split("/")[1];
@@ -1767,7 +1766,7 @@ function renderWeekGrow(){
       return `<a class="wg-row" href="${href}"${hasPage?"":' target="_blank" rel="noopener"'}>
         <span class="wg-rank">${i+1}</span>
         <span class="wg-name">${esc(repoZh(o.n))}</span>
-        <span class="wg-delta">+${o.g.toLocaleString()} ⭐</span>
+        <span class="wg-delta">+${o.g.toLocaleString()}</span>
       </a>`;
     }).join("");
 }
@@ -1785,7 +1784,7 @@ function renderWeekNext(){
     /* v1.36.2：整条做成可点入口。之前这里是行死文字——首页最好的位置却没给出路。
        周刊是「回访的理由」和「转发的物料」，比这排分类更值得被点到。 */
     el.innerHTML = `<a href="weekly/">
-      <span>🗓 ${esc(d.weekday)}一期 · ${esc(tail)}</span>
+      <span>${esc(d.weekday)}一期 · ${esc(tail)}</span>
       <span class="wn-go">看往期涨星榜 →</span>
     </a>`;
     el.classList.add("show");
@@ -1848,7 +1847,7 @@ function renderUpdates(){
       if(recent.length >= 10) break;
     }
     if(!recent.length) return;
-    box.innerHTML = '<span class="ra-label">✨ 最近上新</span>' + recent.slice(0,10).map(([n,date])=>{
+    box.innerHTML = '<span class="ra-label">最近上新</span>' + recent.slice(0,10).map(([n,date])=>{
       const zh = repoZh(n);
       const parts = n.split("/");
       const has = PAGEMAP.has(n.toLowerCase());
@@ -2422,9 +2421,11 @@ document.querySelectorAll(".nav-item").forEach(item=>{
   });
 });
 const themeBtn = $("#themeBtn");
+const SUN_SVG = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg>';
+const MOON_SVG = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.4A5.6 5.6 0 0 1 6.6 2.8a5.9 5.9 0 1 0 6.6 6.6Z"/></svg>';
 function applyTheme(t){
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t==="dark" ? "☀️" : "🌙";
+  themeBtn.innerHTML = t==="dark" ? SUN_SVG : MOON_SVG;
   localStorage.setItem("gh_theme", t);
   const mc = document.querySelector('meta[name="theme-color"]');
   if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");   // 状态栏颜色跟随主题
