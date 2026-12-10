@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.50.0";
+window.GH_VER = "v1.50.1";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -574,8 +574,17 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
 .search-wrap{gap:0;border:1px solid var(--border);background:var(--card);border-radius:4px;
   padding:0;overflow:hidden;margin-bottom:20px;top:auto;border-bottom-color:var(--border)}
 #searchInput{border:0;border-radius:0;background:none;padding:15px 16px;font-size:14.5px}
-#searchInput:focus{border:0}
+#searchInput:focus,#searchInput:focus-visible{border:0;outline:none}
+/* 键盘焦点落在整块搜索条上，别让输入框自己的 2px 描边在右边缘戳一条红线 */
+.search-wrap:focus-within{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 #searchBtn{border-radius:0;background:var(--text);color:var(--bg);padding:0 26px;font-size:13.5px;font-weight:500}
+/* 搜索框自带的蓝色 × 是浏览器画的，纸上目录里唯一一处蓝色；藏掉，用下面的细线 × */
+#searchInput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+#searchInput::-ms-clear{display:none}
+#searchClear{flex:0 0 auto;display:none;border:0;background:none;color:var(--text2);font-size:18px;line-height:1;
+  padding:0 12px;cursor:pointer;font-family:var(--sans)}
+#searchClear.show{display:block}
+#searchClear:hover{color:var(--accent)}
 /* 细碎入口：胶囊 → 细线文字 */
 .annual-banner{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
   padding:12px 0;margin:0 0 6px}
@@ -799,7 +808,7 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
       <a class="nav-item" href="ai/">技能库</a>
       <div class="nav-item" data-page="me">我的</div>
       <a class="nav-item" href="weekly/">每周精选</a>
-      <span class="ver-chip" id="navVer">v1.50.0</span>
+      <span class="ver-chip" id="navVer">v1.50.1</span>
     </div>
     <button id="themeBtn" title="切换主题"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg></button>
   </div>
@@ -828,7 +837,7 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
     </a>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="输入中文或英文关键词，如：AI、画图" autocomplete="off">
-      <button id="searchBtn">搜索</button>
+      <button type="button" id="searchClear" aria-label="清空搜索">×</button><button id="searchBtn">搜索</button>
     </div>
     <!-- v1.32.0：首屏意图入口——新访客不用理解分类体系，点一下就到 -->
     <div class="intent" id="intentBox">
@@ -2228,6 +2237,7 @@ function cancelPendingSearch(){
   if(abortCtrl){ abortCtrl.abort(); abortCtrl = null; }
 }
 async function doSearch(){
+  if(typeof syncSearchClear === "function") syncSearchClear();
   const q = $("#searchInput").value.trim();
   const box = $("#homeList");
   const homePg = document.getElementById("page-home");
@@ -2288,6 +2298,13 @@ async function doSearch(){
       + (local.length? local.map(r=>cardHTML(r,"精选")).join("") : `<div class="empty"><span class="big"></span>精选库中也没有匹配项，换个关键词试试</div>`);
   }
 }
+function syncSearchClear(){ const sc = $("#searchClear"); const si = $("#searchInput"); if(sc && si) sc.classList.toggle("show", !!si.value); }
+$("#searchClear").addEventListener("click", ()=>{
+  const si = $("#searchInput"); si.value = ""; si.focus(); syncSearchClear();
+  clearTimeout(searchTimer); doSearch();
+});
+$("#searchInput").addEventListener("input", syncSearchClear);
+syncSearchClear();
 $("#searchBtn").addEventListener("click", ()=>{ clearTimeout(searchTimer); doSearch(); });
 $("#searchInput").addEventListener("keydown", e=>{ if(e.key==="Enter"){ clearTimeout(searchTimer); doSearch(); } });
 /* 输入防抖：GitHub 搜索接口未登录时限流 10 次/分钟，逐字触发很容易 403。
