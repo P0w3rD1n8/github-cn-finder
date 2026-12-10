@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.49.0";
+window.GH_VER = "v1.49.1";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -716,6 +716,20 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
   padding:0 0 1px;margin-left:10px;font-size:11.5px;color:var(--text2);vertical-align:middle}
 .poster-btn:active{transform:none;background:none;color:var(--accent)}
 .update-strip .us-dot{background:var(--accent)}
+/* 弹窗、对比托盘、海报：纸上目录的最后几处胶囊 */
+.modal-mask{background:rgba(19,18,17,.55)}
+.modal{box-shadow:none}
+.share-text{background:none;border:1px solid var(--border);border-radius:0;font-family:var(--mono);font-size:12.5px}
+.modal-btns button{padding:11px 12px}
+#copyBtn{background:var(--text);color:var(--bg);border-radius:2px}
+#closeModal{background:none;border:1px solid var(--border);color:var(--text);border-radius:2px}
+.dict-search{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:10px 2px}
+.dict-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:10px 0}
+.cmp-tray{background:var(--bg);border:1px solid var(--border);border-radius:2px;box-shadow:none}
+.cmp-chip{border-radius:2px;background:none}
+.cmp-go{background:var(--text);color:var(--bg);border-radius:2px;font-weight:600}
+.cmp-clear{background:none;border:1px solid var(--border);border-radius:2px}
+.poster-wrap canvas{border-radius:2px;box-shadow:none;border:1px solid var(--border)}
 /* ===== 桌面版式 ===== */
 @media (min-width:960px){
   body{max-width:1120px;padding-bottom:48px}
