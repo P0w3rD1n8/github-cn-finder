@@ -43,7 +43,7 @@
     if(mc) mc.setAttribute("content", t==="light" ? "#f6f8fa" : "#0d1117");
   }catch(e){}
 })();
-window.GH_VER = "v1.49.2";
+window.GH_VER = "v1.50.0";
 </script>
 <!-- v1.34.1：把 /index.html 归一成 /（同一个首页两个入口，统计报表被劈成两半） -->
 <script>
@@ -432,6 +432,8 @@ table.cmp a{color:var(--accent);text-decoration:none}
   border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.5}
 .notice.warn{color:var(--accent2);border-color:rgba(247,129,102,.35)}
 .empty{text-align:center;color:var(--text2);padding:48px 16px;font-size:14px;line-height:1.8}
+.empty .repo-link{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.empty .repo-link:hover{background:color-mix(in srgb, var(--accent) 8%, transparent)}
 .empty .big{font-size:38px;display:block;margin-bottom:10px}
 .loading{text-align:center;color:var(--text2);padding:24px;font-size:13px}
 .spin{display:inline-block;width:18px;height:18px;border:2px solid var(--border);
@@ -758,6 +760,21 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
   .row-act{margin-top:0;margin-left:auto;gap:12px}
   .row-links{margin-top:10px}
 }
+
+/* v1.50.0：搜索态——结果在 #homeList，原本被 hero/意图入口/更新条/周报条推到很下面，
+   手机上一搜"什么都没变"。搜索结果一出来就把发现页的家当收起来，结果紧跟搜索框。 */
+#page-home.searching .hero,
+#page-home.searching .annual-banner,
+#page-home.searching .intent,
+#page-home.searching .mirror-stats,
+#page-home.searching .update-strip,
+#page-home.searching .week-next,
+#page-home.searching .quick-links,
+#page-home.searching #dailyPick,
+#page-home.searching #weekGrow,
+#page-home.searching #recentAdds,
+#page-home.searching .filter-row,
+#page-home.searching .usage-panel{display:none !important}
 </style>
 </head>
 <body>
@@ -782,7 +799,7 @@ header{background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:
       <a class="nav-item" href="ai/">技能库</a>
       <div class="nav-item" data-page="me">我的</div>
       <a class="nav-item" href="weekly/">每周精选</a>
-      <span class="ver-chip" id="navVer">v1.49.0</span>
+      <span class="ver-chip" id="navVer">v1.50.0</span>
     </div>
     <button id="themeBtn" title="切换主题"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1"/></svg></button>
   </div>
@@ -2150,9 +2167,60 @@ $("#usagePanel").addEventListener("click", e=>{
 
 /* ================= 搜索（内嵌于发现页） ================= */
 const isCN = s => /[\u4e00-\u9fa5]/.test(s);
+/* 中文口语别名：站内数据只有英文仓库名 + 中文名（REPO_ZH）+ 中文简介，
+   搜「轮子」「看剧」这类叫法会落空，这里补一层常见叫法到关键词的映射。
+   只做加法，命中仍按「中文名精确 > 中文名包含 > 仓库名 > 简介/分类/语言」打分排序。 */
+const SEARCH_ALIAS = {
+  "轮子": ["build-your-own-x", "造轮子"],
+  "截屏": ["截图", "ocr", "umi-ocr"],
+  "截图": ["截屏", "ocr", "umi-ocr"],
+  "识字": ["ocr", "截图"],
+  "密码": ["密码", "bitwarden", "vaultwarden", "aegis"],
+  "笔记": ["笔记", "joplin", "siyuan", "appflowy"],
+  "压缩": ["压缩", "nanazip"],
+  "下载": ["下载", "yt-dlp", "aria2", "motrix", "qbittorrent", "mister"],
+  "看剧": ["影音", "jellyfin", "kodi", "vlc"],
+  "看电影": ["影音", "jellyfin", "kodi"],
+  "听歌": ["音乐", "musicfree"],
+  "剪辑": ["剪辑", "kdenlive", "concat", "handbrake"],
+  "录屏": ["录屏", "obs", "screentogif", "openscreen", "sharex"],
+  "直播": ["直播", "obs"],
+  "修图": ["修图", "gimp", "photocraft", "iopaint", "upscayl", "krita"],
+  "画图": ["绘画", "krita", "comfyui", "stable-diffusion", "invokeai"],
+  "大模型": ["大模型", "ollama", "llama", "strata", "vllm", "deepseek"],
+  "翻译": ["翻译", "immersive-translate"],
+  "广告": ["广告", "adguard", "ublock", "gkd", "cleanyourtv"],
+  "远程": ["远程", "rustdesk", "scrcpy"],
+  "传文件": ["传文件", "localsend", "syncthing"],
+  "网盘": ["网盘", "alist", "motrix"],
+  "照片": ["照片", "immich"],
+  "电子书": ["电子书", "calibre", "sumatrapdf"],
+  "PDF": ["pdf", "stirling", "markitdown"],
+  "启动盘": ["启动盘", "ventoy"],
+  "模拟器": ["模拟器", "retroarch", "rpcs3"],
+  "游戏": ["游戏", "godot", "openttd", "wesnoth", "veloren", "2048"],
+  "办公": ["办公", "libreoffice", "stirling", "markitdown", "pandoc"]
+};
+function searchScore(r, q){
+  const kq = q.toLowerCase();
+  const terms = [kq].concat(SEARCH_ALIAS[q] || []);
+  const zh = (REPO_ZH[r.n] || "").toLowerCase();
+  let best = 0;
+  for(const t of terms){
+    const tl = String(t).toLowerCase();
+    if(!tl) continue;
+    if(zh === tl) best = Math.max(best, 100);
+    else if(zh.includes(tl)) best = Math.max(best, 80);
+    else if((r.n || "").toLowerCase().includes(tl)) best = Math.max(best, 60);
+    else if((r.d || "").toLowerCase().includes(tl) || (r.c || "").toLowerCase().includes(tl) || (r.l || "").toLowerCase().includes(tl)) best = Math.max(best, 40);
+  }
+  return best;
+}
 function localSearch(q){
-  q = q.toLowerCase();
-  return REPOS.filter(r => r.n.toLowerCase().includes(q) || r.d.toLowerCase().includes(q) || r.c.toLowerCase().includes(q));
+  const out = [];
+  for(const r of REPOS){ const sc = searchScore(r, q); if(sc) out.push([sc, r]); }
+  out.sort((a, b) => b[0] - a[0] || (b[1].s || 0) - (a[1].s || 0));
+  return out.map(x => x[1]);
 }
 let searchTimer = null, abortCtrl = null;
 /* 取消在途搜索：renderHome（切分类/清空/排序）与新一轮搜索都会调用，防止旧结果覆盖新页面 */
@@ -2162,10 +2230,25 @@ function cancelPendingSearch(){
 async function doSearch(){
   const q = $("#searchInput").value.trim();
   const box = $("#homeList");
+  const homePg = document.getElementById("page-home");
+  if(homePg) homePg.classList.toggle("searching", !!q);   // 搜索时收起发现页的家当，结果紧跟搜索框
   if(!q){ renderHome(true); return; }   // 清空搜索框 → 恢复精选列表
   syncURL();                            // 搜索词也进 URL，方便分享
 
   const local = localSearch(q);
+  /* 中文词只搜站内：GitHub 的搜索接口对中文是按字面匹配，返回的多半是"描述里带这两个字"的无关仓库。
+     站内有结果就直接给；没有就明说没找到，并给一条去 GitHub 站内搜的出口。 */
+  if(isCN(q) && local.length){
+    box.innerHTML = `<div class="notice">站内命中 ${local.length} 个精选项目</div>` + local.map(r=>cardHTML(r,"精选")).join("");
+    return;
+  }
+  if(isCN(q) && !local.length){
+    const ghUrl = "https://github.com/search?q=" + encodeURIComponent(q) + "&type=repositories";
+    box.innerHTML = `<div class="empty"><div>站内 ${REPOS.length} 个精选里没有「${esc(q)}」相关的项目</div>`
+      + `<div style="margin-top:8px;font-size:12.5px"><a class="repo-link" href="${ghUrl}" target="_blank" rel="noopener">去 GitHub 全站搜「${esc(q)}」→</a></div>`
+      + `<div style="margin-top:6px;font-size:12px">站内的中文搜索只覆盖这 ${REPOS.length} 条精选；英文仓库名可以搜全站</div></div>`;
+    return;
+  }
   box.innerHTML = `<div class="loading"><span class="spin"></span>正在搜索 GitHub…</div>`;
   if(local.length) box.innerHTML = `<div class="notice">精选库命中 ${local.length} 个项目</div>` + local.map(r=>cardHTML(r,"精选")).join("") + `<div class="loading"><span class="spin"></span>正在从 GitHub 补充更多结果…</div>`;
 
@@ -2700,7 +2783,10 @@ fetch("./repos.json", {cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
   renderDailyPick();
   renderWeekGrow();
   const active = document.querySelector(".nav-item.active");
-  if(active && active.dataset.page==="home") renderHome(true);
+  /* 修复（v1.50.0）：repos.json 异步回来时如果用户正在搜索（或有 ?q= 深链接），
+     这里再 renderHome 会把搜索结果整个冲掉——搜到一半列表突然变回全部，很像 bug。 */
+  const curQ = (($("#searchInput")||{}).value || "").trim();
+  if(active && active.dataset.page==="home" && !curQ) renderHome(true);
   if(active && active.dataset.page==="me") renderFavs();
 }).catch(()=>{ /* repos.json 缺失或网络失败：沿用内置兜底数据 */ });
 
@@ -2874,10 +2960,12 @@ if (typeof REPOS !== "undefined" && Array.isArray(REPOS) && REPOS.length){
     const initialTab = new URLSearchParams(location.search).get("tab");
     /* v1.34.0：?from= 也要在 renderHome 重写 URL 之前读出来 */
     const initialFrom = new URLSearchParams(location.search).get("from");
-    const restoredQ = applyURLState();
+    const restoredQ = applyURLState(); 
     document.querySelectorAll("#sortTabs .sort-tab").forEach(b=>b.classList.toggle("active", b.dataset.sort===curSort));
     renderCats(); renderUsages(); renderHome(false); renderMirrorStats(); renderDailyPick(); renderFavs(); renderCmpTray(); renderUpdates(); renderWeekNext(); renderWeekGrow(); initFromWelcome(initialFrom);
-    if(restoredQ){ clearTimeout(searchTimer); doSearch(); }
+    /* 修复：renderHome 初始化时可能清空搜索框，带 ?q= 打开会变成"框里有字、列表是全部"。
+       这里在渲染完之后再把关键词填回去，保证深链接真的执行搜索。 */
+    if(restoredQ){ if($("#searchInput")) $("#searchInput").value = restoredQ; clearTimeout(searchTimer); doSearch(); }
     if(initialTab && ["home","rank","me"].includes(initialTab)) switchPage(initialTab);
   }catch(err){
     showDataError();
