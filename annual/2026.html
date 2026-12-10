@@ -43,6 +43,14 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 .related .list-item{padding:7px 0}
 .related-more{display:inline-block;margin-top:8px;font-size:13px}
 /* v1.33.3：搜索落地页的回站入口——从搜索引擎进来的人只看一页就走 */
+/* v1.38.3：项目数据块（服务端渲染，爬虫也能看到真实数字） */
+.stats{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.stats h2{font-size:15px;margin:0 0 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.stat-grid>div{text-align:center}
+.stat-grid b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.stat-grid span{font-size:11.5px;color:var(--text2)}
+.stats .note{font-size:11.5px;color:var(--text2);margin:12px 0 0;line-height:1.6}
 .site-promo{margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid var(--border);
   border-left:3px solid var(--accent);border-radius:10px}
 .site-promo .sp-title{font-size:14.5px;font-weight:700;margin-bottom:6px}
@@ -94,16 +102,16 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 <div class="meta">共 20 个项目 · 由人工挑选 · 更新于 2026-11-11</div>
 </div>
 <div class="ann-group"><h2>装机必装</h2><div class="gdesc">换电脑、重装系统，先装这四个，日常舒服度立刻不一样。</div>
-<a class="ann-item" href="../p/microsoft-PowerToys.html"><span class="ann-no">1</span><span class="ann-main"><span class="ann-name">PowerToys 效率工具</span><span class="ann-repo">microsoft/PowerToys</span><div class="ann-why">微软自己出的系统增强包：窗口分屏、批量重命名、取色、快捷启动，装完就回不去。</div><div class="ann-meta">⭐ 140,019 · 实用工具</div></span></a>
-<a class="ann-item" href="../p/localsend-localsend.html"><span class="ann-no">2</span><span class="ann-main"><span class="ann-name">LocalSend 局域网传文件</span><span class="ann-repo">localsend/localsend</span><div class="ann-why">手机和电脑在同一个 Wi-Fi 下互传文件，不用数据线、不用微信传自己，苹果安卓都能通。</div><div class="ann-meta">⭐ 95,952 · 实用工具</div></span></a>
-<a class="ann-item" href="../p/gorhill-uBlock.html"><span class="ann-no">3</span><span class="ann-main"><span class="ann-name">uBlock 广告拦截</span><span class="ann-repo">gorhill/uBlock</span><div class="ann-why">浏览器广告拦截的事实标准，装完网页干净一半，还省流量。</div><div class="ann-meta">⭐ 68,863 · 实用工具</div></span></a>
-<a class="ann-item" href="../p/Stirling-Tools-Stirling-PDF.html"><span class="ann-no">4</span><span class="ann-main"><span class="ann-name">Stirling-PDF 工具箱</span><span class="ann-repo">Stirling-Tools/Stirling-PDF</span><div class="ann-why">把 PDF 合并、拆分、转 Word、加水印做成网页工具，敏感文件不用上传到别人的服务器。</div><div class="ann-meta">⭐ 95,122 · 实用工具</div></span></a>
+<a class="ann-item" href="../p/microsoft-PowerToys.html"><span class="ann-no">1</span><span class="ann-main"><span class="ann-name">PowerToys 效率工具</span><span class="ann-repo">microsoft/PowerToys</span><div class="ann-why">微软自己出的系统增强包：窗口分屏、批量重命名、取色、快捷启动，装完就回不去。</div><div class="ann-meta">⭐ 140,019 · 文件与系统</div></span></a>
+<a class="ann-item" href="../p/localsend-localsend.html"><span class="ann-no">2</span><span class="ann-main"><span class="ann-name">LocalSend 局域网传文件</span><span class="ann-repo">localsend/localsend</span><div class="ann-why">手机和电脑在同一个 Wi-Fi 下互传文件，不用数据线、不用微信传自己，苹果安卓都能通。</div><div class="ann-meta">⭐ 95,952 · 网络与下载</div></span></a>
+<a class="ann-item" href="../p/gorhill-uBlock.html"><span class="ann-no">3</span><span class="ann-main"><span class="ann-name">uBlock 广告拦截</span><span class="ann-repo">gorhill/uBlock</span><div class="ann-why">浏览器广告拦截的事实标准，装完网页干净一半，还省流量。</div><div class="ann-meta">⭐ 68,863 · 安全与隐私</div></span></a>
+<a class="ann-item" href="../p/Stirling-Tools-Stirling-PDF.html"><span class="ann-no">4</span><span class="ann-main"><span class="ann-name">Stirling-PDF 工具箱</span><span class="ann-repo">Stirling-Tools/Stirling-PDF</span><div class="ann-why">把 PDF 合并、拆分、转 Word、加水印做成网页工具，敏感文件不用上传到别人的服务器。</div><div class="ann-meta">⭐ 95,122 · 办公与效率</div></span></a>
 </div>
 <div class="ann-group"><h2>AI 这一年</h2><div class="gdesc">不看参数看能不能用：这四个是从「能跑」到「好用」的分水岭。</div>
-<a class="ann-item" href="../p/ollama-ollama.html"><span class="ann-no">5</span><span class="ann-main"><span class="ann-name">Ollama 本地大模型</span><span class="ann-repo">ollama/ollama</span><div class="ann-why">一条命令在自己电脑上跑大模型，是今年大多数人接触本地 AI 的第一步。</div><div class="ann-meta">⭐ 184,935 · AI 人工智能</div></span></a>
-<a class="ann-item" href="../p/open-webui-open-webui.html"><span class="ann-no">6</span><span class="ann-main"><span class="ann-name">Open WebUI 聊天界面</span><span class="ann-repo">open-webui/open-webui</span><div class="ann-why">给本地模型配一个 ChatGPT 那样的界面，装完就是自己的私人 AI 助手。</div><div class="ann-meta">⭐ 156,881 · AI 人工智能</div></span></a>
-<a class="ann-item" href="../p/deepseek-ai-DeepSeek-V3.html"><span class="ann-no">7</span><span class="ann-main"><span class="ann-name">DeepSeek 大模型</span><span class="ann-repo">deepseek-ai/DeepSeek-V3</span><div class="ann-why">国产开源大模型里中文能力最稳的一档，写材料、读长文都够用。</div><div class="ann-meta">⭐ 104,627 · AI 人工智能</div></span></a>
-<a class="ann-item" href="../p/Comfy-Org-ComfyUI.html"><span class="ann-no">8</span><span class="ann-main"><span class="ann-name">ComfyUI 绘画工作流</span><span class="ann-repo">Comfy-Org/ComfyUI</span><div class="ann-why">AI 绘画的「工作流」玩法，节点连线听起来吓人，学会之后出图可控性完全是另一个层次。</div><div class="ann-meta">⭐ 143,369 · AI 人工智能</div></span></a>
+<a class="ann-item" href="../p/ollama-ollama.html"><span class="ann-no">5</span><span class="ann-main"><span class="ann-name">Ollama 本地大模型</span><span class="ann-repo">ollama/ollama</span><div class="ann-why">一条命令在自己电脑上跑大模型，是今年大多数人接触本地 AI 的第一步。</div><div class="ann-meta">⭐ 184,935 · AI 对话与写作</div></span></a>
+<a class="ann-item" href="../p/open-webui-open-webui.html"><span class="ann-no">6</span><span class="ann-main"><span class="ann-name">Open WebUI 聊天界面</span><span class="ann-repo">open-webui/open-webui</span><div class="ann-why">给本地模型配一个 ChatGPT 那样的界面，装完就是自己的私人 AI 助手。</div><div class="ann-meta">⭐ 156,881 · AI 对话与写作</div></span></a>
+<a class="ann-item" href="../p/deepseek-ai-DeepSeek-V3.html"><span class="ann-no">7</span><span class="ann-main"><span class="ann-name">DeepSeek 大模型</span><span class="ann-repo">deepseek-ai/DeepSeek-V3</span><div class="ann-why">国产开源大模型里中文能力最稳的一档，写材料、读长文都够用。</div><div class="ann-meta">⭐ 104,627 · AI 对话与写作</div></span></a>
+<a class="ann-item" href="../p/Comfy-Org-ComfyUI.html"><span class="ann-no">8</span><span class="ann-main"><span class="ann-name">ComfyUI 绘画工作流</span><span class="ann-repo">Comfy-Org/ComfyUI</span><div class="ann-why">AI 绘画的「工作流」玩法，节点连线听起来吓人，学会之后出图可控性完全是另一个层次。</div><div class="ann-meta">⭐ 143,369 · AI 生成与图像</div></span></a>
 </div>
 <div class="ann-group"><h2>程序员利器</h2><div class="gdesc">每天要开的那几个：编辑器、终端里的 AI、以及让命令行不再难记的工具。</div>
 <a class="ann-item" href="../p/microsoft-vscode.html"><span class="ann-no">9</span><span class="ann-main"><span class="ann-name">VS Code 编辑器</span><span class="ann-repo">microsoft/vscode</span><div class="ann-why">全球最多人用的代码编辑器，插件生态无敌，中文资料也最多。</div><div class="ann-meta">⭐ 194,362 · 开发者工具</div></span></a>
@@ -115,7 +123,7 @@ footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
 <a class="ann-item" href="../p/obsproject-obs-studio.html"><span class="ann-no">13</span><span class="ann-main"><span class="ann-name">OBS 录屏直播</span><span class="ann-repo">obsproject/obs-studio</span><div class="ann-why">录屏直播的标准答案，主播和网课老师几乎人手一个。</div><div class="ann-meta">⭐ 78,309 · 影音与直播</div></span></a>
 <a class="ann-item" href="../p/KDE-kdenlive.html"><span class="ann-no">14</span><span class="ann-main"><span class="ann-name">Kdenlive 免费剪辑</span><span class="ann-repo">KDE/kdenlive</span><div class="ann-why">免费的视频剪辑软件，多轨时间线、字幕、转场都有，不用买订阅。</div><div class="ann-meta">⭐ 5,940 · 影音与直播</div></span></a>
 <a class="ann-item" href="../p/yt-dlp-yt-dlp.html"><span class="ann-no">15</span><span class="ann-main"><span class="ann-name">yt-dlp 视频下载</span><span class="ann-repo">yt-dlp/yt-dlp</span><div class="ann-why">上千个网站的视频都能下，做素材收集绕不开它。</div><div class="ann-meta">⭐ 202,716 · 影音与直播</div></span></a>
-<a class="ann-item" href="../p/GNOME-gimp.html"><span class="ann-no">16</span><span class="ann-main"><span class="ann-name">GIMP 免费修图</span><span class="ann-repo">GNOME/gimp</span><div class="ann-why">开源的修图软件，PhotoShop 的平民替代，日常抠图改图足够。</div><div class="ann-meta">⭐ 6,547 · 实用工具</div></span></a>
+<a class="ann-item" href="../p/GNOME-gimp.html"><span class="ann-no">16</span><span class="ann-main"><span class="ann-name">GIMP 免费修图</span><span class="ann-repo">GNOME/gimp</span><div class="ann-why">开源的修图软件，PhotoShop 的平民替代，日常抠图改图足够。</div><div class="ann-meta">⭐ 6,547 · AI 生成与图像</div></span></a>
 </div>
 <div class="ann-group"><h2>学与玩</h2><div class="gdesc">不为了工作，为了好奇：两个学编程的、两个能玩很久的。</div>
 <a class="ann-item" href="../p/codecrafters-io-build-your-own-x.html"><span class="ann-no">17</span><span class="ann-main"><span class="ann-name">手把手造轮子</span><span class="ann-repo">codecrafters-io/build-your-own-x</span><div class="ann-why">亲手从零造数据库、操作系统、浏览器——看完你会真的理解它们怎么工作。</div><div class="ann-meta">⭐ 556,507 · 学编程</div></span></a>
