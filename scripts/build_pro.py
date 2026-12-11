@@ -10,6 +10,12 @@
   0 仓库全名   1 中文名   2 中文说明   3 star   4 语言   5 分类   6 最近推送日
   7 24 期涨幅% 8 7 日涨幅（绝对值，可能为负）  9 fork  10 未解决 issue  11 是否归档
   12 用途标签[]  13 四段详情  14 全拼（小写，无空格）  15 首字母
+  16 新手任务数（good first issue，扫描所得，可能为 null）
+  17 上手方式（点点就用/装软件/敲命令）  18 上手耗时（<10min/半小时/1小时+）
+  19 硬性要求[]（gpu/key/docker）
+
+上手方式与耗时：优先取 content/发现器Pro-成本校准.json 的人工校准值，
+没校准的按语言/分类/安装包标记推断（推断值有偏差，页面会注明「估算」）。
 """
 import json
 import os
@@ -19,6 +25,20 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'minitool-finder-pro')
+COST = os.path.join(ROOT, 'content', '发现器Pro-成本校准.json')
+
+# 没人工校准时的推断规则：内容型仓库=点点就用；py 项目=敲命令；有安装包=装软件
+APP_WORDS = ('安装包', '桌面客户端', '桌面端', '桌面版', '一键安装', '图形界面', '下载安装', '客户端版')
+INSTALL_LANGS = ('Dart', 'Kotlin', 'C#', 'Swift')
+INSTALL_CATS = ('办公与效率', '影音与直播', '游戏娱乐', '文件与系统', '手机 App')
+
+def guess_cost(name, lang, cat, desc):
+    low = name.lower()
+    if cat == '学编程' or 'awesome' in low or 'roadmap' in low:
+        return '点点就用', '<10min', []
+    if any(w in (desc or '') for w in APP_WORDS) or lang in INSTALL_LANGS or cat in INSTALL_CATS:
+        return '装软件', '<10min', []
+    return '敲命令', '半小时', []
 
 try:
     from pypinyin import lazy_pinyin, Style
@@ -81,6 +101,14 @@ def main():
     zh = {m.group(1): json.loads('"' + m.group(2) + '"')
           for m in re.finditer(r'"([^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"', block(js, 'REPO_ZH'))}
 
+    cost_map = {}
+    try:
+        if os.path.exists(COST):
+            cost_map = json.loads(read(COST))
+            cost_map.pop('_meta', None)
+    except Exception:
+        cost_map = {}
+
     rows = []
     no_hist = 0
     for r in repos:
@@ -93,12 +121,19 @@ def main():
             no_hist += 1
         growth = round(d24 / hist[0] * 100, 1) if d24 is not None and hist[0] else None
         name_zh = zh.get(r['n'], '')
-        full, ini = py_of(name_zh)
+        full, ini_py = py_of(name_zh)
+        c = cost_map.get(r['n'])
+        if c:
+            easy, ctime, needs = c.get('easy', ''), c.get('cost', ''), c.get('needs', [])
+            curated = 1
+        else:
+            easy, ctime, needs = guess_cost(r['n'], r['l'] or m.get('lg', ''), r['c'], r['d'])
+            curated = 0
         rows.append([
             r['n'], name_zh, r['d'], stars, r['l'] or m.get('lg', ''), r['c'],
             m.get('pa', ''), growth, d7, m.get('fk', 0), m.get('iu', 0),
             1 if m.get('ar') else 0, usage.get(r['n'], []), detail.get(r['n'], ''),
-            full, ini, gfi.get(r['n']),
+            full, ini_py, gfi.get(r['n']), easy, ctime, needs, curated,
         ])
 
     rows.sort(key=lambda x: -x[3])
@@ -107,7 +142,7 @@ def main():
     lines = [
         '/* 离线数据集：GitHub 中文发现器 Pro · 数据截至 ' +
         max((r[6] for r in rows if r[6]), default=''),
-        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母, 新手任务数]',
+        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母, 新手任务数, 上手方式, 上手耗时, 硬性要求, 成本是否人工校准]',
         ' * 由 scripts/build_pro.py 生成，不要手改。 */',
         'var PRO_DATA = [',
     ]
@@ -128,6 +163,8 @@ def main():
     n_gfi = sum(1 for r in rows if isinstance(r[16], int) and r[16] > 0)
     n_scan = sum(1 for r in rows if isinstance(r[16], int))
     print('新手任务: 已扫 %d 条，其中有 good first issue 的 %d 条' % (n_scan, n_gfi))
+    n_cur = sum(1 for r in rows if r[20] == 1)
+    print('上手成本: 人工校准 %d 条，推断 %d 条' % (n_cur, len(rows) - n_cur))
     print('体积: %.1f KB' % (os.path.getsize(os.path.join(OUT, 'pro-data.js')) / 1024))
 
 
