@@ -31,6 +31,8 @@ AI_FILES = ['index.html', 'app.css', 'app.js', 'tool-data.js', 'ai-data.js']
 APPS = {
     'checker': {'dir': 'minitool', 'prefix': '开源项目速查', 'files': FILES},
     'finder': {'dir': 'minitool-finder', 'prefix': 'GitHub中文发现器', 'files': AI_FILES},
+    'pro': {'dir': 'minitool-finder-pro', 'prefix': 'GitHub中文发现器Pro',
+            'files': ['index.html', 'app.css', 'app.js', 'pro-data.js', 'ai-data.js']},
 }
 
 # ---- 小工具专用口径（网站不受影响）----
@@ -168,7 +170,7 @@ def render_ai() -> tuple[str, int]:
     return '\n'.join(out) + '\n', len(rows), n_dsh
 
 
-def sync_finder_counts(n_ai: int, n_dsh: int) -> None:
+def sync_finder_counts(n_ai: int, n_dsh: int, n_repos: int = 0, data_date: str = '') -> None:
     """把条数写进小工具首页文案与专区卡片，避免每次扩容漏改写死的数字（1.0.7 漏过一次）。"""
     path = os.path.join(ROOT, 'minitool-finder', 'index.html')
     html = read(path)
@@ -176,11 +178,24 @@ def sync_finder_counts(n_ai: int, n_dsh: int) -> None:
     new = re.sub(r'技能库 \d+ 条为人工策展', '技能库 %d 条为人工策展' % n_ai, new)
     new = re.sub(r'id="aiZoneN">\d+ 个<', 'id="aiZoneN">%d 个<' % n_dsh, new)
     new = re.sub(r'只看这 \d+ 个 →', '只看这 %d 个 →' % n_dsh, new)
+    if n_repos:
+        new = re.sub(r'\d+ 个中文介绍的开源项目', '%d 个中文介绍的开源项目' % n_repos, new)
+    if data_date:
+        new = re.sub(r'数据截至 \d{4}-\d{2}-\d{2}', '数据截至 %s' % data_date, new)
     if new != html:
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(new)
         print('已同步首页文案：技能库 %d 条 / DSH 专区 %d 个' % (n_ai, n_dsh))
 
+
+
+def _data_date() -> str:
+    """repos.json 的抓取日期（UTC），小工具首页「数据截至」用它。"""
+    try:
+        d = json.loads(read(os.path.join(ROOT, 'repos.json')))
+        return str(d.get('updated', ''))[:10]
+    except Exception:
+        return ''
 
 
 def app_dir(app: str) -> str:
@@ -303,14 +318,15 @@ def main() -> int:
         print("与现有 tool-data.js 一致" if old == text else "与现有 tool-data.js 不同（去掉 --check 可重建）")
         return 0
 
-    # 两个小工具共用同一份数据：都写入
-    for app, meta in APPS.items():
-        target_dir = os.path.join(ROOT, meta["dir"])
-        if not os.path.isdir(target_dir):
-            continue
-        with open(os.path.join(target_dir, "tool-data.js"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-    print(f"已写入 {args.app}/tool-data.js（{os.path.getsize(tool_data)} 字节）")
+    # 两个小工具共用同一份数据：都写入（pro 的数据由 build_pro.py 单独生成）
+    if args.app != 'pro':
+        for app, meta in APPS.items():
+            target_dir = os.path.join(ROOT, meta["dir"])
+            if not os.path.isdir(target_dir):
+                continue
+            with open(os.path.join(target_dir, "tool-data.js"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+        print(f"已写入 {args.app}/tool-data.js（{os.path.getsize(tool_data)} 字节）")
 
     if args.app == 'finder':
         ai_text, ai_count, ai_dsh = render_ai()
@@ -318,7 +334,7 @@ def main() -> int:
             f.write(ai_text)
         print('已写入 ai-data.js（%d 条技能，其中 DSH %d；ai.json 共 %d 条）'
               % (ai_count, ai_dsh, len(json.loads(read(os.path.join(ROOT, 'ai.json')))['items'])))
-        sync_finder_counts(ai_count, ai_dsh)
+        sync_finder_counts(ai_count, ai_dsh, len(rows), _data_date())
 
     version = args.version or bump(latest_version(APPS[args.app]['prefix']))
     zip_path = os.path.join(ROOT, f"{APPS[args.app]['prefix']}-v{version}.zip")

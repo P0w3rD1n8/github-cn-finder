@@ -36,6 +36,11 @@ _archive/
 # 目录级排除 = 以后往里丢什么都不会被 git 收进来。靠极空间在两台间同步。
 /content/
 
+# 发现器 Pro（付费产品）：源码与安装包都不入库
+# 站点根目录 = GitHub Pages 发布目录，入库就等于公开付费包
+/minitool-finder-pro/
+/GitHub中文发现器Pro-*.zip
+
 # MemSearch 记忆库（本机/个人数据）
 .memsearch/
 
