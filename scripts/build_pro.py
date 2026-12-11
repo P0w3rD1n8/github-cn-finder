@@ -53,6 +53,16 @@ def main():
     js = read(os.path.join(ROOT, 'data.js'))
     meta = json.loads(read(os.path.join(ROOT, 'repos.json')))['repos']
 
+    # 新手任务数量（.tmp-pw/contrib.json，由 .tmp-pw/scan_contrib.py 扫 GitHub search API 得到）
+    gfi = {}
+    gfi_path = os.path.join(ROOT, '.tmp-pw', 'contrib.json')
+    if os.path.exists(gfi_path):
+        try:
+            gfi = {k: v for k, v in json.loads(read(gfi_path)).items()
+                   if isinstance(v, int)}
+        except Exception:
+            gfi = {}
+
     repos = []
     for m in re.finditer(r'\{n:"([^"]+)",d:"((?:[^"\\]|\\.)*)",s:(\d+),l:"([^"]*)",c:"([^"]+)"\}',
                          block(js, 'REPOS')):
@@ -88,7 +98,7 @@ def main():
             r['n'], name_zh, r['d'], stars, r['l'] or m.get('lg', ''), r['c'],
             m.get('pa', ''), growth, d7, m.get('fk', 0), m.get('iu', 0),
             1 if m.get('ar') else 0, usage.get(r['n'], []), detail.get(r['n'], ''),
-            full, ini,
+            full, ini, gfi.get(r['n']),
         ])
 
     rows.sort(key=lambda x: -x[3])
@@ -97,7 +107,7 @@ def main():
     lines = [
         '/* 离线数据集：GitHub 中文发现器 Pro · 数据截至 ' +
         max((r[6] for r in rows if r[6]), default=''),
-        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母]',
+        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母, 新手任务数]',
         ' * 由 scripts/build_pro.py 生成，不要手改。 */',
         'var PRO_DATA = [',
     ]
@@ -115,6 +125,9 @@ def main():
     n24 = sum(1 for r in rows if r[7] is not None)
     print('pro-data.js: %d 条（7日涨幅可算 %d，24期涨幅可算 %d，无历史 %d）'
           % (len(rows), n7, n24, no_hist))
+    n_gfi = sum(1 for r in rows if isinstance(r[16], int) and r[16] > 0)
+    n_scan = sum(1 for r in rows if isinstance(r[16], int))
+    print('新手任务: 已扫 %d 条，其中有 good first issue 的 %d 条' % (n_scan, n_gfi))
     print('体积: %.1f KB' % (os.path.getsize(os.path.join(OUT, 'pro-data.js')) / 1024))
 
 
