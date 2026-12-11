@@ -26,6 +26,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'minitool-finder-pro')
 COST = os.path.join(ROOT, 'content', '发现器Pro-成本校准.json')
+# Pro 专属补充项目（站点与免费版不收录，不入库）：完整字段由人工写，这里只合并
+EXTRA = os.path.join(ROOT, 'content', '发现器Pro-补充项目.json')
 
 # 没人工校准时的推断规则：内容型仓库=点点就用；py 项目=敲命令；有安装包=装软件
 APP_WORDS = ('安装包', '桌面客户端', '桌面端', '桌面版', '一键安装', '图形界面', '下载安装', '客户端版')
@@ -135,6 +137,27 @@ def main():
             1 if m.get('ar') else 0, usage.get(r['n'], []), detail.get(r['n'], ''),
             full, ini_py, gfi.get(r['n']), easy, ctime, needs, curated,
         ])
+
+    # Pro 专属补充项目：不在 data.js / repos.json 里，人工写好整行字段，只补进 Pro 数据
+    extra_added = 0
+    if os.path.exists(EXTRA):
+        have = {r[0] for r in rows}
+        for e in json.loads(read(EXTRA)):
+            repo = e.get('repo')
+            if not repo or repo in have:
+                continue
+            name_zh = e.get('zh', '')
+            full, ini_py = e.get('py') or py_of(name_zh)
+            rows.append([
+                repo, name_zh, e.get('desc', ''), int(e.get('stars', 0)),
+                e.get('lang', ''), e.get('cat', '开发者工具'), e.get('pushed', ''),
+                e.get('g24', None), e.get('d7', None), int(e.get('forks', 0)),
+                int(e.get('issues', 0)), 1 if e.get('archived') else 0,
+                e.get('usage', []), e.get('detail', ''), full, ini_py,
+                int(e.get('gfi', 0)), e.get('easy', '敲命令'), e.get('cost', '半小时'),
+                e.get('needs', []), int(e.get('curated', 1)),
+            ])
+            extra_added += 1
 
     rows.sort(key=lambda x: -x[3])
 
