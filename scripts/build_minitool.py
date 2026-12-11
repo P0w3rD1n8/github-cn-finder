@@ -32,7 +32,8 @@ APPS = {
     'checker': {'dir': 'minitool', 'prefix': '开源项目速查', 'files': FILES},
     'finder': {'dir': 'minitool-finder', 'prefix': 'GitHub中文发现器', 'files': AI_FILES},
     'pro': {'dir': 'minitool-finder-pro', 'prefix': 'GitHub中文发现器Pro',
-            'files': ['index.html', 'app.css', 'app.js', 'pro-data.js', 'ai-data.js']},
+            'files': ['index.html', 'app.css', 'app.js', 'pro-data.js', 'routes-data.js',
+                      'gfi-data.js', 'ai-data.js']},
 }
 
 # ---- 小工具专用口径（网站不受影响）----
