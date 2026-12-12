@@ -179,6 +179,27 @@ def main():
     if os.path.exists(src_ai):
         shutil.copyfile(src_ai, os.path.join(OUT, 'ai-data.js'))
 
+    # 从麻烦出发：10 套最小方案（人工写，仓库名必须真实存在）
+    SOLS = os.path.join(ROOT, 'content', '发现器Pro-方案.json')
+    names = set(r[0] for r in rows) | set(r[0].lower() for r in rows)
+    if os.path.exists(SOLS):
+        with open(SOLS, encoding='utf-8') as f:
+            sols = json.load(f)['solutions']
+        missing = []
+        for s in sols:
+            for nm in [s['main'][0]] + [p[0] for p in s['partners']]:
+                if nm.lower() not in names:
+                    missing.append(nm)
+        if missing:
+            raise SystemExit('方案里的仓库不在库里: %s' % ', '.join(missing))
+        with open(os.path.join(OUT, 'solutions-data.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('/* 从麻烦出发的 10 套最小方案，由 scripts/build_pro.py 生成，人工写于 '
+                    'content/发现器Pro-方案.json */\n')
+            f.write('window.SOLS = ')
+            f.write(json.dumps(sols, ensure_ascii=False, indent=1))
+            f.write(';\n')
+        print('solutions-data.js: %d 套方案' % len(sols))
+
     n7 = sum(1 for r in rows if r[8] is not None)
     n24 = sum(1 for r in rows if r[7] is not None)
     print('pro-data.js: %d 条（7日涨幅可算 %d，24期涨幅可算 %d，无历史 %d）'
