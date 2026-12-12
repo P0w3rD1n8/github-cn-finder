@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'minitool-finder-pro')
@@ -187,6 +188,50 @@ def main():
         f.write(ai_text)
     print('ai-data.js: %d 条（免费口径 %d + Pro 补充 %d）' % (
         ai_n, ai_n - len(extra_skills), len(extra_skills)))
+
+    # 近 7 天 star 涨得最快：ai.json 每天自动提交，快照由 .tmp-pro/seed_ai_weekly.py 从 git 历史生成
+    SNAP = os.path.join(ROOT, 'content', '发现器Pro-AI技能快照.json')
+    if os.path.exists(SNAP):
+        with open(SNAP, encoding='utf-8') as f:
+            snap = json.load(f)
+        dates = snap.get('dates') or []
+        zh = {}
+        with open(os.path.join(ROOT, 'ai.json'), encoding='utf-8') as f:
+            for it in json.load(f).get('items', []):
+                zh[it['n']] = it.get('zh') or it['n']
+        for e in extra_skills:
+            zh[e['n']] = e.get('zh') or e['n']
+        gains = []
+        span = ''
+        if len(dates) >= 2:
+            latest_day = dates[-1]
+            latest = snap['stars'][latest_day]
+            # 优先取整 7 天前的那一期；没有就退到 ≥6 天内最近一期，再不行用最早一期
+            want = (date.fromisoformat(latest_day) - timedelta(days=7)).isoformat()
+            base_day = want if want in snap['stars'] else None
+            if base_day is None:
+                for d in reversed(dates[:-1]):
+                    if (date.fromisoformat(latest_day) - date.fromisoformat(d)).days >= 6:
+                        base_day = d
+                        break
+            base_day = base_day or dates[0]
+            span = '%s → %s' % (base_day[5:], latest_day[5:])
+            base = snap['stars'][base_day]
+            for repo, cur in latest.items():
+                if repo not in base or repo not in zh:
+                    continue
+                gains.append([repo, zh[repo], int(cur), int(cur) - int(base[repo])])
+            gains.sort(key=lambda x: -x[3])
+            gains = [g for g in gains if g[3] > 0][:10]
+        head = ('/* AI 技能近 7 天 star 涨幅 · %s · %d 条\n'
+                ' * 来源：ai.json 每日自动提交里的 s 字段，由 content/发现器Pro-AI技能快照.json 相减\n'
+                ' * 字段: rows = [仓库, 中文名, 当前 star, 7 天增量] */\n' % (
+                    span or '-', len(gains)))
+        body = json.dumps({'span': span, 'rows': gains}, ensure_ascii=False,
+                          separators=(',', ':'))
+        with open(os.path.join(OUT, 'ai-gain.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(head + 'window.AI_GAIN = ' + body + ';\n')
+        print('ai-gain.js: %d 条（%s）' % (len(gains), span or '-'))
 
     # 从麻烦出发：10 套最小方案（人工写，仓库名必须真实存在）
     SOLS = os.path.join(ROOT, 'content', '发现器Pro-方案.json')

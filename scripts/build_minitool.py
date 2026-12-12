@@ -33,7 +33,7 @@ APPS = {
     'finder': {'dir': 'minitool-finder', 'prefix': 'GitHub中文发现器', 'files': AI_FILES},
     'pro': {'dir': 'minitool-finder-pro', 'prefix': 'GitHub中文发现器Pro',
             'files': ['index.html', 'app.css', 'app.js', 'pro-data.js',
-                      'ai-data.js', 'alt-data.js', 'solutions-data.js',
+                      'ai-data.js', 'ai-gain.js', 'alt-data.js', 'solutions-data.js',
                       'rank-archive.js']},
 }
 
