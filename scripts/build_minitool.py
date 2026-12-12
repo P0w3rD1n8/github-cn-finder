@@ -168,7 +168,7 @@ def render_ai(extra=None) -> tuple[str, int]:
     out = [
         '/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · %d 条 · 整理日期 %s' % (len(rows), d.get('updated', '')),
         ' * 字段: [仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 是否作者在用, 来源, 最近推送]',
-        (' * 由 scripts/build_pro.py 从 ai.json + 技能补充 生成（小工具口径，Pro 166 条），不要手改。 */' if extra else
+        (' * 由 scripts/build_pro.py 从 ai.json + 技能补充 生成（小工具口径，Pro 177 条），不要手改。 */' if extra else
          ' * 由 scripts/build_minitool.py 从 ai.json 生成（小工具口径：TOOL_DROP / TOOL_REWRITE），不要手改。 */'),
         'var AI_PLATS = ' + json.dumps(plats, ensure_ascii=False) + ';',
         'var AI_USES = ' + json.dumps(uses, ensure_ascii=False) + ';',
