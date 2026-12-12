@@ -136,6 +136,7 @@ def main():
             m.get('pa', ''), growth, d7, m.get('fk', 0), m.get('iu', 0),
             1 if m.get('ar') else 0, usage.get(r['n'], []), detail.get(r['n'], ''),
             full, ini_py, gfi.get(r['n']), easy, ctime, needs, curated,
+            [int(x) for x in hist],
         ])
 
     # Pro 专属补充项目：不在 data.js / repos.json 里，人工写好整行字段，只补进 Pro 数据
@@ -155,7 +156,7 @@ def main():
                 int(e.get('issues', 0)), 1 if e.get('archived') else 0,
                 e.get('usage', []), e.get('detail', ''), full, ini_py,
                 int(e.get('gfi', 0)), e.get('easy', '敲命令'), e.get('cost', '半小时'),
-                e.get('needs', []), int(e.get('curated', 1)),
+                e.get('needs', []), int(e.get('curated', 1)), [],
             ])
             extra_added += 1
 
@@ -165,7 +166,7 @@ def main():
     lines = [
         '/* 离线数据集：GitHub 中文发现器 Pro · 数据截至 ' +
         max((r[6] for r in rows if r[6]), default=''),
-        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母, 新手任务数, 上手方式, 上手耗时, 硬性要求, 成本是否人工校准]',
+        ' * 字段: [仓库名, 中文名, 中文说明, star, 语言, 分类, 最近推送日, 24期涨幅%, 7日涨幅, fork, 未解决issue, 是否归档, 用途标签, 四段详情, 全拼, 首字母, 新手任务数, 上手方式, 上手耗时, 硬性要求, 成本是否人工校准, 24天星数序列]',
         ' * 由 scripts/build_pro.py 生成，不要手改。 */',
         'var PRO_DATA = [',
     ]
@@ -199,6 +200,35 @@ def main():
             f.write(json.dumps(sols, ensure_ascii=False, indent=1))
             f.write(';\n')
         print('solutions-data.js: %d 套方案' % len(sols))
+
+    # 涨星榜历史档案：拿 weekly.json 的每周快照前后相减，留最近 6 周，供榜单页回看
+    WK = os.path.join(ROOT, 'weekly.json')
+    if os.path.exists(WK):
+        with open(WK, encoding='utf-8') as f:
+            snaps = json.load(f).get('snapshots') or []
+        zh_of = {r[0]: (r[1] or r[0]) for r in rows}
+        weeks = []
+        for a, b in list(zip(snaps, snaps[1:]))[-6:]:
+            sa, sb = a.get('stars') or {}, b.get('stars') or {}
+            wk_rows = []
+            for k, v in sb.items():
+                if k not in sa or k not in zh_of:
+                    continue  # 快照里新出现的仓库没有基数，算差值会虚高
+                d = v - sa[k]
+                if d > 0:
+                    wk_rows.append([k, zh_of[k], int(d), int(v)])
+            wk_rows.sort(key=lambda x: -x[2])
+            weeks.append({'from': a.get('date', ''), 'to': b.get('date', ''),
+                          'rows': wk_rows[:10]})
+        weeks.reverse()  # 新的在前
+        with open(os.path.join(OUT, 'rank-archive.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('/* 涨星榜历史档案：每个自然周相邻快照的 star 增量 Top 10，\n'
+                    ' * 字段: [仓库, 中文名, 增量, 总star]。由 scripts/build_pro.py 生成，不要手改。 */\n')
+            f.write('window.RANK_ARCHIVE = ')
+            f.write(json.dumps(weeks, ensure_ascii=False, separators=(',', ':')))
+            f.write(';\n')
+        print('rank-archive.js: %d 周（最近 %s → %s）'
+              % (len(weeks), weeks[0]['from'] if weeks else '', weeks[0]['to'] if weeks else ''))
 
     n7 = sum(1 for r in rows if r[8] is not None)
     n24 = sum(1 for r in rows if r[7] is not None)
