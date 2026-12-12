@@ -176,9 +176,17 @@ def main():
     with open(os.path.join(OUT, 'pro-data.js'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
 
-    src_ai = os.path.join(ROOT, 'minitool-finder', 'ai-data.js')
-    if os.path.exists(src_ai):
-        shutil.copyfile(src_ai, os.path.join(OUT, 'ai-data.js'))
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import build_minitool
+    SKILLS = os.path.join(ROOT, 'content', '发现器Pro-技能补充.json')
+    extra_skills = []
+    if os.path.exists(SKILLS):
+        extra_skills = json.load(open(SKILLS, encoding='utf-8'))
+    ai_text, ai_n, _ = build_minitool.render_ai(extra=extra_skills)
+    with open(os.path.join(OUT, 'ai-data.js'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(ai_text)
+    print('ai-data.js: %d 条（免费口径 %d + Pro 补充 %d）' % (
+        ai_n, ai_n - len(extra_skills), len(extra_skills)))
 
     # 从麻烦出发：10 套最小方案（人工写，仓库名必须真实存在）
     SOLS = os.path.join(ROOT, 'content', '发现器Pro-方案.json')

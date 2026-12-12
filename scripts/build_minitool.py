@@ -134,8 +134,11 @@ TOOL_REWRITE = {
 }
 
 
-def render_ai() -> tuple[str, int]:
-    """ai.json -> 发现器小工具的 ai-data.js（离线技能库）。返回 (文本, 实际条数)。"""
+def render_ai(extra=None) -> tuple[str, int]:
+    """ai.json -> 发现器小工具的 ai-data.js（离线技能库）。返回 (文本, 实际条数)。
+
+    extra: 付费 Pro 版补充的条目（与 ai.json item 同结构），追加在最后一起排序。
+    """
     d = json.loads(read(os.path.join(ROOT, 'ai.json')))
     plats = {x['id']: x['zh'] for x in d['plats']}
     uses = {x['id']: x['zh'] for x in d['uses']}
@@ -153,13 +156,20 @@ def render_ai() -> tuple[str, int]:
             it['u'], it.get('h', ''), it.get('x', ''), it.get('s', 0),
             1 if it.get('mine') else 0, it.get('src', ''), it.get('d', ''),
         ])
+    for it in (extra or []):
+        rows.append([
+            it['n'], it.get('zh', ''), it['w'], it.get('who', ''), it.get('p', []),
+            it['u'], it.get('h', ''), it.get('x', ''), it.get('s', 0),
+            1 if it.get('mine') else 0, it.get('src', ''), it.get('d', ''),
+        ])
     rows.sort(key=lambda r: -r[8])
     if dropped:
         print('小工具口径：按平台审核剔除 %d 条（%s）' % (dropped, '、'.join(TOOL_DROP)))
     out = [
         '/* 离线数据集：装给 AI 用的 skill / 插件 / MCP · %d 条 · 整理日期 %s' % (len(rows), d.get('updated', '')),
         ' * 字段: [仓库, 中文名, 干什么, 适合谁, 平台id数组, 用途id, 装法id, 注意, star, 是否作者在用, 来源, 最近推送]',
-        ' * 由 scripts/build_minitool.py 从 ai.json 生成（小工具口径：TOOL_DROP / TOOL_REWRITE），不要手改。 */',
+        (' * 由 scripts/build_pro.py 从 ai.json + 技能补充 生成（小工具口径，Pro 150 条），不要手改。 */' if extra else
+         ' * 由 scripts/build_minitool.py 从 ai.json 生成（小工具口径：TOOL_DROP / TOOL_REWRITE），不要手改。 */'),
         'var AI_PLATS = ' + json.dumps(plats, ensure_ascii=False) + ';',
         'var AI_USES = ' + json.dumps(uses, ensure_ascii=False) + ';',
         'var AI_HOWS = ' + json.dumps(d['hows'], ensure_ascii=False) + ';',
