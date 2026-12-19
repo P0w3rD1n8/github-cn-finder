@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>hello-agents 手写智能体教程 - GitHub 中文发现器</title>
+<meta name="description" content="Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL">
+<link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/p/datawhalechina-hello-agents.html">
+<link rel="icon" href="https://p0w3rd1n8.github.io/github-cn-finder/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "hello-agents 手写智能体教程", "description": "Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL", "url": "https://github.com/datawhalechina/hello-agents", "applicationCategory": "学编程", "inLanguage": "zh-CN"}</script>
+<meta property="og:site_name" content="GitHub 中文发现器">
+<meta property="og:type" content="article">
+<meta property="og:title" content="hello-agents 手写智能体教程（datawhalechina/hello-agents）- GitHub 中文发现器">
+<meta property="og:description" content="Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL">
+<meta property="og:image" content="https://p0w3rd1n8.github.io/github-cn-finder/og/datawhalechina-hello-agents.png">
+<meta name="theme-color" content="#131211">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.site-head .logo{font-weight:700;font-size:15px}
+.site-head .back{margin-left:auto;font-size:13px;color:var(--text2)}
+.container{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;line-height:1.4;margin-bottom:4px}
+h1 .en{color:var(--text2);font-size:14px;font-weight:400}
+.meta-row{color:var(--text2);font-size:13px;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-row .tag{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+.meta-row .star{color:var(--star)}
+.desc{font-size:15px;margin:0 0 18px}
+.detail{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13.5px;white-space:pre-wrap;margin-bottom:18px}
+.detail-tip{font-size:12px;color:var(--text2);margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--accent);color:#0d1117;font-weight:600;padding:10px 18px;border-radius:10px;font-size:14px}
+.btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+.foot-note{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:12px;margin-top:24px}
+footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
+.list-item{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border)}
+.list-item .nm{font-weight:600;font-size:14.5px}
+.list-item .ds{color:var(--text2);font-size:13px;flex:1}
+.list-item .st{color:var(--star);font-size:12px;white-space:nowrap}
+.related{margin:22px 0 4px;border-top:1px dashed var(--border);padding-top:16px}
+.related h2{font-size:16px;margin-bottom:8px}
+.related .list-item{padding:7px 0}
+.related-more{display:inline-block;margin-top:8px;font-size:13px}
+/* v1.33.3：搜索落地页的回站入口——从搜索引擎进来的人只看一页就走 */
+/* v1.38.3：项目数据块（服务端渲染，爬虫也能看到真实数字） */
+.stats{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.stats h2{font-size:15px;margin:0 0 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.stat-grid>div{text-align:center}
+.stat-grid b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.stat-grid span{font-size:11.5px;color:var(--text2)}
+.stats .note{font-size:11.5px;color:var(--text2);margin:12px 0 0;line-height:1.6}
+.site-promo{margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:10px}
+.site-promo .sp-title{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.site-promo .sp-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.site-promo .sp-links{display:flex;flex-wrap:wrap;gap:8px}
+.site-promo .sp-btn{font-size:13px;padding:7px 12px;border-radius:999px;text-decoration:none;
+  background:var(--accent);color:#fff;white-space:nowrap}
+.site-promo .sp-btn.ghost{background:#21262d;color:var(--text);border:1px solid var(--border)}
+.docs{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0}
+.docs h2{font-size:16px;margin-bottom:10px}
+.docs .blk{margin-bottom:12px}
+.docs .blk:last-of-type{margin-bottom:0}
+.docs .lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.docs p{font-size:13.5px}
+.docs ul,.docs ol{padding-left:20px;font-size:13.5px}
+.docs li{margin:3px 0}
+.docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
+.docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
+
+</style>
+<!-- 百度统计（v1.22）：全站访问统计；v1.38.3 起与首页一致——只在正式域名、非自动化浏览器上报 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  // 之前只给首页加了防护，项目页 / 清单页是全裸的：本地预览、自动化访问都会被记进报表
+  if(["p0w3rd1n8.github.io"].indexOf(location.hostname) === -1) return;
+  if(navigator.webdriver) return;
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?d5056cee7f456be4851294452cc1e765";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header class="site-head">
+  <span class="logo">GitHub 中文发现器</span>
+  <a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 回首页看全部项目</a>
+</header>
+<main class="container">
+  <h1>hello-agents 手写智能体教程 <span class="en">datawhalechina/hello-agents</span></h1>
+  <div class="meta-row"><span class="tag">学编程</span> · <span class="tag">Python</span> · <span class="star">★ 90,205 星标</span></div>
+  <p class="desc">Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL</p>
+  <section class="stats"><h2>项目数据</h2><div class="stat-grid"><div><b>90,205</b><span>星标</span></div><div><b>11,264</b><span>Fork</span></div><div><b>181</b><span>未解决 Issue</span></div><div><b>Python</b><span>语言</span></div><div><b>2026-12-16</b><span>最后提交</span></div><div><b>正常维护</b><span>状态</span></div></div><p class="note">数据来自 GitHub 官方 API，采集于 2026-12-19。未解决 Issue 多不代表项目不好，只说明作者手头积压了多少；星标数是热度参考，不是质量保证。</p></section>
+  <section class="detail"><b>应用场景</b>：会点 Python、会调用大模型，却一直没把智能体真正做出来，想系统学一遍的大学生、转行者或开发者。
+<b>主要功能</b>：Datawhale 免费开源的中文教程《从零开始构建智能体》，16 章正文加扩展：从 ReAct、Plan-and-Solve、Reflection 等范式，到 Coze、Dify、n8n 低代码，再到 AutoGen、AgentScope、LangGraph 等框架；手写 HelloAgents 并补记忆与 RAG、上下文工程、MCP/A2A/ANP、Agentic RL（SFT 到 GRPO）和评测；最后做旅行助手、DeepResearch、赛博小镇等项目。Python 为主，不是无代码教程。
+<b>适用平台</b>：在线网页阅读，不限系统；本地跑代码需 Python 与自己的模型 API Key。
+<b>怎么用起来</b>：打开 README 的在线阅读地址或国内镜像，从第 1 章按顺序学；想边读边跑就克隆仓库，按章节装依赖、配模型 API Key。开始前最好有 Python 基础并至少调用过一次大模型 API。</section>
+  <div class="links">
+    <a class="btn" href="https://github.com/datawhalechina/hello-agents" target="_blank" rel="noopener">去 GitHub 查看 ↗</a>
+    
+  </div>
+  
+  <div class="detail-tip">维护者 <a href="https://github.com/datawhalechina" target="_blank" rel="noopener">datawhalechina</a>：Datawhale，国内开源学习社区，出品过不少中文 AI 与编程教程。</div>
+  <section class="related"><h2>相关项目（学编程）</h2><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/codecrafters-io-build-your-own-x.html">手把手造轮子</a></span><span class="st">★ 556,507</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/public-apis-public-apis.html">Public APIs 接口大全</a></span><span class="st">★ 492,498</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/freeCodeCamp-freeCodeCamp.html">freeCodeCamp 编程学习</a></span><span class="st">★ 458,007</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/EbookFoundation-free-programming-books.html">免费编程书大全</a></span><span class="st">★ 400,233</span></div><div class="list-item"><span class="nm"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/donnemartin-system-design-primer.html">系统设计指南</a></span><span class="st">★ 375,744</span></div><a class="related-more" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 →</a></section>
+  <section class="site-promo"><div class="sp-title">这一页来自「GitHub 中文发现器」</div><div class="sp-desc">收录了 205 个开源项目，每个都有这种中文四段说明（应用场景 / 主要功能 / 适用平台 / 怎么用起来），按分类和人群筛，不用懂英文。</div><div class="sp-links"><a class="sp-btn" href="https://p0w3rd1n8.github.io/github-cn-finder/?cat=%E5%AD%A6%E7%BC%96%E7%A8%8B">看「学编程」分类的更多项目 →</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页逛逛</a><a class="sp-btn ghost" href="https://p0w3rd1n8.github.io/github-cn-finder/list.html">查看全部 205 个 →</a></div></section>
+  <div class="foot-note">说明：中文介绍与星标数据由「GitHub 中文发现器」人工整理与自动采集，仅供学习参考；安装/使用请以项目官方文档为准。</div>
+</main>
+<footer>© GitHub 中文发现器 · <a href="https://p0w3rd1n8.github.io/github-cn-finder/">返回全部精选</a></footer>
+<script>(function(){var k="datawhalechina/hello-agents";var s=document.querySelector(".star");if(!s)return;fetch("https://p0w3rd1n8.github.io/github-cn-finder/repos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.repos||!d.repos[k])return;var e=d.repos[k];if(typeof e.s!=="number")return;s.textContent="★ "+e.s.toLocaleString("en-US")+" 星标";var dt=new Date(d.updated);if(isNaN(dt))return;var t=dt.toLocaleString("zh-CN",{hour12:false});s.title="数据截至 "+t;var u=document.createElement("span");u.style.cssText="font-size:11px;color:#8b949e;font-weight:400";u.textContent=" · 数据截至 "+t;s.appendChild(u);}).catch(function(){});})();</script>
+</body>
+</html>
