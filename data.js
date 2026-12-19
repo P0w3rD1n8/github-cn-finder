@@ -198,6 +198,18 @@ const USAGE = {
   "firecrawl/anydoc":["程序员","自媒体创作者","普通用户"],
   "RoutineMiku/apkstart":["普通用户","游戏玩家"],
   "krisgfx9/Wireless-Device-Battery-Monitor":["普通用户","游戏玩家"],
+  "NousResearch/hermes-agent":["普通用户", "程序员"],
+  "DietrichGebert/ponytail":["程序员"],
+  "stablyai/orca":["程序员"],
+  "f/prompts.chat":["普通用户", "自媒体创作者", "程序员"],
+  "langgenius/dify":["程序员", "普通用户", "自托管/运维"],
+  "harry0703/MoneyPrinterTurbo":["自媒体创作者", "视频剪辑", "普通用户"],
+  "datawhalechina/hello-agents":["学编程", "程序员"],
+  "1Panel-dev/1Panel":["自托管/运维", "程序员"],
+  "iOfficeAI/OfficeCLI":["程序员", "普通用户"],
+  "DuarteSantos8/openGym":["普通用户", "自托管/运维"],
+  "Droid-Deck/DroidDeck":["游戏玩家"],
+  "zheznanohana/nekodrop":["普通用户"],
 };
 
 const REPOS = [
@@ -415,6 +427,18 @@ const REPOS = [
 {n:"firecrawl/anydoc",d:"把 Word、PPT、Excel、PDF 统统转成干净的 Markdown",s:23932,l:"Rust",c:"办公与效率"},
 {n:"RoutineMiku/apkstart",d:"Windows 上双击 APK 就能装安卓应用，每个应用独立窗口",s:11857,l:"JavaScript",c:"手机 App"},
 {n:"krisgfx9/Wireless-Device-Battery-Monitor",d:"在任务栏看无线鼠标、耳机、手柄还剩多少电",s:6872,l:"C++",c:"文件与系统"},
+{n:"NousResearch/hermes-agent",d:"会从每次干活里沉淀技能、记住你的偏好，还能在终端和聊天软件里使唤的自我进化 AI 助手",s:274349,l:"Python",c:"AI 对话与写作"},
+{n:"DietrichGebert/ponytail",d:"给 AI 编程助手立规矩：先判断能不能不写，最后才写最少且可验证的代码",s:216174,l:"JavaScript",c:"开发者工具"},
+{n:"stablyai/orca",d:"把多个编程智能体放进独立工作区和终端，能远程盯着，还能从 Slack、GitHub 派修 bug 任务",s:195048,l:"TypeScript",c:"开发者工具"},
+{n:"f/prompts.chat",d:"原来 Awesome ChatGPT Prompts 的开源提示词库，能直接复制模板，也能自建带搜索的站点",s:180339,l:"MDX",c:"AI 对话与写作"},
+{n:"langgenius/dify",d:"拖拽搭 AI 工作流和智能体的开源平台：文档变知识库、智能体接 MCP，一键发布成网页或 API",s:163318,l:"Python",c:"AI 模型与框架"},
+{n:"harry0703/MoneyPrinterTurbo",d:"输入一个主题就能自动写稿、配音、配画面、加字幕，批量生成爆款短视频",s:149735,l:"Python",c:"影音与直播"},
+{n:"datawhalechina/hello-agents",d:"Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL",s:90205,l:"Python",c:"学编程"},
+{n:"1Panel-dev/1Panel",d:"开源 Linux 服务器管理面板：浏览器里看监控、管文件数据库容器、一键装上百款应用并备份",s:37667,l:"Go",c:"后台服务"},
+{n:"iOfficeAI/OfficeCLI",d:"给 AI 智能体用的开源 Office 工具：无需装 Office，就能生成、修改并渲染 Word、Excel、PPT",s:34153,l:"C#",c:"办公与效率"},
+{n:"DuarteSantos8/openGym",d:"数据自己管、无订阅广告的自托管健身记录 App：5600+ 动作、训练计划和进展图表，手机电脑同步",s:27018,l:"JavaScript",c:"办公与效率"},
+{n:"Droid-Deck/DroidDeck",d:"把 SteamOS 式体验搬到安卓手机、平板和掌机：Steam 游戏模式、完整 Linux 桌面及多平台游戏串流",s:25207,l:"Kotlin",c:"游戏娱乐"},
+{n:"zheznanohana/nekodrop",d:"让 Windows 电脑用自带无线网卡原生收发 AirDrop：不用 Mac、不关热点，还能和 OPPO、小米、LocalSend 设备互传",s:4307,l:"Rust",c:"网络与下载"},
 ];
 /* 国内镜像直达表（2026-10-27 第三方核实报告提取）：owner/repo(小写) -> 镜像URL */
 /* GitCode：GitHub 官方合作镜像平台（gitcode.com/GitHub_Trending 或 gh_mirrors），114 个可用 */
@@ -617,6 +641,18 @@ const CN_DESC = {
 "firecrawl/anydoc":"把 Word、PPT、Excel、PDF 统统转成干净的 Markdown",
 "RoutineMiku/apkstart":"Windows 上双击 APK 就能装安卓应用，每个应用独立窗口",
 "krisgfx9/Wireless-Device-Battery-Monitor":"在任务栏看无线鼠标、耳机、手柄还剩多少电",
+"NousResearch/hermes-agent":"会从每次干活里沉淀技能、记住你的偏好，还能在终端和聊天软件里使唤的自我进化 AI 助手",
+"DietrichGebert/ponytail":"给 AI 编程助手立规矩：先判断能不能不写，最后才写最少且可验证的代码",
+"stablyai/orca":"把多个编程智能体放进独立工作区和终端，能远程盯着，还能从 Slack、GitHub 派修 bug 任务",
+"f/prompts.chat":"原来 Awesome ChatGPT Prompts 的开源提示词库，能直接复制模板，也能自建带搜索的站点",
+"langgenius/dify":"拖拽搭 AI 工作流和智能体的开源平台：文档变知识库、智能体接 MCP，一键发布成网页或 API",
+"harry0703/MoneyPrinterTurbo":"输入一个主题就能自动写稿、配音、配画面、加字幕，批量生成爆款短视频",
+"datawhalechina/hello-agents":"Datawhale 免费开源的中文智能体教程：从 ReAct 范式一路做到记忆、RAG、MCP 和 Agentic RL",
+"1Panel-dev/1Panel":"开源 Linux 服务器管理面板：浏览器里看监控、管文件数据库容器、一键装上百款应用并备份",
+"iOfficeAI/OfficeCLI":"给 AI 智能体用的开源 Office 工具：无需装 Office，就能生成、修改并渲染 Word、Excel、PPT",
+"DuarteSantos8/openGym":"数据自己管、无订阅广告的自托管健身记录 App：5600+ 动作、训练计划和进展图表，手机电脑同步",
+"Droid-Deck/DroidDeck":"把 SteamOS 式体验搬到安卓手机、平板和掌机：Steam 游戏模式、完整 Linux 桌面及多平台游戏串流",
+"zheznanohana/nekodrop":"让 Windows 电脑用自带无线网卡原生收发 AirDrop：不用 Mac、不关热点，还能和 OPPO、小米、LocalSend 设备互传",
 };
 
 const AUTHORS = {
@@ -741,7 +777,18 @@ const AUTHORS = {
 "jub0t":{t:"user",b:"Jareer A.，个人开发者，开发 Concat 视频剪辑器，主打本机运行、不依赖订阅。"},
 "maotoumao":{t:"user",b:"猫头猫，国内个人开发者，MusicFree 音乐播放器的作者，主打插件化、无广告。"},
 "GhostenEditor":{t:"user",b:"Ghosten Editor，个人开发者，开发 Ghosten Player 网盘视频播放器。"},
-
+"NousResearch":{t:"org",b:"Nous Research，Hermes 系列开源模型团队，Hermes Agent 是其开源的智能体项目。"},
+"DietrichGebert":{t:"user",b:"Dietrich Gebert，个人开发者，Ponytail 的作者，专注给编程智能体做省代码、少重复的提示词技能。"},
+"stablyai":{t:"org",b:"Stably AI，orca.dev 背后的团队。"},
+"f":{t:"user",b:"Fatih Kadir Akın（f），土耳其开源开发者，Awesome ChatGPT Prompts 与 prompts.chat 的发起人。"},
+"langgenius":{t:"org",b:"LangGenius 团队，Dify 开源项目的维护方。"},
+"harry0703":{t:"user",b:"harry0703（Harry），国内个人开发者，MoneyPrinterTurbo 的作者。"},
+"datawhalechina":{t:"org",b:"Datawhale，国内开源学习社区，出品过不少中文 AI 与编程教程。"},
+"1Panel-dev":{t:"org",b:"1Panel 开源项目团队，面板代码采用 GPLv3。"},
+"iOfficeAI":{t:"org",b:"iOfficeAI 团队，OfficeCLI 开源项目的维护方。"},
+"DuarteSantos8":{t:"user",b:"Duarte Santos，个人开发者，openGym 开源健身记录应用的作者。"},
+"Droid-Deck":{t:"org",b:"DroidDeck 开源项目团队，旨在把 SteamOS 式游戏体验带到 Android 设备。"},
+"zheznanohana":{t:"user",b:"zheznanohana（ZHE ZHU），个人开发者，nekodrop 的作者，主要做跨平台近场传输工具。"},
 };
 
 const REPO_ZH = {
@@ -864,10 +911,22 @@ const REPO_ZH = {
   "firecrawl/anydoc":"anydoc 文档转 Markdown",
   "RoutineMiku/apkstart":"ApkStart 安卓运行器",
   "krisgfx9/Wireless-Device-Battery-Monitor":"BatteryHub 外设电量",
+  "NousResearch/hermes-agent":"Hermes Agent 自进化助手",
+  "DietrichGebert/ponytail":"Ponytail 最小实现编码技能",
+  "stablyai/orca":"Orca 多智能体编程工作台",
+  "f/prompts.chat":"prompts.chat 提示词库",
+  "langgenius/dify":"Dify 可视化 AI 应用平台",
+  "harry0703/MoneyPrinterTurbo":"MoneyPrinterTurbo 一键成片",
+  "datawhalechina/hello-agents":"hello-agents 手写智能体教程",
+  "1Panel-dev/1Panel":"1Panel Linux 服务器面板",
+  "iOfficeAI/OfficeCLI":"OfficeCLI 文档自动化",
+  "DuarteSantos8/openGym":"openGym 自托管健身记录",
+  "Droid-Deck/DroidDeck":"DroidDeck 安卓 Steam 环境",
+  "zheznanohana/nekodrop":"nekodrop Windows AirDrop",
 };
 
 /* 实测组织名单：精选库作者里已知的组织（GitHub API 逐位实测），弥补正则猜测不可靠 */
-const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI".split(","));
+const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI,NousResearch,stablyai,langgenius,datawhalechina,1Panel-dev,iOfficeAI,Droid-Deck".split(","));
 
 const DETAIL = {
   "cline/cline":"应用场景：想让 AI 直接动你项目里的文件，而不是丢一段代码让你自己粘。\n主要功能：VS Code 插件；读文件、改文件、跑终端命令、看浏览器；每一步操作都要你点确认；可接多家模型。\n适用平台：VS Code（Windows / macOS / Linux）。\n怎么用起来：装 VS Code 扩展 → 填一个模型 API Key → 打开项目，用中文说清楚要做什么。",
@@ -1064,6 +1123,18 @@ const DETAIL = {
   "firecrawl/anydoc":"应用场景：要把一堆旧文档喂给 AI 或者搬进笔记，手动复制粘贴格式全乱。主要功能：Word、PowerPoint、Excel、OpenDocument、RTF、EPUB、CSV、PDF 统一转 Markdown；保留标题锚点、表格、脚注、代码块；Rust 写的库，带命令行、Node.js 和 Python 绑定，还能当 Agent Skill 让 AI 自己调。适用平台：Windows / macOS / Linux（命令行与库，跨平台）。怎么用起来：装 CLI 或对应语言的包 → 一条命令把文件转成 .md；用 AI 客户端时，让它直接调用。",
   "RoutineMiku/apkstart":"应用场景：想在电脑上用某个只有安卓版的 App，又不想装一整台模拟器、顺手带回一堆广告。主要功能：双击 APK 自动解析安装并生成桌面图标，点开就是独立窗口；自带 QEMU 运行时，不接管也不依赖 MuMu、雷电、蓝叠、WSA；装完先做本机体检，CPU 虚拟化、显卡、内存能自动配的直接配好。适用平台：Windows 10 / 11（需要开启「虚拟机监控程序平台」）。怎么用起来：装好后双击任意 APK → 首次可能提示开启 HypervisorPlatform，按提示重启一次 → 之后双击即用。",
   "krisgfx9/Wireless-Device-Battery-Monitor":"应用场景：无线鼠标突然没电、手柄玩到一半断连，想提前知道电量还剩多少。主要功能：任务栏和托盘直接显示电量；支持罗技、雷蛇、赛睿、海盗船、HyperX、Glorious、PS4 / PS5 手柄、Xbox 手柄和蓝牙设备；不用装厂商驱动；界面跟随系统语言，有简体中文。适用平台：Windows 10 / 11。怎么用起来：下 BatteryHub-Setup 安装包 → 默认按用户安装，不要管理员权限 → 打开后把设备连上就能看到电量。",
+"NousResearch/hermes-agent":"应用场景：想要一个能记住你的偏好、从做事里总结并改进技能的 AI 助手，终端和聊天软件里都能用。\n主要功能：学习闭环把经验沉淀为新技能并优化已有技能；跨会话记忆、历史全文搜索；可切换多家模型或自建模型；带补全的终端界面；同一网关接 Telegram、Discord、Slack、WhatsApp、Signal；支持定时任务和并行子代理。\n适用平台：Linux、macOS、WSL2、Windows 原生 PowerShell，另有 Android Termux 指引；主要跑在终端和聊天软件里。\n怎么用起来：README 给出一行安装脚本（Linux/macOS/WSL2 用 install.sh，Windows 用 install.ps1），装完重开终端运行 hermes，按提示选模型、填 Key；接聊天软件和定时任务属进阶配置。",
+"DietrichGebert/ponytail":"应用场景：嫌 AI 编程助手爱过度设计、重复造轮子，想让它动手前先问能不能不写，又不牺牲测试和安全。\n主要功能：给编程助手立规矩的提示词技能：先读代码流，判断是否真有必要、仓库有无现成、能否用标准库或已有依赖，最后才写最小实现，且不省错误处理、安全和验证。支持 /ponytail 的 lite/full/ultra/off 强度、审查，以及独立 worktree 里测完再开 PR。作者自测比不用技能少写 53% 代码、省 45% token，属作者基准。\n适用平台：Claude Code、Codex 有插件入口，其他助手读 AGENTS.md 或 SKILL.md；不限系统，兼容 20 多种编程助手。\n怎么用起来：在 Claude Code 加 DietrichGebert/ponytail 市场后装插件并用 /ponytail；Codex 添加市场后按提示信任钩子；其他助手直接给仓库里的 AGENTS.md 或 skills/ponytail/SKILL.md；做到 PR 用 /ponytail-task-to-pr。",
+"stablyai/orca":"应用场景：同时开多个命令行编程智能体，要在一堆终端间切换、怕它们改到同一份文件，想各自独立工作区还能手机盯。\n主要功能：开源桌面工作台，把 Claude Code、Codex 等终端智能体放进统一界面，聊天与原生终端可切并保留上下文；协调智能体拆完任务，worker 在各自 git worktree 并行；支持远程服务器或云 VM 托管、逐行 diff 批注、草拟 commit/PR、内置浏览器查页面。Orca Bots 可从 Slack、Linear、GitHub 接 bug，用自备智能体做到带测试的 PR；另有手机端、插件和 CLI。\n适用平台：桌面 macOS、Windows、Linux，手机 iOS、Android；需自备 Claude Code、Codex、DeepSeek Harness 等 CLI 智能体及订阅或 API。\n怎么用起来：从 orca.dev/download 安装桌面端，配置编程智能体后新建任务或打开仓库；侧栏可并行分栏，手机扫码配对后远程看进度。它是调度工作台，不附送模型或订阅。",
+"f/prompts.chat":"应用场景：不会给 ChatGPT、Claude、Gemini 写提示词，想直接找模板照抄；或团队想自建带搜索的提示词库。\n主要功能：前身 Awesome ChatGPT Prompts，自称最大开源提示词库，覆盖写作、编程、绘画、营销等；网页直接浏览复制，仓库公开 PROMPTS.md、prompts.csv 和 Hugging Face 数据集。另有 Bot 机器人、互动书与 Claude Code 等可用的 MCP 检索；Next.js 自部署版带安装向导、搜索、主题和 GitHub/Google 登录，数据库推荐 PostgreSQL 或 Neon。\n适用平台：托管版浏览器打开即用，不限系统；自部署推荐 Vercel 或 Docker。\n怎么用起来：只找模板打开 prompts.chat/prompts 搜索复制，无需安装；自建库运行 npx prompts.chat new my-prompt-library 按向导走；想在编程工具里检索可接远程 MCP 或本地 npx 命令。",
+"langgenius/dify":"应用场景：想把文档变成能问答的知识库、把大模型接进现有系统，或搭一个内部 AI 助手，却不想从零写前后端。\n主要功能：开源 LLM 应用平台：拖拽编排工作流，支持定时/Webhook 和人工审核；Agent 可配技能、接 MCP 与自有 API、沙箱运行；知识库导入网页文档、切分索引、测试召回；Chatflow 保留多轮上下文；可切模型、对比提示词、看日志用量，一键发布为网页、嵌入或 API，有插件市场。\n适用平台：Dify Cloud 免部署，或 Docker Compose 自托管，全程浏览器。官方要求 Docker、Compose v2.35.0+、OpenSSL，至少 2 核 4 GiB。\n怎么用起来：省事直接注册云端新建应用；自托管起服务后按向导初始化管理员、接模型，再选聊天助手、工作流或知识库模板配置发布。云端与开源版功能配额不同，以官网为准。",
+"harry0703/MoneyPrinterTurbo":"应用场景：做口播或资讯短视频没时间剪辑，想输入一个主题就自动写稿、配音、配画面、加字幕，还能批量成片并发布到多个平台。\n主要功能：有 AI Agent、WebUI、API、CLI 四种用法。按主题写口播稿，可接多家大模型；语音支持免费免 Key 的 Edge TTS、多家云端和本地 TTS；画面可用本地图片视频、在线图库或第三方文生视频；字幕支持 TTS 时间戳或本地 Whisper，可配背景音乐；输出 9:16、16:9、1:1；支持批量、历史记录，配置后可自动发 TikTok、Instagram 和 YouTube Shorts。\n适用平台：Windows 10、macOS 11+、主流 Linux，有桌面版、Docker、Python 包/源码与 Colab。官方低档约 4 核 4GB，高配推荐 8 核 8GB+；用云端服务和在线素材时显卡要求不高，本地 Whisper/TTS 另算。\n怎么用起来：优先下桌面版，或按 README 用 docker compose up；首次启动生成 config.toml，到 WebUI 填模型和用到的 TTS、素材服务 Key。可先用免费的 Edge TTS 加本地素材试效果，大模型和付费服务需自备 Key。",
+"datawhalechina/hello-agents":"应用场景：会点 Python、会调用大模型，却一直没把智能体真正做出来，想系统学一遍的大学生、转行者或开发者。\n主要功能：Datawhale 免费开源的中文教程《从零开始构建智能体》，16 章正文加扩展：从 ReAct、Plan-and-Solve、Reflection 等范式，到 Coze、Dify、n8n 低代码，再到 AutoGen、AgentScope、LangGraph 等框架；手写 HelloAgents 并补记忆与 RAG、上下文工程、MCP/A2A/ANP、Agentic RL（SFT 到 GRPO）和评测；最后做旅行助手、DeepResearch、赛博小镇等项目。Python 为主，不是无代码教程。\n适用平台：在线网页阅读，不限系统；本地跑代码需 Python 与自己的模型 API Key。\n怎么用起来：打开 README 的在线阅读地址或国内镜像，从第 1 章按顺序学；想边读边跑就克隆仓库，按章节装依赖、配模型 API Key。开始前最好有 Python 基础并至少调用过一次大模型 API。",
+"1Panel-dev/1Panel":"应用场景：有一台 Linux 云服务器或 NAS，不想背命令来建站、装应用、管数据库和容器，想用浏览器看监控、做运维和备份。\n主要功能：开源 Linux 服务器面板：网页管监控、文件、数据库、容器；应用商店称 165+ 应用可一键安装和升级；内置 WordPress、Halo 等建站和域名绑定、SSL；还有防火墙/WAF、日志审计、计划任务、云存储备份。新版含 AI 网关、Skills 中心、1Panel Agent 等，高级 WAF、多节点、AI 网关属付费 Pro/Ent 版。\n适用平台：装在 Linux 服务器上，用电脑浏览器访问，不是 Windows、macOS 桌面软件；采用 GPLv3，社区版可免费使用。\n怎么用起来：SSH 连上干净的 Linux 服务器，运行 README 的官方安装脚本（bash 加 curl 那条）；装完按提示在浏览器打开面板地址，忘了登录信息可在 SSH 运行 1pctl user-info。进去先完成安全设置，再建站或到商店装软件。",
+"iOfficeAI/OfficeCLI":"应用场景：想让 AI 直接生成或批量改 Word、Excel、PPT，而不只是告诉你步骤；或在没装 Office 的服务器、容器里自动出文档，并让 AI 看到渲染结果再改。\n主要功能：AI 智能体用的开源 Office 套件，官方称单二进制、无需安装 Office 或外部运行库，可增删改查 .docx、.xlsx、.pptx。Word 支持多语言与 RTL；Excel 有 350+ 内置函数自动计算、透视表、模板批量填充；PPT 支持幻灯片和形状。内置 HTML 渲染可把文档转 HTML/PNG，让代理生成、查看、修正；带实时预览、常驻模式、原子批处理，技能可装进 Claude Code、Cursor、Windsurf、Copilot 等。\n适用平台：Windows、macOS、Linux，可用安装脚本、Homebrew、Scoop、npm；还有 AionUi 桌面图形前端。\n怎么用起来：按 README 跑安装脚本，再执行 officecli install 把技能装进编程助手，或让代理读官方 SKILL.md 自己接入。用 officecli create 建文档、watch 开预览，让代理修改并检查输出。",
+"DuarteSantos8/openGym":"应用场景：受够商业健身 App 把训练数据锁在云端、随时涨价或下架，想把记录抓回自己手里，手机电脑能同步，离线也能记。\n主要功能：无广告、订阅和遥测的自托管健身记录 App。有 5600+ 个带演示动作，可按肌群图、器械筛选，自带 PPL、上下肢、全身、5×5 等可改计划；记录组数重量、RIR/RPE、休息计时、超级组、递减组等；分析 1RM 曲线、肌群热图、训练量、体重趋势、进展照；支持通行密钥登录、多设备同步、从 FitNotes、Strong、Hevy 等导入，导出 JSON/CSV，支持 27 种语言；可选 AI 教练默认关闭、需自备模型 Key，另有本地 MCP 服务。\n适用平台：Docker Compose 自托管（amd64/arm64），浏览器访问；手机有 iOS/iPad/Apple Watch、Android App，可离线单机或连自己服务器同步。\n怎么用起来：有 Docker 的电脑或 NAS 就克隆仓库，把 .env.example 复制成 .env，运行 docker compose pull 和 docker compose up -d，打开 http://localhost:8080 建档案。没服务器可先试在线 demo 或下手机 App；手机公网登录需 HTTPS 域名与反代。",
+"Droid-Deck/DroidDeck":"应用场景：手里有性能够强的安卓手机、平板或掌机，想接手柄或扩展坞把它当 Steam 游戏机，又不愿 root、刷机或另买 PC。\n主要功能：把 SteamOS 式体验带到 Android 的开源项目，官方称无广告、订阅、遥测。有 Steam 游戏模式、完整 Linux 桌面，可接 GOG、Epic Games、Xbox 等商店，另有游戏串流、模拟器和实验性 Android XR/Steam VR。靠兼容层运行，并非每款 Steam 游戏都保证可用，Android XR 兼容也尚未完成。\n适用平台：Android 8+；GPU 需 Adreno 730+ 或任意 Adreno 8xx，6xx、Mali、Xclipse、PowerVR 仅实验性，Adreno 710 暂不支持；无需 root。官方要求约 3GB 运行时空间加约 1.1GB 桌面和模拟器空间；设备、手柄兼容性查 README。\n怎么用起来：只从 GitHub Releases 下 APK，安装后按提示装 Linux 运行时，再点 Play 登录自己的 Steam。Android 14+ 要在开发者选项关闭「子进程限制」；12/13 首次启动 Steam 若有提示，点 Fix it for me；出问题可在应用里生成日志反馈。",
+"zheznanohana/nekodrop":"应用场景：Windows 电脑和 iPhone、iPad 传文件，不想插线、开热点或找微信文件传输，还想不牺牲平时 Wi-Fi，也能和 OPPO、小米、华为、Pixel、LocalSend 设备互传。\n主要功能：用 Windows 自带无线网卡原生收发 AirDrop，无需 Mac、虚拟机或关安全启动；Rust 加 GPUI 原生界面，支持右键发送、屏幕边缘拖放、Ctrl+V 发文件截图文字。实验性支持 OPPO 互传、小米互传（首次扫码登录）、Quick Share、华为分享、LocalSend 和跨生态中继；v3.5.0 带可选 AI MCP 帮查传输问题。作者实测 AX201、Windows 11 与 iPhone 最高约 74.6MB/s。\n适用平台：Windows 10 2004+ 或 Windows 11 x64，须用 README 兼容列表里的无线网卡；苹果和多数安卓用系统互传免装 App。它会接管或切换无线网卡驱动，可能导致 Wi-Fi 异常，并非所有电脑都能用。\n怎么用起来：只从 GitHub Releases 或官网 nekodrop.studiozhe.com 下载，README 警告 neko-drop.com 是带木马的冒牌站；强烈建议先建 Windows 还原点。装好打开托盘里的紫猫，开「允许接收」，iPhone AirDrop 选「所有人（10 分钟）」；其他协议到设置「互传与中继」逐个开。出问题在开始菜单运行 nekodrop - restore Windows Wi-Fi 还原驱动。",
 };
 /* 分类圆标配色 */
 const CAT_COLORS = {"AI 对话与写作":"#a371f7","AI 生成与图像":"#ff7b72","AI 模型与框架":"#d2a8ff","开发者工具":"#8250df","网页界面":"#d29922","后台服务":"#39c5cf","文件与系统":"#f78166","办公与效率":"#7ee787","网络与下载":"#58a6ff","安全与隐私":"#ffa657","影音与直播":"#ffb86c","手机 App":"#3fb950","游戏娱乐":"#f778ba","学编程":"#58a6ff"};
