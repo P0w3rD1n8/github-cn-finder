@@ -140,13 +140,37 @@ def main():
             [int(x) for x in hist],
         ])
 
-    # Pro 专属补充项目：不在 data.js / repos.json 里，人工写好整行字段，只补进 Pro 数据
+    # Pro 专属补充项目：不在 data.js / repos.json 里，人工写好整行字段，只补进 Pro 数据。
+    # 如果补充项目后来进了基础库，就把它当作 Pro 人工文案/上手成本的覆盖：
+    # star、历史、fork、issue、推送时间、新手任务等实时字段仍用基础行，不能因为新入库就退回推断成本。
     extra_added = 0
+    extra_overlaid = 0
     if os.path.exists(EXTRA):
-        have = {r[0] for r in rows}
+        have = {r[0]: i for i, r in enumerate(rows)}
         for e in json.loads(read(EXTRA)):
             repo = e.get('repo')
-            if not repo or repo in have:
+            if not repo:
+                continue
+            if repo in have:
+                row = rows[have[repo]]
+                name_zh = e.get('zh') or row[1]
+                row[1] = name_zh
+                if 'desc' in e:
+                    row[2] = e['desc']
+                if 'usage' in e:
+                    row[12] = e['usage']
+                if 'detail' in e:
+                    row[13] = e['detail']
+                row[14], row[15] = py_of(name_zh)
+                if 'easy' in e:
+                    row[17] = e['easy']
+                if 'cost' in e:
+                    row[18] = e['cost']
+                if 'needs' in e:
+                    row[19] = e['needs'] or []
+                if 'curated' in e:
+                    row[20] = int(e['curated'] or 0)
+                extra_overlaid += 1
                 continue
             name_zh = e.get('zh', '')
             full, ini_py = e.get('py') or py_of(name_zh)
@@ -159,7 +183,11 @@ def main():
                 int(e.get('gfi', 0)), e.get('easy', '敲命令'), e.get('cost', '半小时'),
                 e.get('needs', []), int(e.get('curated', 1)), [],
             ])
+            have[repo] = len(rows) - 1
             extra_added += 1
+    if extra_added or extra_overlaid:
+        print('补充项目合并：新增 %d 条，覆盖基础库人工文案 %d 条' % (
+            extra_added, extra_overlaid))
 
     rows.sort(key=lambda x: -x[3])
 

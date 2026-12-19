@@ -41,7 +41,7 @@
 | index.html | 主程序（样式 + 全部交互逻辑） |
 | data.js | 精选库数据（项目、中文简介、详情、人群标签、镜像表） |
 | validate-data.js | 数据校验脚本（CI 每次 push 跑） |
-| fetch-data.py | 数据采集脚本（每小时抓真实 star/fork/issue/语言） |
+| fetch-data.py | 数据采集脚本（定时抓取真实 star/fork/issue/语言） |
 | build_pages.py | 静态页生成脚本（改 data.js 后自动生成 p/ 项目页 + list.html + sitemap.xml） |
 | p/ | 205 个精选项目的独立静态页（SEO / 分享落地页，由 build_pages.py 生成） |
 | list.html | 全部精选项目清单页（build_pages.py 生成） |
@@ -53,6 +53,8 @@
 | icon.svg / icon-*.png | 应用图标（含 maskable） |
 | LICENSE | MIT 开源协议 |
 | README.md | 项目说明 |
+
+## 📜 **小工具 2026-12-19（16:45）**：发现器 Pro **v1.14.0「和免费版一起加更」**——把当天免费版的 12 个新项目 **Hermes Agent、Ponytail、Orca、prompts.chat、Dify、MoneyPrinterTurbo、hello-agents、1Panel、OfficeCLI、openGym、DroidDeck、nekodrop** 全部带进 Pro：基础库 193 → 205 条，其中 6 个原本就是 Pro 专属补充项、6 个是新增基础项；补充库 65 条里进入基础库的 6 条不再重复计数，最终 Pro **264 条项目**（205 基础 + 59 专属），人工校准 **115** 条、推断 149 条。修 `build_pro.py` 的补充项合并：已在基础库的仓库改为按仓库覆盖 Pro 的校准、中文名、大白话说明、四段详情与门槛，不再整条跳过导致降级为通用文案；`pro-data.js` 227,635 字节。AI 技能页仍是 **177 条**（免费 94 + Pro 专属 83），「从麻烦出发」10 套方案和 5 套 AI 组合方案不变；Pro 专属的这些数字与价格口径同步为 v1.14.0、264 个项目、一次性 8 元 / 56 薯币。AI 技能近 7 天涨星快照刷新到 12-04–12-19（16 天），`ai-gain.js` 窗口为 **12-12 → 12-19**（10 条正增长，榜首「口袋 DSH」+15,852）；`rank-archive.js` 最近一期也是 12-12 → 12-19。最终付费包 `content/发现器Pro-v1.14.0.zip` **152,345 字节**，9 个文件，sha256 `A1191848…B73F0AA`，审计 `PASS: 9 file(s), 0 warning`；在解压后的 zip 上用本地 headless Chrome 跑完 10 个脚本全部 exit 0（158 条断言 + 1 个 Pro 冒烟，0 失败、0 页面 JS 报错），直接读 zip 内数据复核 264 条 / 115 校准 / 177 条 AI 技能 / 10 套方案与 9 个文件均与源码一致。平台模拟器、Android/iOS 真机和上传仍只能由用户侧人工完成；源码与付费包仍不入库，上传说明见 `content/发现器Pro-v1.14.0-上传说明.md`。
 
 ## 📜 **小工具 2026-12-12（22:45）**：发现器 Pro **v1.13.1「说人话也能找到」**——用户输入「想做AI短视频」，之前兜底只给了剪辑软件 MoneyPrinterTurbo，这次把「想拍 / 想做 AI 短视频」接到真正的**生成链**上：Wan 2.2 开源视频模型、Open-Generative-AI 出图工坊、Toonflow 短剧漫剧工厂、OpenMontage 代理制片厂，列表顶部注明「整句没命中，按「用 AI 生成视频」这条路找到 N 个」；「按目标找」新增「用 AI 做游戏」「用 AI 做短视频」两组，分别给 Godot / PlayCanvas / Luanti 和 Wan 2.2 / Toonflow / OpenMontage，并诚实说明「库里没有一句话生成的东西，出片后剪辑仍是剪辑软件」；顺手把 MoneyPrinterTurbo 的说明从「一键出成片」改成「拼现成素材，不生成画面」。文件 9 个不变，包 147,000 → **147,937 字节**（sha256 `76D5AB71…B58C53`），审计 PASS: 9 file(s), 0 warning；CDP 120（组合 31 + 选型/目标 35 + AI 16 + 存储 17 + 云 11 + 整句/意图搜索 10）+ 成本 9 + 留存 8 + 星曲线 25 = **162 条在解压后的 zip 上 0 失败**，0 个 JS 报错。截图 `content/发现器Pro-v1.13.1-截图/`（6 张：技能榜 / 技能详情 / AI 页顶部 / 按目标找-AI做游戏 / 找项目-AI短视频 / 按目标找-AI短视频）。源码与付费包仍不入库。
 
