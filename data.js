@@ -210,6 +210,18 @@ const USAGE = {
   "DuarteSantos8/openGym":["普通用户", "自托管/运维"],
   "Droid-Deck/DroidDeck":["游戏玩家"],
   "zheznanohana/nekodrop":["普通用户"],
+  "Panniantong/Agent-Reach":["程序员", "自媒体创作者", "普通用户"],
+  "tt-a1i/archify":["程序员", "设计师"],
+  "heygen-com/hyperframes":["视频剪辑", "自媒体创作者", "设计师", "程序员"],
+  "rtk-ai/rtk":["程序员", "自托管/运维"],
+  "t8y2/dbx":["程序员", "自托管/运维"],
+  "baidu/Unlimited-OCR":["程序员", "学编程"],
+  "alchaincyf/huashu-design":["设计师", "自媒体创作者", "普通用户", "程序员"],
+  "HBAI-Ltd/Toonflow-app":["视频剪辑", "自媒体创作者", "设计师"],
+  "storytold/pdfcraft":["普通用户", "程序员", "自托管/运维"],
+  "AprilNEA/OpenLogi":["普通用户", "游戏玩家", "程序员"],
+  "ersinkoc/phonebox":["普通用户", "程序员", "自托管/运维"],
+  "cloudflare/security-audit-skill":["程序员", "自托管/运维"],
 };
 
 const REPOS = [
@@ -439,6 +451,18 @@ const REPOS = [
 {n:"DuarteSantos8/openGym",d:"数据自己管、无订阅广告的自托管健身记录 App：5600+ 动作、训练计划和进展图表，手机电脑同步",s:27018,l:"JavaScript",c:"办公与效率"},
 {n:"Droid-Deck/DroidDeck",d:"把 SteamOS 式体验搬到安卓手机、平板和掌机：Steam 游戏模式、完整 Linux 桌面及多平台游戏串流",s:25207,l:"Kotlin",c:"游戏娱乐"},
 {n:"zheznanohana/nekodrop",d:"让 Windows 电脑用自带无线网卡原生收发 AirDrop：不用 Mac、不关热点，还能和 OPPO、小米、LocalSend 设备互传",s:4307,l:"Rust",c:"网络与下载"},
+{n:"Panniantong/Agent-Reach",d:"给你的 AI 助手装上全网之眼：一条命令只读小红书、B站、YouTube、GitHub 等的正文和评论",s:123038,l:"Python",c:"开发者工具"},
+{n:"tt-a1i/archify",d:"把一句话、方案或代码库画成能交互、能离线打开的专业图表，还能一键做成讲解长页和 PR 演示",s:113466,l:"JavaScript",c:"开发者工具"},
+{n:"heygen-com/hyperframes",d:"HeyGen 开源的 AI 视频编辑器：用 HTML/CSS 写动画，或让编码 Agent 把素材直接剪成可重复渲染的 MP4",s:112341,l:"TypeScript",c:"影音与直播"},
+{n:"rtk-ai/rtk",d:"给 AI 编码助手的终端省 token：自动压缩测试、diff、日志等 100+ 命令的输出，还能用 rtk gain 看省了多少",s:90839,l:"Rust",c:"开发者工具"},
+{n:"t8y2/dbx",d:"约 25 MB 的跨平台数据库工作台：桌面、Docker 和 CLI 通吃 100+ 数据库，还带 AI SQL 助手与 MCP",s:34339,l:"Rust",c:"开发者工具"},
+{n:"baidu/Unlimited-OCR",d:"百度开源的超长文档 OCR 模型：把几十页到上百页的文档一次读成文本，保留跨页上下文和页码顺序",s:33804,l:"Python",c:"AI 模型与框架"},
+{n:"alchaincyf/huashu-design",d:"在编码 Agent 里打一句话就能拿设计稿：网页/App 原型、可编辑 PPTX、小红书图文、信息图、动画和风格样张",s:32712,l:"HTML",c:"AI 生成与图像"},
+{n:"HBAI-Ltd/Toonflow-app",d:"开源 AI 短剧与漫剧创作平台：无限画布把剧本、角色场景、3D 白模预演和按镜头生成视频串起来",s:25056,l:"TypeScript",c:"影音与直播"},
+{n:"storytold/pdfcraft",d:"纯 Rust 从零写的开源 PDF 阅读器与编辑器：离线看、改、批注、OCR，还能合并拆分和保护文档",s:24262,l:"Rust",c:"办公与效率"},
+{n:"AprilNEA/OpenLogi",d:"罗技鼠标键盘的开源本地驱动：重映射按键、滚轮手势、DPI、SmartShift、灯光电量，不用登录账号",s:27453,l:"Rust",c:"文件与系统"},
+{n:"ersinkoc/phonebox",d:"把闲置安卓手机变成电脑副屏和触控面板：160+ 小组件看电脑状态、AI 额度和进度，还能在手机上批准 Agent 操作",s:19281,l:"JavaScript",c:"手机 App"},
+{n:"cloudflare/security-audit-skill",d:"Cloudflare 开源的编码 Agent 安全审计技能：从威胁建模到全库/改动审查，独立复核后输出可执行修复报告",s:89701,l:"JavaScript",c:"安全与隐私"},
 ];
 /* 国内镜像直达表（2026-10-27 第三方核实报告提取）：owner/repo(小写) -> 镜像URL */
 /* GitCode：GitHub 官方合作镜像平台（gitcode.com/GitHub_Trending 或 gh_mirrors），114 个可用 */
@@ -653,6 +677,18 @@ const CN_DESC = {
 "DuarteSantos8/openGym":"数据自己管、无订阅广告的自托管健身记录 App：5600+ 动作、训练计划和进展图表，手机电脑同步",
 "Droid-Deck/DroidDeck":"把 SteamOS 式体验搬到安卓手机、平板和掌机：Steam 游戏模式、完整 Linux 桌面及多平台游戏串流",
 "zheznanohana/nekodrop":"让 Windows 电脑用自带无线网卡原生收发 AirDrop：不用 Mac、不关热点，还能和 OPPO、小米、LocalSend 设备互传",
+"Panniantong/Agent-Reach":"给你的 AI 助手装上全网之眼：一条命令只读小红书、B站、YouTube、GitHub 等的正文和评论",
+"tt-a1i/archify":"把一句话、方案或代码库画成能交互、能离线打开的专业图表，还能一键做成讲解长页和 PR 演示",
+"heygen-com/hyperframes":"HeyGen 开源的 AI 视频编辑器：用 HTML/CSS 写动画，或让编码 Agent 把素材直接剪成可重复渲染的 MP4",
+"rtk-ai/rtk":"给 AI 编码助手的终端省 token：自动压缩测试、diff、日志等 100+ 命令的输出，还能用 rtk gain 看省了多少",
+"t8y2/dbx":"约 25 MB 的跨平台数据库工作台：桌面、Docker 和 CLI 通吃 100+ 数据库，还带 AI SQL 助手与 MCP",
+"baidu/Unlimited-OCR":"百度开源的超长文档 OCR 模型：把几十页到上百页的文档一次读成文本，保留跨页上下文和页码顺序",
+"alchaincyf/huashu-design":"在编码 Agent 里打一句话就能拿设计稿：网页/App 原型、可编辑 PPTX、小红书图文、信息图、动画和风格样张",
+"HBAI-Ltd/Toonflow-app":"开源 AI 短剧与漫剧创作平台：无限画布把剧本、角色场景、3D 白模预演和按镜头生成视频串起来",
+"storytold/pdfcraft":"纯 Rust 从零写的开源 PDF 阅读器与编辑器：离线看、改、批注、OCR，还能合并拆分和保护文档",
+"AprilNEA/OpenLogi":"罗技鼠标键盘的开源本地驱动：重映射按键、滚轮手势、DPI、SmartShift、灯光电量，不用登录账号",
+"ersinkoc/phonebox":"把闲置安卓手机变成电脑副屏和触控面板：160+ 小组件看电脑状态、AI 额度和进度，还能在手机上批准 Agent 操作",
+"cloudflare/security-audit-skill":"Cloudflare 开源的编码 Agent 安全审计技能：从威胁建模到全库/改动审查，独立复核后输出可执行修复报告",
 };
 
 const AUTHORS = {
@@ -789,6 +825,18 @@ const AUTHORS = {
 "DuarteSantos8":{t:"user",b:"Duarte Santos，个人开发者，openGym 开源健身记录应用的作者。"},
 "Droid-Deck":{t:"org",b:"DroidDeck 开源项目团队，旨在把 SteamOS 式游戏体验带到 Android 设备。"},
 "zheznanohana":{t:"user",b:"zheznanohana（ZHE ZHU），个人开发者，nekodrop 的作者，主要做跨平台近场传输工具。"},
+  "Panniantong":{t:"user",b:"Panniantong，开源项目 Agent Reach 的作者。"},
+  "tt-a1i":{t:"user",b:"tt-a1i，Archify 开源交互图表技能的作者。"},
+  "rtk-ai":{t:"org",b:"rtk-ai，开源项目 RTK 的维护团队，专注减少编码 Agent 的终端 token 消耗。"},
+  "t8y2":{t:"user",b:"t8y2，跨平台数据库客户端 DBX 的作者。"},
+  "heygen-com":{t:"org",b:"HeyGen，AI 视频生成公司，HyperFrames 开源视频框架的开发者。"},
+  "alchaincyf":{t:"user",b:"花叔（alchaincyf），huashu-design 开源设计技能的作者。"},
+  "HBAI-Ltd":{t:"user",b:"HBAI-Ltd，Toonflow 开源 AI 短剧与漫剧创作平台的作者团队。"},
+  "baidu":{t:"org",b:"百度，Unlimited-OCR 长文档识别模型系列的研发方。"},
+  "storytold":{t:"org",b:"ArtCraft（storytold）团队，PdfCraft 的开发者，也做过 PhotoCraft。"},
+  "AprilNEA":{t:"user",b:"AprilNEA（Xuan Zhang），OpenLogi 开源罗技外设驱动的作者。"},
+  "ersinkoc":{t:"user",b:"ersinkoc（Ersin KOÇ），把旧安卓手机变成电脑控制面板的 PhoneBox 的作者。"},
+  "cloudflare":{t:"org",b:"Cloudflare，全球 CDN 与网络安全公司，开源了编码 Agent 安全审计技能 security-audit。"},
 };
 
 const REPO_ZH = {
@@ -923,10 +971,22 @@ const REPO_ZH = {
   "DuarteSantos8/openGym":"openGym 自托管健身记录",
   "Droid-Deck/DroidDeck":"DroidDeck 安卓 Steam 环境",
   "zheznanohana/nekodrop":"nekodrop Windows AirDrop",
+  "Panniantong/Agent-Reach":"Agent Reach 全网搜索技能",
+  "tt-a1i/archify":"Archify 交互图表技能",
+  "heygen-com/hyperframes":"HyperFrames HTML 视频框架",
+  "rtk-ai/rtk":"RTK 终端输出压缩器",
+  "t8y2/dbx":"DBX 轻量数据库客户端",
+  "baidu/Unlimited-OCR":"Unlimited-OCR 长文档识别模型",
+  "alchaincyf/huashu-design":"花叔 Design 智能设计技能",
+  "HBAI-Ltd/Toonflow-app":"Toonflow AI 短剧工作台",
+  "storytold/pdfcraft":"PdfCraft 离线 PDF 工作台",
+  "AprilNEA/OpenLogi":"OpenLogi 罗技外设驱动",
+  "ersinkoc/phonebox":"PhoneBox 旧手机副屏面板",
+  "cloudflare/security-audit-skill":"Cloudflare 安全审计技能",
 };
 
 /* 实测组织名单：精选库作者里已知的组织（GitHub API 逐位实测），弥补正则猜测不可靠 */
-const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI,NousResearch,stablyai,langgenius,datawhalechina,1Panel-dev,iOfficeAI,Droid-Deck".split(","));
+const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI,NousResearch,stablyai,langgenius,datawhalechina,1Panel-dev,iOfficeAI,Droid-Deck,rtk-ai,heygen-com,baidu,storytold,cloudflare".split(","));
 
 const DETAIL = {
   "cline/cline":"应用场景：想让 AI 直接动你项目里的文件，而不是丢一段代码让你自己粘。\n主要功能：VS Code 插件；读文件、改文件、跑终端命令、看浏览器；每一步操作都要你点确认；可接多家模型。\n适用平台：VS Code（Windows / macOS / Linux）。\n怎么用起来：装 VS Code 扩展 → 填一个模型 API Key → 打开项目，用中文说清楚要做什么。",
@@ -1135,6 +1195,18 @@ const DETAIL = {
 "DuarteSantos8/openGym":"应用场景：受够商业健身 App 把训练数据锁在云端、随时涨价或下架，想把记录抓回自己手里，手机电脑能同步，离线也能记。\n主要功能：无广告、订阅和遥测的自托管健身记录 App。有 5600+ 个带演示动作，可按肌群图、器械筛选，自带 PPL、上下肢、全身、5×5 等可改计划；记录组数重量、RIR/RPE、休息计时、超级组、递减组等；分析 1RM 曲线、肌群热图、训练量、体重趋势、进展照；支持通行密钥登录、多设备同步、从 FitNotes、Strong、Hevy 等导入，导出 JSON/CSV，支持 27 种语言；可选 AI 教练默认关闭、需自备模型 Key，另有本地 MCP 服务。\n适用平台：Docker Compose 自托管（amd64/arm64），浏览器访问；手机有 iOS/iPad/Apple Watch、Android App，可离线单机或连自己服务器同步。\n怎么用起来：有 Docker 的电脑或 NAS 就克隆仓库，把 .env.example 复制成 .env，运行 docker compose pull 和 docker compose up -d，打开 http://localhost:8080 建档案。没服务器可先试在线 demo 或下手机 App；手机公网登录需 HTTPS 域名与反代。",
 "Droid-Deck/DroidDeck":"应用场景：手里有性能够强的安卓手机、平板或掌机，想接手柄或扩展坞把它当 Steam 游戏机，又不愿 root、刷机或另买 PC。\n主要功能：把 SteamOS 式体验带到 Android 的开源项目，官方称无广告、订阅、遥测。有 Steam 游戏模式、完整 Linux 桌面，可接 GOG、Epic Games、Xbox 等商店，另有游戏串流、模拟器和实验性 Android XR/Steam VR。靠兼容层运行，并非每款 Steam 游戏都保证可用，Android XR 兼容也尚未完成。\n适用平台：Android 8+；GPU 需 Adreno 730+ 或任意 Adreno 8xx，6xx、Mali、Xclipse、PowerVR 仅实验性，Adreno 710 暂不支持；无需 root。官方要求约 3GB 运行时空间加约 1.1GB 桌面和模拟器空间；设备、手柄兼容性查 README。\n怎么用起来：只从 GitHub Releases 下 APK，安装后按提示装 Linux 运行时，再点 Play 登录自己的 Steam。Android 14+ 要在开发者选项关闭「子进程限制」；12/13 首次启动 Steam 若有提示，点 Fix it for me；出问题可在应用里生成日志反馈。",
 "zheznanohana/nekodrop":"应用场景：Windows 电脑和 iPhone、iPad 传文件，不想插线、开热点或找微信文件传输，还想不牺牲平时 Wi-Fi，也能和 OPPO、小米、华为、Pixel、LocalSend 设备互传。\n主要功能：用 Windows 自带无线网卡原生收发 AirDrop，无需 Mac、虚拟机或关安全启动；Rust 加 GPUI 原生界面，支持右键发送、屏幕边缘拖放、Ctrl+V 发文件截图文字。实验性支持 OPPO 互传、小米互传（首次扫码登录）、Quick Share、华为分享、LocalSend 和跨生态中继；v3.5.0 带可选 AI MCP 帮查传输问题。作者实测 AX201、Windows 11 与 iPhone 最高约 74.6MB/s。\n适用平台：Windows 10 2004+ 或 Windows 11 x64，须用 README 兼容列表里的无线网卡；苹果和多数安卓用系统互传免装 App。它会接管或切换无线网卡驱动，可能导致 Wi-Fi 异常，并非所有电脑都能用。\n怎么用起来：只从 GitHub Releases 或官网 nekodrop.studiozhe.com 下载，README 警告 neko-drop.com 是带木马的冒牌站；强烈建议先建 Windows 还原点。装好打开托盘里的紫猫，开「允许接收」，iPhone AirDrop 选「所有人（10 分钟）」；其他协议到设置「互传与中继」逐个开。出问题在开始菜单运行 nekodrop - restore Windows Wi-Fi 还原驱动。",
+"Panniantong/Agent-Reach":"应用场景：想让 AI 帮你查小红书笔记、B站或 YouTube 视频、Reddit 讨论、V2EX、雪球、GitHub 时的正文、评论、字幕或行情，而不只是丢一个标题链接。适合做调研、追热点和选题的自媒体、运营与开发者。\n主要功能：开源本地版覆盖 14 个渠道（B站、V2EX、GitHub、YouTube、网页搜索，以及可选的小红书、雪球、小宇宙、LinkedIn、Reddit、Boss直聘等），通过命令行和 MCP 接进 AI 助手，可读取正文、评论、字幕或语音转写，部分行情返回结构化数据；默认只读，不发帖、不评论、不点赞。开源版不调用付费搜索 API；抖音、视频号等在云端版，部分渠道需自备 Groq/OpenAI Key。\n适用平台：Windows / macOS / Linux，Python 环境并先装 uv；支持执行本地命令或 MCP 的 Agent 客户端。访问相应网站通常需要本机网络能连通或配置代理。\n怎么用起来：把官方说明 https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md 发给能执行命令的 Agent，让它帮你安装；需要登录的渠道由你自己扫码授权，登录态只保存在本机，建议用小号。注意：只从 GitHub 仓库 Panniantong/Agent-Reach 和官方安装文档安装，PyPI 上的同名包不是这个项目。",
+"tt-a1i/archify":"应用场景：想让编码 Agent 不只写代码，还能把系统架构、业务流程、时序、仓库结构和改动理由画清楚。适合写技术方案、代码评审、README、汇报，也适合做一页讲明白一个问题的解释图。\n主要功能：把一句话、文档或代码库生成独立的交互式 HTML 图表，内置 10 种图和 8 套风格（含手绘）；支持架构诊断、代码库分析、PR 讲解和 Story 短视频；可离线修改，导出 Excalidraw、PPTX 长图、PNG/WebP、可打印 PDF 等。默认附带的 archify-pr 会在准备 PR 时判断是否值得配图。README 里有不少赞助内容，核心是 Apache-2.0 开源的 Agent 技能。\n适用平台：Claude Code、Codex、Cursor、OpenCode、GitHub Copilot 等支持技能的 Agent；README 也列出了 DeepSeek Harness 的社区插件安装方式（本项目未实测该插件）。生成结果直接用浏览器离线打开，Agent 可跑在 Windows / macOS / Linux。\n怎么用起来：按仓库安装说明交给 Agent，或用 README 里的 npx skills 命令安装；Cursor 示例：npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent cursor --global --copy --yes。装好后说「Use Archify to draw: ...」或让它分析代码库再画运行架构图；默认有可关闭的联网更新提示。",
+"heygen-com/hyperframes":"应用场景：想把零散素材自动剪成成片，做产品发布片、口播讲解、数据可视化、动态字幕，或者让 AI 用代码做可重复修改的动画，而不是每次重新抽卡。\n主要功能：开源核心把 HTML、CSS、JS、媒体素材和可定位进度的动画，用浏览器加 FFmpeg 确定性渲染成 MP4，方便用代码控制片段、字幕、转场和音轨；可以接编码 Agent 生成或修改合成，也能自己手写。官方 HyperFrames Studio 提供网页/桌面编辑器和 AI 生成，免费档需 HeyGen 账号，Pro 约 25 美元/月起，部分云渲染、素材或模型另计费。\n适用平台：Node.js 开发环境（Windows / macOS / Linux），渲染需要 Chrome、FFmpeg 等依赖；不想写代码可以用官方 Studio。开源框架本身不收授权费，但调用第三方生成模型或 HeyGen 云端功能的额度另算，不是免费无限生成。\n怎么用起来：给 Claude Code、Codex、Cursor 等装官方技能后用自然语言说明素材和脚本；或按 README 用 npx hyperframes 新建项目、预览和渲染 MP4。先用免费方式试一条短片，确认渲染链路和成本再决定是否订 Pro。",
+"rtk-ai/rtk":"应用场景：用 Claude Code、Codex、Cursor 等编码 Agent 跑测试、看日志、查 git diff 时，原始终端输出又长又贵；RTK 在命令输出交给模型前先压成关键信息，适合重度用命令行 Agent 的开发者。\n主要功能：拦截并压缩 100+ 常见命令输出，例如 pytest、npm test、cargo test 只留失败断言和定位，还覆盖 git、lint、构建、Docker、Kubernetes、云 CLI 与文件搜索等；rtk gain 在本地统计节省量，rtk bypass 可原样运行。高级 Pipelines 可按任务把部分内容交给更便宜的模型，另有独立代理可压 API 流量。README 示例称最多可少约九成命令输出，但实际节省取决于命令和项目，不是所有任务固定省 60–90%。\n适用平台：Windows / macOS / Linux，Rust 单二进制，支持 Homebrew、winget 与安装脚本。许可证要留意：GitHub 元数据标 Apache-2.0，但默认完整 rtk 还包含 BUSL-1.1 的 pipeline engine；rtk-oss 是纯 Apache-2.0 版本，自己二开或商用前请按需选择。遥测默认关闭。\n怎么用起来：Windows 可执行 winget install rtk-ai.rtk，macOS/Linux 可用 brew install rtk 或官方 install.sh；然后运行 rtk init -g，在菜单里勾选你的 Agent（也可直接 rtk init -g --agent claude 或 --codex 等），之后照常让 Agent 干活，再用 rtk gain 看真实效果。不需要管道能力时可选 rtk-oss。",
+"t8y2/dbx":"应用场景：嫌传统数据库客户端太重，或者同时要连 SQL 数据库、Redis、MongoDB、消息队列和注册中心，想在一个小工具里切换；也适合想让 AI Agent 安全查库的开发者、DBA 和运维。\n主要功能：约 25 MB 的桌面客户端，覆盖 100+ 数据库和数据仓库（MySQL、PostgreSQL、SQLite、DuckDB、ClickHouse、SQL Server、Oracle、达梦等），以及 Redis/MongoDB 专用浏览器和 Kafka、RocketMQ、RabbitMQ、MQTT、Nacos、Consul、etcd、ZooKeeper 控制台；带 SQL 编辑器、数据网格、ER 图、结构对比、执行计划、导入导出与库间传输。可选 AI SQL 助手，且提供 MCP Server，可按只读、安全写、高风险写分级授权。\n适用平台：Windows、macOS、Linux 原生桌面；也提供 Docker 自托管 Web 和 CLI，CLI 可安装 @dbx-app/cli。开源代码为 Apache-2.0。AI 助手需配模型 API Key，MCP 要单独安装并配置，不随桌面端自动启用。\n怎么用起来：Windows 可 winget install t8y2.dbx，macOS 可 brew install --cask dbx，其他系统从 GitHub Releases 下载；Docker 用户可拉 t8y2/dbx:latest 并映射 4224 端口。首次连接生产库建议先只读并核对权限，重要数据先备份；想用 AI 或 MCP 再按 README 配置，别把写权限默认开给所有库。",
+"baidu/Unlimited-OCR":"应用场景：要把整本扫描书、长报告或多页票据一次转成文本，而普通逐页 OCR 容易丢跨页关系；适合有 GPU 的开发者、研究者和需要批量处理长文档的团队，不是普通家用电脑上的轻量小工具。\n主要功能：百度 Unlimited OCR 系列，较新的 Unlimited OCR 2 主打 One-shot 长上下文解析；用稀疏参考滑窗注意力控制处理长文档时的工作集，论文自称在几十页到百页的多页 OCR 基准上有优势；输出用 PAGE 标记保留页码顺序。仓库给出 Transformers 快速推理和 SGLang 服务部署两条路径，README 还列了在线 Demo 与百度智能云入口。\n适用平台：Python 深度学习环境；README 的快速测试使用 NVIDIA A800 80GB 与 Python 3.10，普通核显或小显存电脑不建议直接本地跑。源码采用 MIT 许可，模型权重有各自许可，使用前请在 Hugging Face 或仓库确认；云服务可能收费。\n怎么用起来：先试在线 Demo 看长文档识别是否满足需要；本地部署就按 README 配好 CUDA、PyTorch 与项目依赖，用 Transformers 跑单份样例，或按 SGLang 教程起服务再批量提交。留意它擅长的是长文档整体解析，简单票据、身份证等短图不一定比专用 OCR 更划算。",
+"alchaincyf/huashu-design":"应用场景：运营、自媒体、产品经理、设计师或独立开发者想快速做封面、小红书图文、信息图、PPT、落地页或 App 原型，又不想从头学设计软件，也不想反复对聊天模型说「再好看点」。\n主要功能：给 Claude Code、Codex、Cursor、DeepSeek Harness 等 Agent 装技能后，用自然语言交付 HTML 网页或可点击原型、可编辑 PPTX、小红书图文、信息图、动画、App Store 宣传图等；流程会先给 6 个方向再挑 3 个真稿，自带 92 种带样张的风格库、真实图片、设计体检与离线打包。README 当前主版本是 3.5，仓库简介仍写 3.4；PPTX 生成有作者实测，导出 PDF 需本机 Chrome/Edge。个人商用自 2026-05-14 起免费。\n适用平台：能读取本地技能并执行命令的 Agent；Windows / macOS / Linux。成品质量仍取决于你用的模型、给的信息和迭代次数；它不是 Figma 的替代品，也不会自动把设计稿变成能上线的完整应用。\n怎么用起来：可运行 npx skills add alchaincyf/huashu-design；旧版 skills CLI 安装单文件技能有坑，也可按 README 手动 clone 到技能目录。DSH 桌面端的安装入口见仓库说明（本次未实测）。装好后告诉它主题、受众、参考素材，先选方向再让它出稿、截图自检和修改；商用时自行确认字体、图片和素材授权。",
+"HBAI-Ltd/Toonflow-app":"应用场景：做 AI 短剧、漫剧、故事短片或 MV，希望几十个镜头里的角色、服装、场景和机位保持一致；适合个人视频创作者、编剧、分镜师和小工作室。单纯想随手生成一条小视频，用不着这么重的工作台。\n主要功能：MIT 开源、可本地部署；在无限画布上管理剧本、分镜、角色三视图、场景、机位和视频片段，用连线和 @ 引用保持前后一致。内置 3D 白模预演可把粘贴的剧本快速搭景、摆走位、切分镜，不接 AI 也能先预演并导出视频或镜头表；还能接多家图像/视频模型、内置 AI 助手与离线本地模型，支持插件市场，团队可开多租户分账号。\n适用平台：Windows x64/ARM64、macOS 14+（Apple Silicon/Intel）、Linux x64/ARM64（glibc 2.39+，例如 Ubuntu 24.04、Debian 13；22.04、Debian 12 不支持）、Android ARM64、Docker，亦可部署到 Linux 服务器。Windows 打开闪退可能需装 WebView2。\n怎么用起来：从 GitHub Releases 下载对应客户端，或按仓库的 Docker Compose 启动后打开 http://127.0.0.1:3000。先用本地白模预演顺一遍剧情，再到页面里配置自己的图片/视频模型 API Key；这些模型通常另收费。Docker 数据保存在命名卷，别执行 docker compose down -v；单机模式没有登录鉴权，公网访问必须加带认证的反向代理。",
+"storytold/pdfcraft":"应用场景：要读或改 PDF、填表、加批注、删页旋转、合并拆分、给扫描件做 OCR，又不想把合同、论文或病历上传到在线工具；也适合偏好轻量、隐私友好工具的 Linux 用户。\n主要功能：纯 Rust 从零写的 PDF 阅读器与编辑器：多语言排版渲染、长文档导航、全文搜索复制、书签；页面重排、旋转、插页、移动，合并拆分，表单填写、批注、图层与附件，加密文档和权限保护，扫描 OCR（内置引擎，也可接 Tesseract）；支持增量保存、原子写入、撤销重做和自动恢复。还提供 CLI 与可选 MCP，让 AI Agent 协助处理 PDF。具体高级功能以当前版本和平台为准。\n适用平台：Windows x64/x86/ARM64（MSI 或便携版）、macOS（Intel/Apple Silicon）、Linux（AppImage、Flatpak、deb、rpm）、FreeBSD，以及支持 WebAssembly 的浏览器。普通用户直接下载安装包即可；只有从源码构建才需要 Rust 1.95+。开源许可为 Apache-2.0。\n怎么用起来：从 getartcraft.com/apps/pdfcraft 或 GitHub Releases 下载，Windows 一般选 x64 MSI，默认只给当前用户安装。重要文件先另存副本再重排、批注或 OCR，确认效果后再覆盖原件；想给 AI Agent 调用时再按 README 配 pdfcraft-cli 或 MCP，并限制可读写目录。",
+"AprilNEA/OpenLogi":"应用场景：觉得 Logitech Options+ 太臃肿或不想登录云端，想在 Linux 上用好罗技鼠标键盘，或想给按键、手势、SmartShift 和按应用切换配置换个本地优先的控制方式。\n主要功能：用 Rust 与 GPUI 写的原生本地客户端，支持 Logi Bolt、Unifying 接收器、蓝牙和有线连接；鼠标/键盘按键可重映射为快捷键、文字或多步流程，支持按住、手势、八槽 Actions Ring 轮盘、按焦点应用切换配置、DPI 档位、回报率、精准模式、SmartShift 与平滑滚轮；还可看电量、切换 Easy-Switch 通道、控 Litra 灯和部分 UVC 摄像头参数。配置是 TOML 明文，可同步、可用 CLI 与 JSON 自动化。\n适用平台：macOS 13+、Linux glibc 2.35+（部分功能依赖 X11/wlroots/GNOME/KDE 扩展）、Windows 11 x64/ARM64。项目仍处于活跃开发阶段，README 明确提示尚不稳定，功能因设备和系统而异，安装前请对照支持列表。\n怎么用起来：只从 GitHub Releases 或官网下载并核对校验值。先完全退出 Logi Options+（Linux 同时关闭 Solaar；macOS 若用 Karabiner-Elements，要关闭被改键盘的 Modify events），再安装并按引导授权。升级或切换前备份原配置，先拿不重要的按键试跑；遇到问题先回到原版软件，不建议直接用于不能中断的生产环境。",
+"ersinkoc/phonebox":"应用场景：抽屉里有闲置安卓手机或平板，想让它当电脑状态副屏、音乐和快捷键触控板；或者用 Claude Code、Codex 写代码时，想在手机上瞄 AI 用量、重置时间、本机会话和 GitHub CI，并可选直接处理权限确认。\n主要功能：安卓设备装配套 App，通过 USB 或局域网/Tailscale 连接 Windows、Linux、macOS 上的 PhoneBox 电脑端；在浏览器可视化编辑器里拖拽小组件，内置 160+ 小组件与 35 套模板、12×6 网格、多页面和横竖屏布局。可显示 CPU/GPU/内存/磁盘/网络/进程，Claude、Codex、Copilot 等 AI 配额与消耗预测、本机 AI 会话、GitHub review/CI，支持触控快捷键、宏、音量/媒体控制、OBS、Home Assistant、Webhook/MQTT 等。\n适用平台：旧 Android 5.0+（建议 6+），电脑端支持 Windows、Linux、macOS；无需 root、账号或云服务。没有旧安卓机也能用浏览器面板，iPhone/iPad 或其他电脑可当网页客户端；原生 iOS 仍属实验性，不在官方发布包内。\n怎么用起来：只从 GitHub Releases 或官方文档下载 PhoneBox App；Windows 可按 README 的官方脚本安装电脑端，Linux/macOS 用对应脚本或按文档从源码运行。Wi-Fi 默认关闭，需要时在设置中打开并用手机扫码配对；USB 连接要开开发者选项和 USB 调试并信任电脑。它会读取本机系统与 AI 工具状态，只在自己的可信网络里用，别把面板直接暴露到公网。",
+"cloudflare/security-audit-skill":"应用场景：团队要上线前查代码里的安全缺陷、审 PR 改动的风险，或给仓库补一份威胁模型。适合有一定安全意识的开发者、运维和安全团队，但不能替代专业渗透测试和人工确认。\n主要功能：给支持子 Agent 的编码 Agent 装上「安全审计员」技能：可做问题导向的安全咨询、生成威胁模型、默认的全库单元审计、只审改动的 diff 审查，以及带沙箱复现的六阶段深度审计；每条发现附攻击路径、影响、修复建议和独立复核，输出 FINAL-REPORT.md、final.json、SARIF 等结果。README 称它来自 Cloudflare 漏洞发现 harness；默认只读不执行代码，所以发现是强线索而非证明。作者实测一次中等仓库全量审计约 1–2.5 小时、模型费用约 17–51 美元（medium，实际因规模和模型而异），六阶段更贵更久。\n适用平台：Node.js 18+、git，以及能派生子 Agent 的客户端，README 列了 OpenCode、Claude Code、Codex、GitHub Copilot 等，不同客户端体验有差异；Windows / macOS / Linux 均可。MIT 许可。\n怎么用起来：最好在一次性容器或虚拟机里跑审计 Agent，把被审仓库只读挂载、只给一个可写报告目录，不要挂载家目录。按 README 把 skills/security-audit 复制到 Agent 的技能目录（复制而非软链接），新开会话确认技能出现；从仓库外启动 Agent，对它说 security audit this codebase。它会先告知计划、代理数量和估算成本，你同意后才开始；含未修复漏洞的报告与 baseline 要私有保存。",
 };
 /* 分类圆标配色 */
 const CAT_COLORS = {"AI 对话与写作":"#a371f7","AI 生成与图像":"#ff7b72","AI 模型与框架":"#d2a8ff","开发者工具":"#8250df","网页界面":"#d29922","后台服务":"#39c5cf","文件与系统":"#f78166","办公与效率":"#7ee787","网络与下载":"#58a6ff","安全与隐私":"#ffa657","影音与直播":"#ffb86c","手机 App":"#3fb950","游戏娱乐":"#f778ba","学编程":"#58a6ff"};
