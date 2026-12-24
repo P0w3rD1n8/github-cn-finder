@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>旧安卓手机只能吃灰？｜旧物利用 - GitHub 中文发现器</title>
+<meta name="description" content="别急着卖，它还能再干几年活 副屏、投屏、传文件，先试不用 root 的。抽屉里的旧安卓机，不刷机也能变成电脑副屏、投屏控制端或局域网文件中转站。愿意研究命令行的，还可以拿它跑一个随身 Linux 终端。">
+<link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/old-android-phone.html">
+<link rel="icon" href="https://p0w3rd1n8.github.io/github-cn-finder/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131211">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.site-head .logo{font-weight:700;font-size:15px}
+.site-head .back{margin-left:auto;font-size:13px;color:var(--text2)}
+.container{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;line-height:1.4;margin-bottom:4px}
+h1 .en{color:var(--text2);font-size:14px;font-weight:400}
+.meta-row{color:var(--text2);font-size:13px;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-row .tag{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+.meta-row .star{color:var(--star)}
+.desc{font-size:15px;margin:0 0 18px}
+.detail{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13.5px;white-space:pre-wrap;margin-bottom:18px}
+.detail-tip{font-size:12px;color:var(--text2);margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--accent);color:#0d1117;font-weight:600;padding:10px 18px;border-radius:10px;font-size:14px}
+.btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+.foot-note{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:12px;margin-top:24px}
+footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
+.list-item{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border)}
+.list-item .nm{font-weight:600;font-size:14.5px}
+.list-item .ds{color:var(--text2);font-size:13px;flex:1}
+.list-item .st{color:var(--star);font-size:12px;white-space:nowrap}
+.related{margin:22px 0 4px;border-top:1px dashed var(--border);padding-top:16px}
+.related h2{font-size:16px;margin-bottom:8px}
+.related .list-item{padding:7px 0}
+.related-more{display:inline-block;margin-top:8px;font-size:13px}
+/* v1.33.3：搜索落地页的回站入口——从搜索引擎进来的人只看一页就走 */
+/* v1.38.3：项目数据块（服务端渲染，爬虫也能看到真实数字） */
+.stats{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.stats h2{font-size:15px;margin:0 0 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.stat-grid>div{text-align:center}
+.stat-grid b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.stat-grid span{font-size:11.5px;color:var(--text2)}
+.stats .note{font-size:11.5px;color:var(--text2);margin:12px 0 0;line-height:1.6}
+.site-promo{margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:10px}
+.site-promo .sp-title{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.site-promo .sp-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.site-promo .sp-links{display:flex;flex-wrap:wrap;gap:8px}
+.site-promo .sp-btn{font-size:13px;padding:7px 12px;border-radius:999px;text-decoration:none;
+  background:var(--accent);color:#fff;white-space:nowrap}
+.site-promo .sp-btn.ghost{background:#21262d;color:var(--text);border:1px solid var(--border)}
+.docs{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0}
+.docs h2{font-size:16px;margin-bottom:10px}
+.docs .blk{margin-bottom:12px}
+.docs .blk:last-of-type{margin-bottom:0}
+.docs .lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.docs p{font-size:13.5px}
+.docs ul,.docs ol{padding-left:20px;font-size:13.5px}
+.docs li{margin:3px 0}
+.docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
+.docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
+
+.cards{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.c-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+.c-item .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-item .zh{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text)}
+.c-item .repo{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.c-item .st{margin-left:auto;color:var(--star);font-size:10.5px;font-family:var(--mono)}
+.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.65}
+.c-item a{color:inherit;text-decoration:none}
+.c-item:hover{border-color:var(--text)}
+.intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.note{font-size:11.5px;color:var(--text2);margin-top:10px}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:first-child{border-top:0}
+.coll-card:hover{border-color:var(--text)}
+.coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
+.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
+.issue{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.issue a{color:var(--accent);text-decoration:none}
+.issue .date{font-family:var(--mono);color:var(--text2);font-size:10.5px;margin-left:8px}
+ol.rank{padding-left:22px;font-size:13.5px;line-height:1.9}
+ol.rank .st{color:var(--star);font-family:var(--mono);font-size:11px}
+.delta{color:#3f7f46;font-weight:600}
+nav.sub{margin:18px 0 0;font-size:13px}
+nav.sub a{color:var(--accent);text-decoration:none;margin-right:16px}
+
+/* 问题场景 / 关于：延续首页「纸上目录」的暖纸、宋体、细线与砖红 */
+.container{max-width:900px;padding:36px 22px 70px}
+.eyebrow,.scene-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--text2);line-height:1.5}
+.scene-kicker .accent{color:var(--accent)}
+.scene-kicker .sep{margin:0 6px;opacity:.55}
+.scene-hero{padding:8px 0 30px;border-bottom:1px solid var(--border)}
+.scene-hero h1{font-family:var(--serif);font-size:clamp(31px,5.2vw,50px);line-height:1.22;font-weight:600;
+  letter-spacing:-.012em;margin:15px 0 8px;text-wrap:balance}
+.scene-subtitle{font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);line-height:1.55;
+  color:var(--text2);font-weight:400;margin:0 0 20px;text-wrap:balance}
+.scene-deck{font-size:15.5px;line-height:1.92;max-width:45em;color:var(--text)}
+.scene-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.scene-meta b{color:var(--text);font-weight:500}
+.scene-fit{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;padding:25px 0 27px;border-bottom:1px solid var(--border)}
+.scene-fit .eyebrow{margin-bottom:11px;color:var(--accent)}
+.scene-fit ul{list-style:none;margin:0;padding:0}
+.scene-fit li{position:relative;padding-left:17px;margin:7px 0;font-size:13.5px;line-height:1.8;color:var(--text)}
+.scene-fit li:before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--accent)}
+.scene-fit .fit-skip p{font-size:13px;line-height:1.82;color:var(--text2)}
+.scene-section{padding:33px 0 2px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.section-head h2,.scene-section>h2{font-family:var(--serif);font-size:23px;line-height:1.4;font-weight:600;margin:0}
+.section-head .count{font-family:var(--mono);font-size:10.5px;color:var(--text2);white-space:nowrap}
+.pick-list{border-top:1px solid var(--text)}
+.pick-card{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:25px 0 26px;border-bottom:1px solid var(--border)}
+.pick-index{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:7px;letter-spacing:.02em}
+.pick-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 13px}
+.pick-head h3{font-family:var(--serif);font-size:22px;line-height:1.38;font-weight:600;margin:0}
+.pick-head h3 a{color:var(--text);text-decoration:none}
+.pick-head h3 a:hover{color:var(--accent);text-decoration:none}
+.pick-role{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.02em;line-height:1.5;
+  color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pick-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:7px}
+.pick-meta .pick-repo{color:var(--text2)}
+.pick-why{font-size:14.5px;line-height:1.9;margin:12px 0 0}
+.pick-limit{font-size:12.5px;line-height:1.8;color:var(--text2);margin:10px 0 0;padding-left:12px;border-left:2px solid var(--accent);max-width:48em}
+.pick-limit b{color:var(--accent);font-weight:600}
+.pick-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:11px;font-size:12px}
+.pick-links a{color:var(--accent);text-decoration:none}
+.pick-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.decision-list{border-top:1px solid var(--border)}
+.decision{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(130px,auto);align-items:baseline;gap:8px;
+  padding:13px 2px;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.7}
+.decision:hover{color:var(--accent);text-decoration:none}
+.decision-arrow{color:var(--text2);font-family:var(--mono);font-size:11px;text-align:center}
+.decision-pick{color:var(--accent);font-size:12.5px;text-align:right}
+.scene-steps{list-style:none;counter-reset:scene-step;margin:5px 0 0;padding:0;border-top:1px solid var(--border)}
+.scene-steps li{counter-increment:scene-step;display:grid;grid-template-columns:34px 1fr;gap:12px;
+  padding:15px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.85}
+.scene-steps li:before{content:counter(scene-step,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);padding-top:4px;letter-spacing:.03em}
+.scene-caution{margin:28px 0 0;padding:17px 19px;background:var(--card);border-left:2px solid var(--accent)}
+.scene-caution>b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:6px}
+.scene-caution ul{margin:0;padding-left:18px}
+.scene-caution li{font-size:12.5px;line-height:1.85;color:var(--text2);margin:4px 0}
+.scene-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-top:40px;padding-top:18px;border-top:1px solid var(--text);font-size:12.5px}
+.scene-foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.scene-foot-nav a{color:var(--text2);text-decoration:none}
+.scene-foot-nav a:hover{color:var(--accent)}
+.scene-next{display:flex;flex-direction:column;gap:4px;max-width:430px}
+.scene-next a{color:var(--text);font-family:var(--serif);font-size:15px;text-decoration:none;line-height:1.55}
+.scene-next a:hover{color:var(--accent)}
+.scene-index-hero{padding:10px 0 29px;border-bottom:1px solid var(--border)}
+.scene-index-hero h1{font-family:var(--serif);font-size:clamp(34px,5.6vw,56px);line-height:1.2;letter-spacing:-.014em;margin:15px 0 17px;font-weight:600}
+.scene-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:8px 0 0}
+.scene-card{display:flex;flex-direction:column;min-height:235px;padding:21px 0 20px;border-top:1px solid var(--border);
+  color:var(--text);text-decoration:none}
+.scene-card:nth-child(-n+2){border-top:1px solid var(--text)}
+.scene-card:hover{color:var(--text);text-decoration:none}
+.scene-card-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:.04em}
+.scene-card-top .num{color:var(--accent)}
+.scene-card h2{font-family:var(--serif);font-size:22px;line-height:1.42;font-weight:600;margin:16px 0 5px;text-wrap:balance}
+.scene-card-title{font-family:var(--serif);font-size:14.5px;line-height:1.65;color:var(--text2);margin-bottom:13px}
+.scene-card-promise{font-size:12.5px;line-height:1.75;color:var(--text);margin:0 0 18px}
+.scene-card:hover h2{color:var(--accent)}
+.scene-card-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px;
+  border-top:1px dashed var(--border);font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.scene-card-foot .arrow{color:var(--accent);font-size:15px}
+.scene-index-note{margin-top:26px;padding:18px 0 0;border-top:1px solid var(--border);font-size:13px;line-height:1.85;color:var(--text2)}
+.scene-index-note b{color:var(--text);font-weight:500}
+.about-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--border);padding:26px 0 24px}
+.about-fact{padding:0 20px;border-left:1px solid var(--border)}
+.about-fact:first-child{padding-left:0;border-left:0}
+.about-fact span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--text2);margin-bottom:5px}
+.about-fact b{display:block;font-family:var(--serif);font-size:29px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
+.about-fact b.small{font-size:17px;line-height:1.9;white-space:nowrap}
+.about-toc{display:flex;flex-wrap:wrap;gap:6px 19px;padding:18px 0 0;font-family:var(--mono);font-size:10.5px}
+.about-toc a{color:var(--text2);text-decoration:none}
+.about-toc a:hover{color:var(--accent)}
+.prose{font-size:14px;line-height:1.92}
+.prose p{margin:0 0 12px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{font-weight:600;color:var(--text)}
+.prose ul,.prose ol{margin:5px 0 0;padding-left:21px}
+.prose li{margin:8px 0;padding-left:2px}
+.prose li::marker{color:var(--accent);font-family:var(--mono);font-size:11px}
+.prose .muted{color:var(--text2);font-size:13px}
+.prose code{font-family:var(--mono);font-size:11.5px;color:var(--text);border-bottom:1px solid var(--border);padding:0 2px}
+.about-callout{margin:8px 0 0;padding:15px 17px;background:var(--card);border-left:2px solid var(--accent);font-size:13px;line-height:1.85;color:var(--text2)}
+.about-callout b{color:var(--text);font-weight:600}
+.about-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.about-actions .btn{padding:10px 17px;font-size:13px}
+.about-small-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;margin:0 0 16px}
+.about-small-links a{color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px}
+.about-small-links a:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:680px){
+  .container{padding:26px 17px 56px}
+  .scene-fit{grid-template-columns:1fr;gap:20px;padding:21px 0}
+  .scene-index-grid{grid-template-columns:1fr}
+  .scene-card{min-height:0;padding:19px 0 18px}
+  .scene-card:nth-child(2){border-top:1px solid var(--border)}
+  .about-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
+  .about-fact:nth-child(3){padding-left:0;border-left:0}
+  .about-fact b{font-size:26px}
+  .about-fact b.small{font-size:16px}
+  .pick-card{grid-template-columns:30px 1fr;gap:8px}
+  .pick-head h3{font-size:20px}
+  .pick-index{padding-top:5px}
+  .decision{grid-template-columns:1fr auto;gap:2px 10px}
+  .decision-arrow{display:none}
+  .decision-pick{grid-column:1/-1;text-align:left;font-size:12px}
+  .scene-foot{gap:18px}
+}
+@media(max-width:400px){
+  .pick-head h3{font-size:18.5px}
+  .pick-role{font-size:9.5px}
+}
+
+</style>
+</head>
+<body>
+<header class="site-head"><span class="logo">GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
+<main class="container">
+
+<article class="scene" data-scene="old-android-phone">
+  <header class="scene-hero">
+    <div class="scene-kicker"><span class="accent">旧物利用</span><span class="sep">/</span>问题 01 · 共 08</div>
+    <h1>旧安卓手机只能吃灰？</h1>
+    <p class="scene-subtitle">别急着卖，它还能再干几年活</p>
+    <p class="scene-deck">抽屉里的旧安卓机，不刷机也能变成电脑副屏、投屏控制端或局域网文件中转站。愿意研究命令行的，还可以拿它跑一个随身 Linux 终端。</p>
+    <div class="scene-meta"><span>人工核对 <b>2026-12-24</b></span><span>星标与仓库数据 <b>2026-12-24</b></span><span><b>4</b> 个方案</span></div>
+  </header>
+
+  <section class="scene-fit" aria-label="适用与不适用">
+    <div class="fit-good"><div class="eyebrow">适合你，如果</div><ul><li>家里有淘汰的安卓手机或平板，电池还撑得住</li><li>电脑和手机能连同一个 Wi-Fi，最好还有一根数据线</li><li>愿意先试不用 root、不折腾系统的方案</li></ul></div>
+    <div class="fit-skip"><div class="eyebrow">先别急着上</div><p>只想让老 iPhone 当副屏，或要求一台旧手机同时稳定跑很多重服务：本页不是为这两种情况准备的。</p></div>
+  </section>
+
+  <section class="scene-section" id="picks" aria-label="推荐方案">
+    <div class="section-head"><h2>先看这 4 个</h2><span class="count">按上手顺序排 · 不是付费排名</span></div>
+    <div class="pick-list"><article class="pick-card" id="pick-1"><div class="pick-index">01</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/ersinkoc-phonebox.html">PhoneBox 旧手机副屏面板</a></h3><span class="pick-role">最像第二块屏</span></div><div class="pick-meta"><span class="pick-repo">ersinkoc/phonebox</span><span>★ 19,506</span><span>JavaScript</span><span>手机 App</span></div><p class="pick-why">装一个安卓 App 和电脑端，就能把旧机做成实时面板：显示 CPU/GPU/内存、AI 用量与会话，还能放音量、快捷键等小组件，内置 160+ 种可拖拽小组件。</p><p class="pick-limit"><b>别忽略：</b>它不只是简单投屏，需要装电脑端并在局域网配对；Wi-Fi 默认关闭。它会读取本机系统与 AI 工具状态，别把面板直接暴露到公网。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/ersinkoc-phonebox.html">看中文详情 →</a><a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-2"><div class="pick-index">02</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Genymobile-scrcpy.html">scrcpy 投屏控制</a></h3><span class="pick-role">最稳的投屏控制</span></div><div class="pick-meta"><span class="pick-repo">Genymobile/scrcpy</span><span>★ 159,019</span><span>C</span><span>手机 App</span></div><p class="pick-why">把安卓画面投到电脑上，并用键盘鼠标直接操作；USB 或 Wi-Fi 都行。演示、回消息、整理手机文件时，不用一直低头戳小屏。</p><p class="pick-limit"><b>别忽略：</b>需要打开开发者选项和 USB 调试；它是投屏控制工具，不是把旧机变成独立电脑。无线连接最初通常仍要先用 USB 配对。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Genymobile-scrcpy.html">看中文详情 →</a><a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-3"><div class="pick-index">03</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/localsend-localsend.html">LocalSend 局域网传文件</a></h3><span class="pick-role">只拿来传文件</span></div><div class="pick-meta"><span class="pick-repo">localsend/localsend</span><span>★ 105,973</span><span>Dart</span><span>网络与下载</span></div><p class="pick-why">安卓、iPhone、Windows、macOS、Linux 互相发现，同一 Wi-Fi 下点选即传，文件不经过服务器。只想把旧机里的照片导出来，这是最轻的用法。</p><p class="pick-limit"><b>别忽略：</b>设备必须在同一局域网且能互相发现；有些公司或酒店 Wi-Fi 开了隔离会搜不到，这时可以试手机热点。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/localsend-localsend.html">看中文详情 →</a><a href="https://github.com/localsend/localsend" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-4"><div class="pick-index">04</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/termux-termux-app.html">Termux 手机终端</a></h3><span class="pick-role">愿意折腾的进阶</span></div><div class="pick-meta"><span class="pick-repo">termux/termux-app</span><span>★ 67,762</span><span>Java</span><span>手机 App</span></div><p class="pick-why">在安卓上得到 Linux 终端，可装 Python、Node，也能 SSH 连别的机器。配一台旧手机常亮，就是一个随身小终端。</p><p class="pick-limit"><b>别忽略：</b>主要面向安卓，推荐从 F-Droid 安装；要敲命令，适合程序员或愿意学的人，不是点开即用的图形 App。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/termux-termux-app.html">看中文详情 →</a><a href="https://github.com/termux/termux-app" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article></div>
+  </section>
+
+  <section class="scene-section" id="choose" aria-label="快速选择">
+    <div class="section-head"><h2>如果只想快速决定</h2><span class="count">点一行，跳到上面的方案</span></div>
+    <div class="decision-list"><a class="decision" href="#pick-1"><span class="decision-need">想让旧机当桌面状态副屏、AI 进度牌</span><span class="decision-arrow">→</span><span class="decision-pick">PhoneBox 旧手机副屏面板</span></a><a class="decision" href="#pick-2"><span class="decision-need">想用电脑鼠标键盘操作手机、做演示</span><span class="decision-arrow">→</span><span class="decision-pick">scrcpy 投屏控制</span></a><a class="decision" href="#pick-3"><span class="decision-need">只想偶尔从旧手机导照片到电脑</span><span class="decision-arrow">→</span><span class="decision-pick">LocalSend 局域网传文件</span></a><a class="decision" href="#pick-4"><span class="decision-need">想把它当随身 Linux 终端折腾</span><span class="decision-arrow">→</span><span class="decision-pick">Termux 手机终端</span></a></div>
+  </section>
+
+  <section class="scene-section" id="start" aria-label="上手步骤">
+    <div class="section-head"><h2>第一次上手，就按这几步</h2></div>
+    <ol class="scene-steps"><li>先想清楚用途：只是传文件，就只装 LocalSend；想当电脑副屏，再从 PhoneBox 官方 Releases 下载两端，先用数据线或同一 Wi-Fi 试配对。</li><li>安卓旧机长期插电前，先关掉不必要后台、调低屏幕亮度，试运行半天看看发热和电池是否正常。</li><li>涉及跨设备控制时，只在自家可信网络开启面板或无线调试；不用时把开发者调试、无线连接开关关掉。</li></ol>
+  </section>
+
+  <div class="scene-caution"><b>别忽略这几件事</b><ul><li>旧机电池老化就别长期满电插着；鼓包、异常发烫立即停用，安全比再利用重要。</li><li>PhoneBox 会读取本机系统与 AI 工具状态，面板别直接暴露到公网；也不要安装来历不明的“刷机包”。</li><li>ADB/无线调试只对可信设备开启，不需要时关闭。</li></ul></div>
+
+  <footer class="scene-foot">
+    <div class="scene-foot-nav">
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/">← 全部问题场景</a>
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/about.html">怎么选、数据口径与纠错</a>
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页</a>
+    </div>
+    <div class="scene-next"><span class="eyebrow">下一题</span><a href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/ai-coding-toolbox.html">AI 写代码总爱过度设计、聊完就忘？ →</a></div>
+  </footer>
+</article>
+
+</main>
+</body>
+</html>

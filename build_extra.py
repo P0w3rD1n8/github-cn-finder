@@ -63,7 +63,7 @@ def esc(s):
     return html_mod.escape(str(s), quote=True)
 
 
-def page(title, desc, body, canonical):
+def page(title, desc, body, canonical, extra_css=""):
     return (
         '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
@@ -73,7 +73,7 @@ def page(title, desc, body, canonical):
         f'<link rel="canonical" href="{esc(canonical)}">\n'
         f'<link rel="icon" href="{BASE}/icon.svg" type="image/svg+xml">\n'
         '<meta name="theme-color" content="#131211">\n'
-        f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}\n</style>\n"
+        f"<style>\n{bp.PAGE_CSS}{EXTRA_CSS}{extra_css}\n</style>\n"
         "</head>\n<body>\n"
         '<header class="site-head"><span class="logo">' + SITE + '</span>'
         f'<a class="back" href="{BASE}/">← 返回首页</a></header>\n'
@@ -368,9 +368,11 @@ def main():
     nxt = write_next_weekly()
     issues = weekly_pages(data)
     build_feed(issues)
+    import build_scenes as bs  # 延迟导入，避免与 build_scenes 的延迟导入形成循环
+    _, scene_extra, _ = bs.build_all(data)
 
     extra = [("c/", "weekly", "0.7"), ("timeline/", "weekly", "0.7"), ("subscribe/", "monthly", "0.6"),
-             ("ai/", "weekly", "0.9")]
+             ("ai/", "weekly", "0.9")] + scene_extra
     # 年度精选（人工策展页）
     try:
         _ann = json.load(open(os.path.join(ROOT, "annual.json"), encoding="utf-8"))

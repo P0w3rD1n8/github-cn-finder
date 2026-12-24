@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){var t="dark";try{var s=localStorage.getItem("gh_theme");t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}document.documentElement.dataset.theme=t;})();</script>
+<title>AI 写代码总爱过度设计、聊完就忘？｜AI 助手装备 - GitHub 中文发现器</title>
+<meta name="description" content="不换模型，先给编程助手换一套工作方式 装技能、补联网、省 token，再画清方案。这些不是新的大模型，而是给 Claude Code、Codex、Cursor 或 DSH 之类助手用的技能和工具。先选你最容易遇到的问题：不会查、写太多、记不住、日志太长，还是一讲方案就糊。">
+<link rel="canonical" href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/ai-coding-toolbox.html">
+<link rel="icon" href="https://p0w3rd1n8.github.io/github-cn-finder/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#131211">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--text2:#8b949e;--border:#30363d;--accent:#58a6ff;--star:#f0b429}
+html[data-theme="light"]{--bg:#f7f4ee;--card:#fffdf8;--text:#1f1b16;--text2:#6f6558;
+  --border:#ddd6c9;--accent:#b23a26;--star:#96501f;--nav:rgba(247,244,238,.94)}
+html[data-theme="dark"]{--bg:#131211;--card:#191817;--text:#e8e4dc;--text2:#9a958c;
+  --border:#2c2a27;--accent:#e2603c;--star:#c98a4b;--nav:rgba(19,18,17,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 0 40px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.site-head .logo{font-weight:700;font-size:15px}
+.site-head .back{margin-left:auto;font-size:13px;color:var(--text2)}
+.container{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;line-height:1.4;margin-bottom:4px}
+h1 .en{color:var(--text2);font-size:14px;font-weight:400}
+.meta-row{color:var(--text2);font-size:13px;margin:8px 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-row .tag{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+.meta-row .star{color:var(--star)}
+.desc{font-size:15px;margin:0 0 18px}
+.detail{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:13.5px;white-space:pre-wrap;margin-bottom:18px}
+.detail-tip{font-size:12px;color:var(--text2);margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.btn{display:inline-block;background:var(--accent);color:#0d1117;font-weight:600;padding:10px 18px;border-radius:10px;font-size:14px}
+.btn.ghost{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+.foot-note{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:12px;margin-top:24px}
+footer{text-align:center;font-size:12px;color:var(--text2);margin-top:32px}
+.list-item{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed var(--border)}
+.list-item .nm{font-weight:600;font-size:14.5px}
+.list-item .ds{color:var(--text2);font-size:13px;flex:1}
+.list-item .st{color:var(--star);font-size:12px;white-space:nowrap}
+.related{margin:22px 0 4px;border-top:1px dashed var(--border);padding-top:16px}
+.related h2{font-size:16px;margin-bottom:8px}
+.related .list-item{padding:7px 0}
+.related-more{display:inline-block;margin-top:8px;font-size:13px}
+/* v1.33.3：搜索落地页的回站入口——从搜索引擎进来的人只看一页就走 */
+/* v1.38.3：项目数据块（服务端渲染，爬虫也能看到真实数字） */
+.stats{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.stats h2{font-size:15px;margin:0 0 12px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.stat-grid>div{text-align:center}
+.stat-grid b{display:block;font-size:16px;color:var(--text);font-weight:700}
+.stat-grid span{font-size:11.5px;color:var(--text2)}
+.stats .note{font-size:11.5px;color:var(--text2);margin:12px 0 0;line-height:1.6}
+.site-promo{margin:22px 0 6px;padding:14px 16px;background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:10px}
+.site-promo .sp-title{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.site-promo .sp-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.site-promo .sp-links{display:flex;flex-wrap:wrap;gap:8px}
+.site-promo .sp-btn{font-size:13px;padding:7px 12px;border-radius:999px;text-decoration:none;
+  background:var(--accent);color:#fff;white-space:nowrap}
+.site-promo .sp-btn.ghost{background:#21262d;color:var(--text);border:1px solid var(--border)}
+.docs{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:18px 0}
+.docs h2{font-size:16px;margin-bottom:10px}
+.docs .blk{margin-bottom:12px}
+.docs .blk:last-of-type{margin-bottom:0}
+.docs .lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.docs p{font-size:13.5px}
+.docs ul,.docs ol{padding-left:20px;font-size:13.5px}
+.docs li{margin:3px 0}
+.docs code{background:#1f2630;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#7ee787}
+.docs .foot{font-size:12px;color:var(--text2);border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+html[data-theme="light"] .docs code{background:#efe8da;border-color:var(--border);color:#1f6b3a}
+h1{font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;font-weight:600}
+/* v1.49.0 纸上目录：详情页去盒子，改细线与反白按钮 */
+:root{--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace}
+.site-head{background:var(--bg);border-bottom:1px solid var(--border)}
+.site-head .logo{font-family:var(--serif);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.container{max-width:820px;padding:28px 16px}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35}
+h1 .en{font-family:var(--mono);font-size:12.5px;font-weight:400}
+.meta-row{-webkit-font-smoothing:auto}
+.meta-row .tag{background:none;border:0;border-radius:0;padding:0;color:var(--text2);font-size:12px}
+.meta-row .tag + .tag:before{content:"· ";color:var(--border)}
+.desc{font-size:15px;line-height:1.75;margin:0 0 20px}
+.detail{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin-bottom:20px}
+.detail-tip{color:var(--text2);border-top:0;padding-top:8px;margin-top:8px}
+.btn{background:var(--text);color:var(--bg);border-radius:0;padding:11px 20px;font-weight:500;font-size:13.5px;letter-spacing:.02em}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--text);opacity:1}
+.stats{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-radius:0;padding:16px 0;margin:0 0 20px}
+.stats h2{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--text2);margin:0 0 14px}
+.stat-grid b{font-family:var(--mono);font-size:17px;font-weight:500}
+.stat-grid span{font-size:11px;color:var(--text2)}
+.stats .note{font-size:11.5px;border-top:1px solid var(--border);padding-top:10px;margin:14px 0 0}
+.related{margin:30px 0 4px;border-top:1px solid var(--text);padding-top:14px}
+.related h2{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.list-item{border-bottom:1px solid var(--border)}
+.list-item .st{font-family:var(--mono);font-size:11px}
+.related-more{margin-top:12px;font-size:12.5px}
+.site-promo{margin:26px 0 6px;padding:16px 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+.site-promo .sp-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px}
+.site-promo .sp-btn{background:var(--text);color:var(--bg);border-radius:0;padding:8px 16px;font-size:12.5px}
+.site-promo .sp-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.docs{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:16px 0;margin:20px 0}
+.docs h2{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:12px}
+.docs .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;font-weight:500}
+.docs code{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;
+  color:var(--text);font-family:var(--mono);font-size:12px;padding:0 2px}
+.docs .foot{border-top:1px solid var(--border)}
+.foot-note{border-top:1px solid var(--border)}
+
+.cards{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.c-item{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0}
+.c-item .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-item .zh{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--text)}
+.c-item .repo{font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.c-item .st{margin-left:auto;color:var(--star);font-size:10.5px;font-family:var(--mono)}
+.c-item .d{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.65}
+.c-item a{color:inherit;text-decoration:none}
+.c-item:hover{border-color:var(--text)}
+.intro{background:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  border-left:0;border-radius:0;padding:12px 0;font-size:12.5px;line-height:1.75;color:var(--text2);margin:14px 0}
+.note{font-size:11.5px;color:var(--text2);margin-top:10px}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0}
+.coll-card{background:none;border:0;border-top:1px solid var(--border);border-radius:0;
+  padding:14px 0;text-decoration:none;color:var(--text)}
+.coll-card:first-child{border-top:0}
+.coll-card:hover{border-color:var(--text)}
+.coll-card h2{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 4px}
+.coll-card p{font-size:12.5px;color:var(--text2);margin:0;line-height:1.65}
+.issue{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 0;margin:0}
+.issue a{color:var(--accent);text-decoration:none}
+.issue .date{font-family:var(--mono);color:var(--text2);font-size:10.5px;margin-left:8px}
+ol.rank{padding-left:22px;font-size:13.5px;line-height:1.9}
+ol.rank .st{color:var(--star);font-family:var(--mono);font-size:11px}
+.delta{color:#3f7f46;font-weight:600}
+nav.sub{margin:18px 0 0;font-size:13px}
+nav.sub a{color:var(--accent);text-decoration:none;margin-right:16px}
+
+/* 问题场景 / 关于：延续首页「纸上目录」的暖纸、宋体、细线与砖红 */
+.container{max-width:900px;padding:36px 22px 70px}
+.eyebrow,.scene-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--text2);line-height:1.5}
+.scene-kicker .accent{color:var(--accent)}
+.scene-kicker .sep{margin:0 6px;opacity:.55}
+.scene-hero{padding:8px 0 30px;border-bottom:1px solid var(--border)}
+.scene-hero h1{font-family:var(--serif);font-size:clamp(31px,5.2vw,50px);line-height:1.22;font-weight:600;
+  letter-spacing:-.012em;margin:15px 0 8px;text-wrap:balance}
+.scene-subtitle{font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);line-height:1.55;
+  color:var(--text2);font-weight:400;margin:0 0 20px;text-wrap:balance}
+.scene-deck{font-size:15.5px;line-height:1.92;max-width:45em;color:var(--text)}
+.scene-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.scene-meta b{color:var(--text);font-weight:500}
+.scene-fit{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;padding:25px 0 27px;border-bottom:1px solid var(--border)}
+.scene-fit .eyebrow{margin-bottom:11px;color:var(--accent)}
+.scene-fit ul{list-style:none;margin:0;padding:0}
+.scene-fit li{position:relative;padding-left:17px;margin:7px 0;font-size:13.5px;line-height:1.8;color:var(--text)}
+.scene-fit li:before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--accent)}
+.scene-fit .fit-skip p{font-size:13px;line-height:1.82;color:var(--text2)}
+.scene-section{padding:33px 0 2px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.section-head h2,.scene-section>h2{font-family:var(--serif);font-size:23px;line-height:1.4;font-weight:600;margin:0}
+.section-head .count{font-family:var(--mono);font-size:10.5px;color:var(--text2);white-space:nowrap}
+.pick-list{border-top:1px solid var(--text)}
+.pick-card{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:25px 0 26px;border-bottom:1px solid var(--border)}
+.pick-index{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:7px;letter-spacing:.02em}
+.pick-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 13px}
+.pick-head h3{font-family:var(--serif);font-size:22px;line-height:1.38;font-weight:600;margin:0}
+.pick-head h3 a{color:var(--text);text-decoration:none}
+.pick-head h3 a:hover{color:var(--accent);text-decoration:none}
+.pick-role{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.02em;line-height:1.5;
+  color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pick-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:7px}
+.pick-meta .pick-repo{color:var(--text2)}
+.pick-why{font-size:14.5px;line-height:1.9;margin:12px 0 0}
+.pick-limit{font-size:12.5px;line-height:1.8;color:var(--text2);margin:10px 0 0;padding-left:12px;border-left:2px solid var(--accent);max-width:48em}
+.pick-limit b{color:var(--accent);font-weight:600}
+.pick-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:11px;font-size:12px}
+.pick-links a{color:var(--accent);text-decoration:none}
+.pick-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.decision-list{border-top:1px solid var(--border)}
+.decision{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(130px,auto);align-items:baseline;gap:8px;
+  padding:13px 2px;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.7}
+.decision:hover{color:var(--accent);text-decoration:none}
+.decision-arrow{color:var(--text2);font-family:var(--mono);font-size:11px;text-align:center}
+.decision-pick{color:var(--accent);font-size:12.5px;text-align:right}
+.scene-steps{list-style:none;counter-reset:scene-step;margin:5px 0 0;padding:0;border-top:1px solid var(--border)}
+.scene-steps li{counter-increment:scene-step;display:grid;grid-template-columns:34px 1fr;gap:12px;
+  padding:15px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.85}
+.scene-steps li:before{content:counter(scene-step,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;
+  color:var(--accent);padding-top:4px;letter-spacing:.03em}
+.scene-caution{margin:28px 0 0;padding:17px 19px;background:var(--card);border-left:2px solid var(--accent)}
+.scene-caution>b{display:block;font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:6px}
+.scene-caution ul{margin:0;padding-left:18px}
+.scene-caution li{font-size:12.5px;line-height:1.85;color:var(--text2);margin:4px 0}
+.scene-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-top:40px;padding-top:18px;border-top:1px solid var(--text);font-size:12.5px}
+.scene-foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.scene-foot-nav a{color:var(--text2);text-decoration:none}
+.scene-foot-nav a:hover{color:var(--accent)}
+.scene-next{display:flex;flex-direction:column;gap:4px;max-width:430px}
+.scene-next a{color:var(--text);font-family:var(--serif);font-size:15px;text-decoration:none;line-height:1.55}
+.scene-next a:hover{color:var(--accent)}
+.scene-index-hero{padding:10px 0 29px;border-bottom:1px solid var(--border)}
+.scene-index-hero h1{font-family:var(--serif);font-size:clamp(34px,5.6vw,56px);line-height:1.2;letter-spacing:-.014em;margin:15px 0 17px;font-weight:600}
+.scene-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:8px 0 0}
+.scene-card{display:flex;flex-direction:column;min-height:235px;padding:21px 0 20px;border-top:1px solid var(--border);
+  color:var(--text);text-decoration:none}
+.scene-card:nth-child(-n+2){border-top:1px solid var(--text)}
+.scene-card:hover{color:var(--text);text-decoration:none}
+.scene-card-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;color:var(--text2);letter-spacing:.04em}
+.scene-card-top .num{color:var(--accent)}
+.scene-card h2{font-family:var(--serif);font-size:22px;line-height:1.42;font-weight:600;margin:16px 0 5px;text-wrap:balance}
+.scene-card-title{font-family:var(--serif);font-size:14.5px;line-height:1.65;color:var(--text2);margin-bottom:13px}
+.scene-card-promise{font-size:12.5px;line-height:1.75;color:var(--text);margin:0 0 18px}
+.scene-card:hover h2{color:var(--accent)}
+.scene-card-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px;
+  border-top:1px dashed var(--border);font-family:var(--mono);font-size:10.5px;color:var(--text2)}
+.scene-card-foot .arrow{color:var(--accent);font-size:15px}
+.scene-index-note{margin-top:26px;padding:18px 0 0;border-top:1px solid var(--border);font-size:13px;line-height:1.85;color:var(--text2)}
+.scene-index-note b{color:var(--text);font-weight:500}
+.about-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--border);padding:26px 0 24px}
+.about-fact{padding:0 20px;border-left:1px solid var(--border)}
+.about-fact:first-child{padding-left:0;border-left:0}
+.about-fact span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--text2);margin-bottom:5px}
+.about-fact b{display:block;font-family:var(--serif);font-size:29px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
+.about-fact b.small{font-size:17px;line-height:1.9;white-space:nowrap}
+.about-toc{display:flex;flex-wrap:wrap;gap:6px 19px;padding:18px 0 0;font-family:var(--mono);font-size:10.5px}
+.about-toc a{color:var(--text2);text-decoration:none}
+.about-toc a:hover{color:var(--accent)}
+.prose{font-size:14px;line-height:1.92}
+.prose p{margin:0 0 12px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{font-weight:600;color:var(--text)}
+.prose ul,.prose ol{margin:5px 0 0;padding-left:21px}
+.prose li{margin:8px 0;padding-left:2px}
+.prose li::marker{color:var(--accent);font-family:var(--mono);font-size:11px}
+.prose .muted{color:var(--text2);font-size:13px}
+.prose code{font-family:var(--mono);font-size:11.5px;color:var(--text);border-bottom:1px solid var(--border);padding:0 2px}
+.about-callout{margin:8px 0 0;padding:15px 17px;background:var(--card);border-left:2px solid var(--accent);font-size:13px;line-height:1.85;color:var(--text2)}
+.about-callout b{color:var(--text);font-weight:600}
+.about-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.about-actions .btn{padding:10px 17px;font-size:13px}
+.about-small-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;margin:0 0 16px}
+.about-small-links a{color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px}
+.about-small-links a:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:680px){
+  .container{padding:26px 17px 56px}
+  .scene-fit{grid-template-columns:1fr;gap:20px;padding:21px 0}
+  .scene-index-grid{grid-template-columns:1fr}
+  .scene-card{min-height:0;padding:19px 0 18px}
+  .scene-card:nth-child(2){border-top:1px solid var(--border)}
+  .about-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
+  .about-fact:nth-child(3){padding-left:0;border-left:0}
+  .about-fact b{font-size:26px}
+  .about-fact b.small{font-size:16px}
+  .pick-card{grid-template-columns:30px 1fr;gap:8px}
+  .pick-head h3{font-size:20px}
+  .pick-index{padding-top:5px}
+  .decision{grid-template-columns:1fr auto;gap:2px 10px}
+  .decision-arrow{display:none}
+  .decision-pick{grid-column:1/-1;text-align:left;font-size:12px}
+  .scene-foot{gap:18px}
+}
+@media(max-width:400px){
+  .pick-head h3{font-size:18.5px}
+  .pick-role{font-size:9.5px}
+}
+
+</style>
+</head>
+<body>
+<header class="site-head"><span class="logo">GitHub 中文发现器</span><a class="back" href="https://p0w3rd1n8.github.io/github-cn-finder/">← 返回首页</a></header>
+<main class="container">
+
+<article class="scene" data-scene="ai-coding-toolbox">
+  <header class="scene-hero">
+    <div class="scene-kicker"><span class="accent">AI 助手装备</span><span class="sep">/</span>问题 02 · 共 08</div>
+    <h1>AI 写代码总爱过度设计、聊完就忘？</h1>
+    <p class="scene-subtitle">不换模型，先给编程助手换一套工作方式</p>
+    <p class="scene-deck">这些不是新的大模型，而是给 Claude Code、Codex、Cursor 或 DSH 之类助手用的技能和工具。先选你最容易遇到的问题：不会查、写太多、记不住、日志太长，还是一讲方案就糊。</p>
+    <div class="scene-meta"><span>人工核对 <b>2026-12-24</b></span><span>星标与仓库数据 <b>2026-12-24</b></span><span><b>5</b> 个方案</span></div>
+  </header>
+
+  <section class="scene-fit" aria-label="适用与不适用">
+    <div class="fit-good"><div class="eyebrow">适合你，如果</div><ul><li>你已经在用至少一个能读文件、跑命令或支持技能的 AI 助手</li><li>愿意按项目 README 安装，而不是复制一段来路不明的脚本</li><li>想提升结果质量，不只追求更短的生成时间</li></ul></div>
+    <div class="fit-skip"><div class="eyebrow">先别急着上</div><p>还没开始用编码 Agent，先把一个基础助手跑顺更重要。技能不是模型，效果仍取决于模型、项目和你给的上下文。</p></div>
+  </section>
+
+  <section class="scene-section" id="picks" aria-label="推荐方案">
+    <div class="section-head"><h2>先看这 5 个</h2><span class="count">按上手顺序排 · 不是付费排名</span></div>
+    <div class="pick-list"><article class="pick-card" id="pick-1"><div class="pick-index">01</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Panniantong-Agent-Reach.html">Agent Reach 全网搜索技能</a></h3><span class="pick-role">让它真的能查资料</span></div><div class="pick-meta"><span class="pick-repo">Panniantong/Agent-Reach</span><span>★ 123,340</span><span>Python</span><span>开发者工具</span></div><p class="pick-why">开源本地版覆盖 B站、V2EX、GitHub、YouTube、网页搜索等 14 个渠道，可读正文、评论、字幕或转写，通过命令行或 MCP 接进助手，默认只读。</p><p class="pick-limit"><b>别忽略：</b>需要 Python、uv 和能执行本地命令的 Agent；部分渠道要自己登录或额外 Key，访问网站还需网络可达。只从官方仓库安装，PyPI 上的同名包不是它。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/Panniantong-Agent-Reach.html">看中文详情 →</a><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-2"><div class="pick-index">02</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/DietrichGebert-ponytail.html">Ponytail 最小实现编码技能</a></h3><span class="pick-role">先别写，写就写最少</span></div><div class="pick-meta"><span class="pick-repo">DietrichGebert/ponytail</span><span>★ 219,090</span><span>JavaScript</span><span>开发者工具</span></div><p class="pick-why">给编码助手立规矩：先读代码流、查仓库有没有现成的、标准库能不能做，最后才写最小且可验证的实现，不省错误处理、安全和测试；支持不同强度。</p><p class="pick-limit"><b>别忽略：</b>它是提示词技能，不是自动重构器。README 里少写 53% 代码、省 45% token 是作者自测，不代表你的项目也能省这么多；Claude Code/Codex 有插件入口，其他助手要手动接。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/DietrichGebert-ponytail.html">看中文详情 →</a><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-3"><div class="pick-index">03</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/rtk-ai-rtk.html">RTK 终端输出压缩器</a></h3><span class="pick-role">日志太长，先压缩再喂模型</span></div><div class="pick-meta"><span class="pick-repo">rtk-ai/rtk</span><span>★ 91,006</span><span>Rust</span><span>开发者工具</span></div><p class="pick-why">把 pytest、npm test、cargo test、git diff 等 100+ 命令的输出在交给 Agent 前压成关键信息，rtk gain 能看实际省了多少；重度命令行编码的用户收益最直观。</p><p class="pick-limit"><b>别忽略：</b>不是所有命令都固定省 60–90%。许可要留意：GitHub 元数据虽标 Apache-2.0，完整版还含 BUSL-1.1 的 pipeline engine，纯 Apache-2.0 版本是 rtk-oss，二开或商用前看清。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/rtk-ai-rtk.html">看中文详情 →</a><a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-4"><div class="pick-index">04</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/tt-a1i-archify.html">Archify 交互图表技能</a></h3><span class="pick-role">把方案和改动讲成图</span></div><div class="pick-meta"><span class="pick-repo">tt-a1i/archify</span><span>★ 113,814</span><span>JavaScript</span><span>开发者工具</span></div><p class="pick-why">把一句话、PR 或代码库变成可交互、可离线打开的架构/流程/时序图，支持 10 种图与 8 套风格，还能导出 Excalidraw、PPTX、长图、PDF。</p><p class="pick-limit"><b>别忽略：</b>要靠支持技能的 Agent 生成，复杂代码库图仍需你校对；默认有可关闭的联网更新提示。README 有赞助内容，核心技能是 Apache-2.0。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/tt-a1i-archify.html">看中文详情 →</a><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article><article class="pick-card" id="pick-5"><div class="pick-index">05</div><div class="pick-main"><div class="pick-head"><h3><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/thedotmack-claude-mem.html">Claude Mem 记忆扩展</a></h3><span class="pick-role">让它记住上一个会话</span></div><div class="pick-meta"><span class="pick-repo">thedotmack/claude-mem</span><span>★ 124,004</span><span>TypeScript</span><span>开发者工具</span></div><p class="pick-why">给 Claude 类工具增加跨会话的长期记忆，记住项目上下文和偏好，下次不用从头解释。</p><p class="pick-limit"><b>别忽略：</b>主要面向 Claude Code / Claude 桌面版，别指望换个 Agent 还能沿用全部记忆；记忆涉及项目内容，先看隐私与存储说明，敏感仓库慎用。</p><div class="pick-links"><a href="https://p0w3rd1n8.github.io/github-cn-finder/p/thedotmack-claude-mem.html">看中文详情 →</a><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">GitHub 原仓库 ↗</a></div></div></article></div>
+  </section>
+
+  <section class="scene-section" id="choose" aria-label="快速选择">
+    <div class="section-head"><h2>如果只想快速决定</h2><span class="count">点一行，跳到上面的方案</span></div>
+    <div class="decision-list"><a class="decision" href="#pick-1"><span class="decision-need">我要它查网页、看视频字幕、搜资料</span><span class="decision-arrow">→</span><span class="decision-pick">Agent Reach 全网搜索技能</span></a><a class="decision" href="#pick-2"><span class="decision-need">我受够了它写几百行只为一个十行需求</span><span class="decision-arrow">→</span><span class="decision-pick">Ponytail 最小实现编码技能</span></a><a class="decision" href="#pick-3"><span class="decision-need">上下文被测试日志和 diff 撑爆</span><span class="decision-arrow">→</span><span class="decision-pick">RTK 终端输出压缩器</span></a><a class="decision" href="#pick-4"><span class="decision-need">方案散在聊天里，想给同事看张图</span><span class="decision-arrow">→</span><span class="decision-pick">Archify 交互图表技能</span></a><a class="decision" href="#pick-5"><span class="decision-need">每次开新会话都要重新讲项目背景</span><span class="decision-arrow">→</span><span class="decision-pick">Claude Mem 记忆扩展</span></a></div>
+  </section>
+
+  <section class="scene-section" id="start" aria-label="上手步骤">
+    <div class="section-head"><h2>第一次上手，就按这几步</h2></div>
+    <ol class="scene-steps"><li>先只装一个：最痛的问题是联网查资料就装 Agent-Reach，是代码写太多就装 Ponytail。在一个小任务里试，不要一次把五个都装进同一工作区。</li><li>安装前把官方 README/安装说明打开，核对仓库名与来源；涉及登录的渠道由自己授权，先用小号或只读权限。</li><li>在同一类任务上做对照：记录结果对不对、返工几次、token 用量和耗时。作者 benchmark 只是参考，不合适就卸载或关掉。</li></ol>
+  </section>
+
+  <div class="scene-caution"><b>别忽略这几件事</b><ul><li>技能/插件可能让 Agent 读本地文件或执行命令。只装可信来源，先看它会读哪些目录、是否联网、会不会改配置；公司仓库先确认合规。</li><li>记忆类工具会保存项目上下文；机密代码、客户数据、密钥不要交给任何未获批准的第三方云模型或同步服务。</li><li>不同 Agent 的安装方式不一样，过期教程可能装错；工具更新后先读官方说明。</li></ul></div>
+
+  <footer class="scene-foot">
+    <div class="scene-foot-nav">
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/">← 全部问题场景</a>
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/about.html">怎么选、数据口径与纠错</a>
+      <a href="https://p0w3rd1n8.github.io/github-cn-finder/">回首页</a>
+    </div>
+    <div class="scene-next"><span class="eyebrow">下一题</span><a href="https://p0w3rd1n8.github.io/github-cn-finder/scenes/local-ai-zero-api.html">不交月费，在自己电脑上跑 AI？ →</a></div>
+  </footer>
+</article>
+
+</main>
+</body>
+</html>
