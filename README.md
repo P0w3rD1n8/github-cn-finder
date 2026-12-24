@@ -67,7 +67,7 @@ python build_timeline.py
 
 ## 版本历史
 
-- **v1.54.0（2026-12-24）**：首页与导航新增“按问题找工具”入口；上线 8 个问题场景页（36 条有理由的推荐）与“关于与数据口径”页；搜索新增约 50 条口语/近义表达映射、精确短语匹配和无结果建议；修复 960–1040px 桌面留白；Service Worker v75。
+- **v1.54.0（2026-12-24）**：首页与导航新增“按问题找工具”入口；上线 8 个问题场景页（36 条有理由的推荐）与“关于与数据口径”页；搜索新增约 50 条口语/近义表达映射、精确短语匹配和无结果建议；修复 960–1199px 桌面留白；Service Worker v75。
 - **v1.53.0（2026-12-23）**：精选库 205 → 217，新增 Agent Reach、Archify、HyperFrames、RTK、DBX、Unlimited-OCR、花叔 Design、Toonflow、PdfCraft、OpenLogi、PhoneBox、安全审计技能；Service Worker v74。
 - **v1.52.0（2026-12-19）**：精选库 193 → 205，新增 12 个项目；刷新仓库数据与详情页；Service Worker v73。
 - **v1.51.0（2026-12-10）**：AI 技能库 97 条复查；Service Worker v72。
