@@ -449,7 +449,7 @@ def _about_page(payload, data, repo_meta):
   <div class="section-head"><h2>谁在维护，不是什么</h2><span class="count">ABOUT / 01</span></div>
   <div class="prose">
     <p>这是一个个人兴趣项目，和 GitHub 官方没有关系，也不是 GitHub 中文版或被收录项目的代理。你可以把这里当作一份持续更新的中文选品笔记；发现错误、想推荐好项目，欢迎直接反馈。</p>
-    <p class="muted">站内有本地小工具版本，也有可离线阅读的网页。本站不是任何被收录项目的作者或赞助方，页面上的 GitHub 版权与许可以原仓库为准。</p>
+    <p class="muted">页面可离线阅读；本站不是任何被收录项目的作者或赞助方，页面上的 GitHub 版权与许可以原仓库为准。</p>
   </div>
 </section>
 
