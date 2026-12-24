@@ -1,0 +1,17 @@
+# Python / build caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Local tooling, temporary downloads and browser test output
+.pylibs/
+.tmp-*/
+.tmp-*
+_tmp/
+_tools/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
