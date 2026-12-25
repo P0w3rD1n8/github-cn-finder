@@ -45,29 +45,42 @@
    版本 v51（v1.40.0）：首页新增「涨星 Top 5」自动板块（数据每天变）。
    版本 v59（v1.45.0）：新增「AI 技能库」子页 ai/（56 个 skill / 插件 / MCP，按平台 + 用途筛选）。
    版本 v61（v1.45.2）：技能页加收藏（独立存储，不混进项目收藏）；「我的」新增「AI 技能收藏」分组；仓库地址改成带 ↗ 的胶囊。
-   版本 v62（v1.45.3）：收藏加写保护（读不出来不写、写完读回核对、坏值先备份）；技能收藏可导出 / 收藏码（GCA1）。 */
-const CACHE = "gh-cn-v75";
+   版本 v62（v1.45.3）：收藏加写保护（读不出来不写、写完读回核对、坏值先备份）；技能收藏可导出 / 收藏码（GCA1）。
+   版本 v76（v1.54.1）：升级时页面与数据先向网络要新版本，旧缓存只作回退；超过 3 秒先显示缓存页并明确提示
+   「当前显示的是缓存页」，不再让旧首页悄悄顶班；超时后网络若返回新内容，会后台写回缓存并通知页面刷新。 */
+const CACHE = "gh-cn-v76";
 const ASSETS = ["./", "./index.html", "./data.js", "./qrcode.min.js", "./manifest.json", "./icon.svg",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.svg", "./icon-maskable-512.png",
   "./list.html", "./updates.json", "./ai/index.html"];
+/* v76：这些是页面或会变的数据，升级时必须先向网络要新的；只有网络拿不到才退回旧缓存。
+   图标、二维码库这类静态资源仍先继承旧缓存。 */
+const FRESH_ASSETS = ["./", "./index.html", "./data.js", "./list.html", "./updates.json", "./ai/index.html"];
+const INSTALL_FRESH_TIMEOUT = 10000;
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // 先继承旧缓存里已有的同一资源（避免升级后短暂丢资源），没有的再走网络
-    const oldCaches = await caches.keys();
+    const oldCaches = (await caches.keys()).filter(k => k !== CACHE);
     await Promise.allSettled(ASSETS.map(async asset => {
-      let got = false;
-      for (const old of oldCaches){
-        if (old === CACHE) continue;
+      const freshFirst = FRESH_ASSETS.indexOf(asset) !== -1;
+      // v76：页面/数据先要网络，不能沿用旧脚本「旧缓存先命中就直接用」的做法，
+      // 否则新 SW 安装完，缓存里还是上一版首页。
+      if (freshFirst){
         try{
-          const hit = await caches.match(new Request(asset), {cacheName: old});
-          if (hit){ await cache.put(asset, hit); got = true; break; }
+          const res = await fetchWithTimeout(asset, INSTALL_FRESH_TIMEOUT, "reload");
+          if (res && res.ok){ await cache.put(asset, res); return; }
         }catch(err){}
       }
-      if (got) return;
+      // 静态资源先继承旧缓存里已有的（避免升级后短暂丢资源），没有的再走网络
+      for (const old of oldCaches){
+        try{
+          const hit = await caches.match(new Request(asset), {cacheName: old});
+          if (hit){ await cache.put(asset, hit); return; }
+        }catch(err){}
+      }
+      if (freshFirst) return;
       try{
-        const res = await fetchWithTimeout(asset, 8000);
+        const res = await fetchWithTimeout(asset, 8000, "reload");
         if (res && res.ok) await cache.put(asset, res);
       }catch(err){ /* 单个资源失败不阻断整个 SW 激活 */ }
     }));
@@ -92,35 +105,118 @@ self.addEventListener("fetch", e => {
   // 背景：安卓 Edge 上 stale-while-revalidate 会先给旧页面，用户要连刷好几次才看到新版。
   // 改成「先要网络（绕过 HTTP 缓存），超时或离线才回缓存」，一次刷新就能拿到新版。
   const isNav = e.request.mode === "navigate";
+  const isHtml = isNav || u.pathname.endsWith(".html") || u.pathname.endsWith("/");
   if (isNav || u.pathname.endsWith("/index.html") || u.pathname.endsWith("/data.js")) {
-    e.respondWith(networkFirst(e.request, isNav ? 3000 : 2500, "reload"));
+    e.respondWith(networkFirst(e.request, isNav ? 3000 : 2500, "reload", isHtml));
     return;
   }
   if (u.pathname.endsWith("/updates.json")) {   // v1.29.0：更新记录数据，同样要新
-    e.respondWith(networkFirst(e.request, 3000, "reload"));
+    e.respondWith(networkFirst(e.request, 3000, "reload", false));
     return;
   }
   if (u.pathname.endsWith("/repos.json")) {      // 实时数据：network-first（3 秒超时回退缓存），保证 star 是最新的
-    e.respondWith(networkFirst(e.request, 3000, "reload"));
+    e.respondWith(networkFirst(e.request, 3000, "reload", false));
     return;
   }
   e.respondWith(fromCacheOrNetwork(e.request));
 });
 
-async function networkFirst(req, timeout, cacheMode){
+async function networkFirst(req, timeout, cacheMode, isHtml){
+  // v76：超时不再丢掉还在路上的网络请求。先把缓存给用户（页面带「当前是缓存页」提示），
+  // 网络稍后返回新内容时后台写回缓存，并通知页面（旧页面收到 APP_UPDATED 会提示刷新或自动刷新）。
+  let settled = false;
+  const net = fetch(req, cacheMode ? {cache: cacheMode} : undefined).then(res => {
+    settled = true;
+    return res;
+  }, () => {
+    settled = true;
+    return null;
+  });
+  let first = null;
   try{
-    const res = await fetchWithTimeout(req, timeout || 3000, cacheMode);
-    if (res && res.ok){
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(()=>{});
-      return res;
-    }
-  }catch(err){}
+    first = await Promise.race([
+      net,
+      new Promise(resolve => setTimeout(() => resolve(null), timeout || 3000))
+    ]);
+  }catch(err){ first = null; }
+  if (first && first.ok){
+    cachePut(req, first.clone());
+    return first;
+  }
   const cached = await caches.match(req);
-  if (cached) return cached;
+  if (cached){
+    if (!settled && !first){
+      // 超时了但网络还在路上：等它回来再后台更新，不阻塞本次返回
+      net.then(res => { if (res && res.ok) backgroundUpdate(req, res, isHtml); });
+    }
+    return isHtml ? await withStaleHint(cached) : cached;
+  }
+  if (!settled){
+    // 没有缓存可退（首次访问）：只能接着等这次的网络请求，不能 3 秒就丢个 503 白页
+    const late = await net;
+    if (late && late.ok){
+      cachePut(req, late.clone());
+      return late;
+    }
+  }
   return new Response("离线状态：实时数据暂不可用，请联网后刷新重试", {
     status: 503, headers: {"Content-Type": "text/plain;charset=utf-8"}
   });
+}
+
+function cachePut(req, res){
+  try{
+    putCached(req, res).catch(()=>{});
+  }catch(err){}
+}
+
+/* v76：首页有两个等价地址（./ 与 ./index.html），更新时两份一起写，避免一份新一份旧。 */
+async function putCached(req, res){
+  const cache = await caches.open(CACHE);
+  const url = new URL(req.url, self.location.href);
+  const root = new URL("./", self.registration.scope).href;
+  const indexHref = new URL("./index.html", self.registration.scope).href;
+  if (url.href === root || url.href === indexHref){
+    await Promise.all([cache.put(root, res.clone()), cache.put(indexHref, res.clone())]);
+  }else{
+    await cache.put(req, res);
+  }
+}
+
+async function backgroundUpdate(req, res, isHtml){
+  try{
+    const old = await caches.match(req);
+    let changed = false;
+    if (old && isHtml){
+      try{
+        const before = await old.clone().text();
+        const after = await res.clone().text();
+        changed = before !== after;
+      }catch(err){}
+    }
+    await putCached(req, res.clone());
+    if (changed){
+      const cs = await self.clients.matchAll({type: "window", includeUncontrolled: true});
+      cs.forEach(client => client.postMessage({type: "APP_UPDATED", reason: "background-refresh"}));
+    }
+  }catch(err){}
+}
+
+/* v76：超时/离线回退到缓存页时，在页面顶部插入一条明确提示；不改动缓存里的原页面。 */
+async function withStaleHint(resp){
+  try{
+    const ct = resp.headers.get("content-type") || "";
+    if (ct.indexOf("text/html") === -1) return resp;
+    const html = await resp.clone().text();
+    if (html.indexOf('id="ghcn-stale-bar"') !== -1) return resp;
+    const bar = '<div id="ghcn-stale-bar" role="status" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:10px;max-width:94vw;padding:8px 12px;border-radius:0 0 10px 10px;background:#b23a26;color:#fff;font:13px/1.5 -apple-system,BlinkMacSystemFont,\'Segoe UI\',\'PingFang SC\',\'Microsoft YaHei\',sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)"><span>当前显示的是缓存页（网络较慢或离线）</span><button type="button" onclick="location.reload()" style="background:#fff;color:#b23a26;border:none;border-radius:6px;padding:4px 10px;font:inherit;font-weight:600;cursor:pointer">点此刷新</button><button type="button" aria-label="关闭提示" onclick="this.parentNode.remove()" style="background:transparent;color:#fff;border:none;padding:2px 4px;font:inherit;cursor:pointer">✕</button></div>';
+    const out = /<\/body\s*>/i.test(html) ? html.replace(/<\/body\s*>/i, bar + '</body>') : html + bar;
+    const headers = new Headers(resp.headers);
+    headers.delete("content-length");
+    headers.delete("content-encoding");
+    headers.delete("content-range");
+    return new Response(out, {status: resp.status, statusText: resp.statusText, headers});
+  }catch(err){ return resp; }
 }
 
 async function fromCacheOrNetwork(req){
