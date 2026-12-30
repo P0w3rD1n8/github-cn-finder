@@ -1,7 +1,7 @@
 # GitHub 中文发现器 🧭
 
 > 用中文，把开源软件挑明白
-> 当前版本：**v1.54.1**（2026-12-25）
+> 当前版本：**v1.55.0**（2026-12-30）
 
 一个面向中文用户的 GitHub 开源项目发现网站：把优质项目的中文介绍、适用场景、上手步骤和国内镜像入口放在一起，让不熟悉英文或编程的人也能先看明白，再决定要不要装、去哪儿找。
 
@@ -13,8 +13,8 @@
 
 ## 核心功能
 
-- **217 个精选项目，14 个分类**：AI、开发工具、办公、文件、影音、手机、安全、游戏、学编程等。每个项目都有中文简介、人群标签和详情（应用场景 / 主要功能 / 适用平台 / 怎么用起来）。
-- **AI 技能库**（`ai/`）：单独收录 97 个 AI skill、插件与 MCP，按适用平台和用途筛选，并设有 DSH 专区。
+- **232 个精选项目，14 个分类**：AI、开发工具、办公、文件、影音、手机、安全、游戏、学编程等。每个项目都有中文简介、人群标签和详情（应用场景 / 主要功能 / 适用平台 / 怎么用起来）。
+- **AI 技能库**（`ai/`）：单独收录 109 个 AI skill、插件与 MCP，按适用平台和用途筛选，并设有 DSH 专区。
 - **按问题找工具**（`scenes/`）：8 个由具体麻烦出发的场景，共 36 条人工挑选的推荐。每条写清角色、为什么先看、局限和下一步，不做大而全的榜单。
 - **关于与数据口径**（`about.html`）：公开选品原则、人工文案与自动抓取的分工、镜像来源与纠错方式。
 - **中文口语搜索**：支持“下载视频”“修图”“做PPT”“旧手机”“电脑太卡”等日常表达，兼顾中文简介、用途、仓库名与 GitHub 实时搜索。无结果时会给出可点的建议词和相关场景，不只留一句“没有找到”。
@@ -71,6 +71,7 @@ python build_timeline.py
 
 ## 版本历史
 
+- **v1.55.0（2026-12-30）**：精选库 217 → 232，新增 15 个近期热门与黑马项目：iDroid、WinRust、freefall、rattle、alma、DeskDive、bob、Horizon、Decepticon、LangBot、openui、Game-Anything、FreeHand、NOCA、reverse-api-engineer；AI 技能库 97 → 109，新增 awesome-design-md、claude-code-best-practice、marketingskills、agentic-awesome-skills、context-mode、cursor/plugins、MengTo/Skills、openai/plugins、100x-engineer-skill、linkedin-skills、gemini-skills、wondelai/skills；刷新仓库数据与详情页；Service Worker v77。
 - **v1.54.1（2026-12-25）**：修复 Service Worker 升级后仍沿用旧首页的问题：升级时页面与数据先向网络取新版本，旧缓存只作回退；网络超过 3 秒未响应时先显示缓存页并在顶部提示「当前显示的是缓存页（网络较慢或离线）· 点此刷新」；超时后网络返回的新内容会后台写回缓存并通知页面刷新。Service Worker v76。
 - **v1.54.0（2026-12-24）**：首页与导航新增“按问题找工具”入口；上线 8 个问题场景页（36 条有理由的推荐）与“关于与数据口径”页；搜索新增约 50 条口语/近义表达映射、精确短语匹配和无结果建议；修复 960–1199px 桌面留白；Service Worker v75。
 - **v1.53.0（2026-12-23）**：精选库 205 → 217，新增 Agent Reach、Archify、HyperFrames、RTK、DBX、Unlimited-OCR、花叔 Design、Toonflow、PdfCraft、OpenLogi、PhoneBox、安全审计技能；Service Worker v74。

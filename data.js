@@ -222,6 +222,21 @@ const USAGE = {
   "AprilNEA/OpenLogi":["普通用户", "游戏玩家", "程序员"],
   "ersinkoc/phonebox":["普通用户", "程序员", "自托管/运维"],
   "cloudflare/security-audit-skill":["程序员", "自托管/运维"],
+  "tiann/iDroid":["程序员", "游戏玩家", "普通用户"],
+  "HuhDept/WinRust":["普通用户", "程序员"],
+  "walidboulanouar/freefall":["普通用户", "程序员"],
+  "anthropics/rattle":["程序员", "学编程"],
+  "yetone/alma":["程序员", "自托管/运维"],
+  "lymvista/DeskDive":["程序员", "普通用户"],
+  "Bndrwe/bob":["设计师", "程序员", "游戏玩家"],
+  "Thysrael/Horizon":["普通用户", "自媒体创作者", "程序员"],
+  "BitterSecurity/Decepticon":["程序员", "自托管/运维"],
+  "langbot-app/LangBot":["普通用户", "程序员", "自媒体创作者"],
+  "thesysdev/openui":["程序员", "设计师"],
+  "HKUDS/Game-Anything":["游戏玩家", "学编程", "程序员"],
+  "microsoft/FreeHand":["程序员", "学编程"],
+  "NVIDIA/NOCA":["程序员", "自托管/运维"],
+  "kalil0321/reverse-api-engineer":["程序员"],
 };
 
 const REPOS = [
@@ -463,6 +478,22 @@ const REPOS = [
 {n:"AprilNEA/OpenLogi",d:"罗技鼠标键盘的开源本地驱动：重映射按键、滚轮手势、DPI、SmartShift、灯光电量，不用登录账号",s:27453,l:"Rust",c:"文件与系统"},
 {n:"ersinkoc/phonebox",d:"把闲置安卓手机变成电脑副屏和触控面板：160+ 小组件看电脑状态、AI 额度和进度，还能在手机上批准 Agent 操作",s:19281,l:"JavaScript",c:"手机 App"},
 {n:"cloudflare/security-audit-skill",d:"Cloudflare 开源的编码 Agent 安全审计技能：从威胁建模到全库/改动审查，独立复核后输出可执行修复报告",s:89701,l:"JavaScript",c:"安全与隐私"},
+// 2026-12-30 鏂板锛?5 涓紝杩戞湡鐑棬涓庨粦椹級
+{n:"tiann/iDroid",d:"不刷机不 root，在普通安卓 App 里原生运行未修改的 iOS，iPadOS 和 macOS 也能跑",s:23822,l:"C++",c:"手机 App"},
+{n:"HuhDept/WinRust",d:"用 Rust 重写的 Windows 桌面外壳：任务栏、文件管理器、NTFS 搜索、任务管理器和磁盘清理",s:20566,l:"Rust",c:"文件与系统"},
+{n:"walidboulanouar/freefall",d:"说一句话、看一眼屏幕就能替你把活干完的开源电脑 Agent：语音加屏幕理解，模型任选",s:47420,l:"Python",c:"办公与效率"},
+{n:"anthropics/rattle",d:"Anthropic 开源的验证编译器语言：用依赖类型和契约在编译期证明代码满足要求",s:34489,l:"Rust",c:"开发者工具"},
+{n:"yetone/alma",d:"给本机 AI 编码代理用的桌面客户端：一个窗口管 Claude Code、Codex 的会话、模型、技能和 MCP",s:8202,l:"Go",c:"开发者工具"},
+{n:"lymvista/DeskDive",d:"不到 25 MB 的原生电脑操作 MCP：让任意大模型学会看屏幕、动鼠标键盘",s:7211,l:"Rust",c:"开发者工具"},
+{n:"Bndrwe/bob",d:"给 AI 代理用的 3D 建模、打光、渲染引擎：装一个几十 MB 的小程序，写脚本就能出场景图",s:5114,l:"Python",c:"AI 生成与图像"},
+{n:"Thysrael/Horizon",d:"自己部署的 AI 新闻雷达：按你的兴趣自动筛出每天值得看的资讯，推送到飞书、微信或邮箱",s:24378,l:"Python",c:"办公与效率"},
+{n:"BitterSecurity/Decepticon",d:"开源的自主红队 Agent：自己定目标、找漏洞、在授权环境里验证利用并写报告",s:31351,l:"Python",c:"安全与隐私"},
+{n:"langbot-app/LangBot",d:"把 AI 机器人接进 QQ、微信、飞书、钉钉、Slack、Discord 等聊天软件的聊天机器人框架",s:28024,l:"Python",c:"AI 对话与写作"},
+{n:"thesysdev/openui",d:"生成式 UI 的开源标准：让大模型输出能边生成边渲染的界面语言，配齐主流框架组件库",s:28646,l:"TypeScript",c:"网页界面"},
+{n:"HKUDS/Game-Anything",d:"港大 HKUDS 做的游戏 Agent 学习环境：跟 AI 边玩边学，自己造游戏，再发到 GameHub",s:10063,l:"JavaScript",c:"游戏娱乐"},
+{n:"microsoft/FreeHand",d:"微软开源的极简 Agent Harness：只给 AI 一个 Bash 工具，上下文全由它自己管",s:15334,l:"Python",c:"AI 模型与框架"},
+{n:"NVIDIA/NOCA",d:"英伟达的开源电脑操作 Agent：规划、执行、评估三步分工，带可复现的电脑使用基准",s:14790,l:"Python",c:"AI 模型与框架"},
+{n:"kalil0321/reverse-api-engineer",d:"没有 API 的网站，让 AI 读页面背后的请求，自动写出可重复调用的命令行客户端",s:15766,l:"Python",c:"开发者工具"},
 ];
 /* 国内镜像直达表（2026-10-27 第三方核实报告提取）：owner/repo(小写) -> 镜像URL */
 /* GitCode：GitHub 官方合作镜像平台（gitcode.com/GitHub_Trending 或 gh_mirrors），114 个可用 */
@@ -689,6 +720,21 @@ const CN_DESC = {
 "AprilNEA/OpenLogi":"罗技鼠标键盘的开源本地驱动：重映射按键、滚轮手势、DPI、SmartShift、灯光电量，不用登录账号",
 "ersinkoc/phonebox":"把闲置安卓手机变成电脑副屏和触控面板：160+ 小组件看电脑状态、AI 额度和进度，还能在手机上批准 Agent 操作",
 "cloudflare/security-audit-skill":"Cloudflare 开源的编码 Agent 安全审计技能：从威胁建模到全库/改动审查，独立复核后输出可执行修复报告",
+"tiann/iDroid":"不刷机不 root，在普通安卓 App 里原生运行未修改的 iOS，iPadOS 和 macOS 也能跑",
+"HuhDept/WinRust":"用 Rust 重写的 Windows 桌面外壳：任务栏、文件管理器、NTFS 搜索、任务管理器和磁盘清理",
+"walidboulanouar/freefall":"说一句话、看一眼屏幕就能替你把活干完的开源电脑 Agent：语音加屏幕理解，模型任选",
+"anthropics/rattle":"Anthropic 开源的验证编译器语言：用依赖类型和契约在编译期证明代码满足要求",
+"yetone/alma":"给本机 AI 编码代理用的桌面客户端：一个窗口管 Claude Code、Codex 的会话、模型、技能和 MCP",
+"lymvista/DeskDive":"不到 25 MB 的原生电脑操作 MCP：让任意大模型学会看屏幕、动鼠标键盘",
+"Bndrwe/bob":"给 AI 代理用的 3D 建模、打光、渲染引擎：装一个几十 MB 的小程序，写脚本就能出场景图",
+"Thysrael/Horizon":"自己部署的 AI 新闻雷达：按你的兴趣自动筛出每天值得看的资讯，推送到飞书、微信或邮箱",
+"BitterSecurity/Decepticon":"开源的自主红队 Agent：自己定目标、找漏洞、在授权环境里验证利用并写报告",
+"langbot-app/LangBot":"把 AI 机器人接进 QQ、微信、飞书、钉钉、Slack、Discord 等聊天软件的聊天机器人框架",
+"thesysdev/openui":"生成式 UI 的开源标准：让大模型输出能边生成边渲染的界面语言，配齐主流框架组件库",
+"HKUDS/Game-Anything":"港大 HKUDS 做的游戏 Agent 学习环境：跟 AI 边玩边学，自己造游戏，再发到 GameHub",
+"microsoft/FreeHand":"微软开源的极简 Agent Harness：只给 AI 一个 Bash 工具，上下文全由它自己管",
+"NVIDIA/NOCA":"英伟达的开源电脑操作 Agent：规划、执行、评估三步分工，带可复现的电脑使用基准",
+"kalil0321/reverse-api-engineer":"没有 API 的网站，让 AI 读页面背后的请求，自动写出可重复调用的命令行客户端",
 };
 
 const AUTHORS = {
@@ -837,6 +883,21 @@ const AUTHORS = {
   "AprilNEA":{t:"user",b:"AprilNEA（Xuan Zhang），OpenLogi 开源罗技外设驱动的作者。"},
   "ersinkoc":{t:"user",b:"ersinkoc（Ersin KOÇ），把旧安卓手机变成电脑控制面板的 PhoneBox 的作者。"},
   "cloudflare":{t:"org",b:"Cloudflare，全球 CDN 与网络安全公司，开源了编码 Agent 安全审计技能 security-audit。"},
+  "tiann":{t:"user",b:"tiann，iDroid 的作者，关注 Android 底层与跨系统兼容。"},
+  "HuhDept":{t:"org",b:"HuhDept，WinRust 背后的开源组织，专注用 Rust 重写 Windows 桌面组件。"},
+  "walidboulanouar":{t:"user",b:"walidboulanouar，freefall 的作者，专注语音与屏幕结合的电脑 Agent。"},
+  "anthropics":{t:"org",b:"Anthropic，AI 安全与研究公司，Claude 系列模型和 Claude Code 的开发商。"},
+  "yetone":{t:"user",b:"yetone，Alma 的作者，独立开发者。"},
+  "lymvista":{t:"user",b:"lymvista，DeskDive 的作者，专注原生 Rust 电脑操作工具。"},
+  "Bndrwe":{t:"user",b:"Bndrwe，Bob 3D 引擎的作者。"},
+  "Thysrael":{t:"user",b:"Thysrael，Horizon AI 新闻雷达的作者。"},
+  "BitterSecurity":{t:"org",b:"BitterSecurity，专注自主红队与进攻性安全工具的安全团队。"},
+  "langbot-app":{t:"org",b:"LangBot 团队，开源聊天机器人平台 LangBot 的维护者。"},
+  "thesysdev":{t:"org",b:"Thesys，生成式 UI 公司，OpenUI 的开源维护者。"},
+  "HKUDS":{t:"org",b:"HKUDS，香港大学数据科学实验室，开源了 Game-Anything 等项目。"},
+  "microsoft":{t:"org",b:"微软开源部门，VS Code、TypeScript、AutoGen 等大量项目深受开发者喜爱。"},
+  "NVIDIA":{t:"org",b:"NVIDIA（英伟达），GPU 与 AI 计算公司，开源了 NOCA 等 AI 项目。"},
+  "kalil0321":{t:"user",b:"kalil0321，reverse-api-engineer 的作者。"},
 };
 
 const REPO_ZH = {
@@ -983,10 +1044,25 @@ const REPO_ZH = {
   "AprilNEA/OpenLogi":"OpenLogi 罗技外设驱动",
   "ersinkoc/phonebox":"PhoneBox 旧手机副屏面板",
   "cloudflare/security-audit-skill":"Cloudflare 安全审计技能",
+  "tiann/iDroid":"iDroid 安卓原生跑 iOS",
+  "HuhDept/WinRust":"WinRust Rust 版 Windows 外壳",
+  "walidboulanouar/freefall":"freefall 语音屏幕 Agent",
+  "anthropics/rattle":"Rattle 验证编译器语言",
+  "yetone/alma":"Alma Agent 桌面客户端",
+  "lymvista/DeskDive":"DeskDive 电脑操作 MCP",
+  "Bndrwe/bob":"Bob 代理 3D 引擎",
+  "Thysrael/Horizon":"Horizon AI 新闻雷达",
+  "BitterSecurity/Decepticon":"Decepticon 自主红队 Agent",
+  "langbot-app/LangBot":"LangBot 聊天机器人框架",
+  "thesysdev/openui":"OpenUI 生成式 UI 框架",
+  "HKUDS/Game-Anything":"Game-Anything 边玩边学",
+  "microsoft/FreeHand":"FreeHand 极简 Agent 框架",
+  "NVIDIA/NOCA":"NOCA 英伟达电脑 Agent",
+  "kalil0321/reverse-api-engineer":"reverse-api-engineer 逆向接口",
 };
 
 /* 实测组织名单：精选库作者里已知的组织（GitHub API 逐位实测），弥补正则猜测不可靠 */
-const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI,NousResearch,stablyai,langgenius,datawhalechina,1Panel-dev,iOfficeAI,Droid-Deck,rtk-ai,heygen-com,baidu,storytold,cloudflare".split(","));
+const ORG_SET = new Set("AlistGo,apache,aria2,d3,immich-app,keras-team,kubernetes,langchain-ai,meta-llama,multica-ai,nuxt,ossu,paperclipai,practical-tutorials,prometheus,qBittorrent,RPCS3,RVC-Project,shadcn-ui,TeamNewPipe,TheAlgorithms,vllm-project,vercel,withastro,react,Comfy-Org,nilbuild,ggml-org,LibreChat-AI,NousResearch,stablyai,langgenius,datawhalechina,1Panel-dev,iOfficeAI,Droid-Deck,rtk-ai,heygen-com,baidu,storytold,cloudflare,HuhDept,anthropics,BitterSecurity,langbot-app,thesysdev,HKUDS,microsoft,NVIDIA".split(","));
 
 const DETAIL = {
   "cline/cline":"应用场景：想让 AI 直接动你项目里的文件，而不是丢一段代码让你自己粘。\n主要功能：VS Code 插件；读文件、改文件、跑终端命令、看浏览器；每一步操作都要你点确认；可接多家模型。\n适用平台：VS Code（Windows / macOS / Linux）。\n怎么用起来：装 VS Code 扩展 → 填一个模型 API Key → 打开项目，用中文说清楚要做什么。",
@@ -1207,6 +1283,21 @@ const DETAIL = {
 "AprilNEA/OpenLogi":"应用场景：觉得 Logitech Options+ 太臃肿或不想登录云端，想在 Linux 上用好罗技鼠标键盘，或想给按键、手势、SmartShift 和按应用切换配置换个本地优先的控制方式。\n主要功能：用 Rust 与 GPUI 写的原生本地客户端，支持 Logi Bolt、Unifying 接收器、蓝牙和有线连接；鼠标/键盘按键可重映射为快捷键、文字或多步流程，支持按住、手势、八槽 Actions Ring 轮盘、按焦点应用切换配置、DPI 档位、回报率、精准模式、SmartShift 与平滑滚轮；还可看电量、切换 Easy-Switch 通道、控 Litra 灯和部分 UVC 摄像头参数。配置是 TOML 明文，可同步、可用 CLI 与 JSON 自动化。\n适用平台：macOS 13+、Linux glibc 2.35+（部分功能依赖 X11/wlroots/GNOME/KDE 扩展）、Windows 11 x64/ARM64。项目仍处于活跃开发阶段，README 明确提示尚不稳定，功能因设备和系统而异，安装前请对照支持列表。\n怎么用起来：只从 GitHub Releases 或官网下载并核对校验值。先完全退出 Logi Options+（Linux 同时关闭 Solaar；macOS 若用 Karabiner-Elements，要关闭被改键盘的 Modify events），再安装并按引导授权。升级或切换前备份原配置，先拿不重要的按键试跑；遇到问题先回到原版软件，不建议直接用于不能中断的生产环境。",
 "ersinkoc/phonebox":"应用场景：抽屉里有闲置安卓手机或平板，想让它当电脑状态副屏、音乐和快捷键触控板；或者用 Claude Code、Codex 写代码时，想在手机上瞄 AI 用量、重置时间、本机会话和 GitHub CI，并可选直接处理权限确认。\n主要功能：安卓设备装配套 App，通过 USB 或局域网/Tailscale 连接 Windows、Linux、macOS 上的 PhoneBox 电脑端；在浏览器可视化编辑器里拖拽小组件，内置 160+ 小组件与 35 套模板、12×6 网格、多页面和横竖屏布局。可显示 CPU/GPU/内存/磁盘/网络/进程，Claude、Codex、Copilot 等 AI 配额与消耗预测、本机 AI 会话、GitHub review/CI，支持触控快捷键、宏、音量/媒体控制、OBS、Home Assistant、Webhook/MQTT 等。\n适用平台：旧 Android 5.0+（建议 6+），电脑端支持 Windows、Linux、macOS；无需 root、账号或云服务。没有旧安卓机也能用浏览器面板，iPhone/iPad 或其他电脑可当网页客户端；原生 iOS 仍属实验性，不在官方发布包内。\n怎么用起来：只从 GitHub Releases 或官方文档下载 PhoneBox App；Windows 可按 README 的官方脚本安装电脑端，Linux/macOS 用对应脚本或按文档从源码运行。Wi-Fi 默认关闭，需要时在设置中打开并用手机扫码配对；USB 连接要开开发者选项和 USB 调试并信任电脑。它会读取本机系统与 AI 工具状态，只在自己的可信网络里用，别把面板直接暴露到公网。",
 "cloudflare/security-audit-skill":"应用场景：团队要上线前查代码里的安全缺陷、审 PR 改动的风险，或给仓库补一份威胁模型。适合有一定安全意识的开发者、运维和安全团队，但不能替代专业渗透测试和人工确认。\n主要功能：给支持子 Agent 的编码 Agent 装上「安全审计员」技能：可做问题导向的安全咨询、生成威胁模型、默认的全库单元审计、只审改动的 diff 审查，以及带沙箱复现的六阶段深度审计；每条发现附攻击路径、影响、修复建议和独立复核，输出 FINAL-REPORT.md、final.json、SARIF 等结果。README 称它来自 Cloudflare 漏洞发现 harness；默认只读不执行代码，所以发现是强线索而非证明。作者实测一次中等仓库全量审计约 1–2.5 小时、模型费用约 17–51 美元（medium，实际因规模和模型而异），六阶段更贵更久。\n适用平台：Node.js 18+、git，以及能派生子 Agent 的客户端，README 列了 OpenCode、Claude Code、Codex、GitHub Copilot 等，不同客户端体验有差异；Windows / macOS / Linux 均可。MIT 许可。\n怎么用起来：最好在一次性容器或虚拟机里跑审计 Agent，把被审仓库只读挂载、只给一个可写报告目录，不要挂载家目录。按 README 把 skills/security-audit 复制到 Agent 的技能目录（复制而非软链接），新开会话确认技能出现；从仓库外启动 Agent，对它说 security audit this codebase。它会先告知计划、代理数量和估算成本，你同意后才开始；含未修复漏洞的报告与 baseline 要私有保存。",
+"tiann/iDroid":"应用场景：想在安卓手机或平板上体验 iOS 应用，又不想刷机、root，也不想为此准备一台 Mac。\n主要功能：在普通 Android App 里原生运行未修改的 iOS 系统镜像（也能跑 iPadOS、macOS、watchOS、tvOS）；用自研的 ikernel 代替 XNU，不走 CPU 模拟；固件从 Apple 服务器直接下载到设备；支持安装未加密的 .ipa；实验性项目，README 列了已知问题。\n适用平台：arm64 Android 手机，Linux 内核 4.19+（带 PAC 的新机要 5.13+）；App Store 下载的加密 .ipa 装不了。\n怎么用起来：到 GitHub Releases 下载 iDroid APK 安装 → 首次启动按提示下载 iOS 固件 → 导入未加密 .ipa。先在官方支持列表里的机型上试，别拿主力机。",
+"HuhDept/WinRust":"应用场景：嫌 Windows 自带任务栏、资源管理器、搜索又慢又臃肿，想整套换掉，又怕装了就回不去。\n主要功能：Rust 重写的任务栏、文件管理器、NTFS 文件搜索、任务管理器、磁盘清理，一个安装 exe 搞定；自带 13 套主题、15 种语言；可先试用 15 分钟不安装，卸载能恢复原状；会接管系统里的资源管理器和任务栏，Windows Search 可选。\n适用平台：Windows 10/11 x64。\n怎么用起来：到 GitHub Releases 下载安装 exe（SmartScreen 会提示未签名属正常，winrust.com 不是官方）→ 先点 Try for 15 minutes 试用 → 合适再安装。装前先读 README 的已知限制：它会隐藏任务栏、可停掉 Explorer。",
+"walidboulanouar/freefall":"应用场景：不想学提示词和快捷键，直接对着电脑说「帮我把这个页面里的表格导出来」，让它看屏幕替你动手。\n主要功能：语音加屏幕理解，看到按钮就点、要打字就输入；支持多步任务与实时屏幕分析；可接 OpenAI、Anthropic、Gemini、OpenRouter 等任意模型，也能先用 Demo 免 Key 体验；提供安装脚本和桌面应用。\n适用平台：macOS 14+（Apple Silicon，Intel 不支持）；Windows 和 Linux 为预览版。\n怎么用起来：按官网 freefall.run 的安装脚本安装（注意别进同名假站）→ 启动后按提示授权屏幕录制和辅助功能 → 选模型，开 Demo 或填 API Key → 说话让它干活。涉及支付、删除等敏感操作时先盯着。",
+"anthropics/rattle":"应用场景：想要形式化验证的好处，又不想被 Coq、Lean 那一套劝退；写系统代码、底层库，或者想给 AI 生成的程序补证明。\n主要功能：Rust 风格的依赖类型语言加验证编译器；用 requires/ensures 写合约，由 AnTT 自动证明；自带经过机器验证的 std 和 x86 模型，示例里验证过内核、压缩库、光线追踪，甚至跑起了 Linux、GCC、Python 和 Doom；目标是调试编译比 Rust 快得多、增量编译在 100ms 级。\n适用平台：x86-64 Linux（带 glibc），目前只有源码构建。README 明确说还没做安全审计，别拿去验证不受信任的代码或直接部署。\n怎么用起来：按 rattle/docs/GUIDE.md 从源码构建编译器 → 写 .rattle 文件并加上 requires/ensures → 跑编译器让它证明。这是早期研究项目，先看 README 的局限再投入。",
+"yetone/alma":"应用场景：同时用 Claude Code、Codex 等好几个编码代理，终端窗口开一堆、会话和配置各管各的；想要一个 GUI 统一看管它们。\n主要功能：herdr 的图形客户端，列出本机所有 Claude Code、Codex 会话，可切换、开新会话、看输出；统一管理 provider、skills、MCP、内置浏览器和本地记忆；桌面端加手机端都能看。\n适用平台：macOS、Windows、Linux，以及 iPhone、Android。\n怎么用起来：到官网 alma.now 下载对应平台安装包 → 打开后添加你的模型 provider → 在界面里新建或接管已有会话。想从源码构建则准备 Go、Node.js 22+ 和 pnpm 10。",
+"lymvista/DeskDive":"应用场景：想让 Claude Code、Codex、Cursor 这类代理直接看屏幕、动鼠标键盘，接管 Chrome、Excalidraw 等桌面应用干活，又不想为它装一个 Electron 大块头。\n主要功能：单个 stripped 二进制不到 25 MiB；X11 下 1080p 截屏约 6ms 以内；通过 stdio MCP 提供截屏、点击、输入、滚动等操作；HUD 悬浮层对截屏不可见；高风险操作弹出本地 Confirm 确认；你一敲键盘或动鼠标，自动化立刻暂停并松开按键。\n适用平台：Linux（x64/arm64，支持 Wayland）、macOS（Apple Silicon/Intel，未签名未公证）、Windows x64；可配 Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI 等 MCP 客户端。\n怎么用起来：Linux/macOS 跑 curl -fsSL https://deskdive.dev/install.sh | sh，Windows 用 irm https://deskdive.dev/install.ps1 | iex（或从 Releases 下压缩包）→ 跑 deskdive self-check 自检 → 在编码代理里按 README 提示接入 DeskDive 技能或 MCP → 用自然语言说要点哪里。",
+"Bndrwe/bob":"应用场景：想让编码代理直接生成 3D 场景、模型和渲染图，又不想在机器上装一堆建模软件和显卡依赖。\n主要功能：把 3D 建模、材质灯光和渲染做成一套文本命令（比如 mat(\"windows\") 给整条街的窗户上玻璃），代理写脚本就能出场景图；自带 bob spec 让代理学语法；可用 bob-live 开实时预览窗口；带 MCP 服务给 Claude Desktop、Cursor 等客户端用；另有 GPU 版（CUDA / ROCm / Metal）。\n适用平台：Linux、macOS、Windows，也能在云端 Agent、WSL 或 Docker 里跑；单文件小程序，没有 AVX2 的老 CPU 有兼容版。\n怎么用起来：让 Claude Code、Codex 或 Cursor 按 README 的提示跑 install.sh / install.ps1，或自己 curl 安装 → 用 bob spec 学语法 → 让代理写 scene.pipe 并渲染出图。第一次先跑内置示例。",
+"Thysrael/Horizon":"应用场景：不想一天刷十个信息源，又怕错过自己领域的重要动态；或者做内容、做研究，需要一个每天自动整理好的情报简报。\n主要功能：聚合新闻、博客、论文、播客等来源（v2.1 起加入 Bluesky、GitHub Trending 等）；用 AI 按你自定义的 profile（一份 Markdown 规则）打分、筛选、去重并写摘要；支持定时运行，把结果投递到飞书、邮箱、企业微信、webhook 等；带全文抓取（trafilatura），也能作为 Claude Code、Codex、OpenCode、OpenClaw 的技能安装。\n适用平台：Linux、macOS、Windows，Python 3.11.5+、推荐用 uv；也提供 Docker；可以自托管在 VPS 上（安卓遥控 App 叫 HorizonManager）。\n怎么用起来：克隆仓库 → uv sync → uv run horizon-wizard 按向导选来源、模型和推送渠道 → uv run horizon 跑一次看效果 → 配 cron 或常驻每天推送。要填模型 API Key，会产生调用费用。",
+"BitterSecurity/Decepticon":"应用场景：做授权的渗透测试、红队演练或靶场训练，想让 AI 代理替你完成侦察、扫描、漏洞验证这些重复步骤；只应在自己拥有或拿到书面授权的环境里用。\n主要功能：自主进攻性安全代理，模型可自选；用 Docker 拉齐整套工具环境，能拆解目标、执行调查、验证漏洞并产出报告；decepticon skill install 可把操作手册装进编码代理；目前安装版是 Python CLI 加 Compose 栈，Rust 重写和桌面端还在路上。\n适用平台：macOS、Linux、WSL2（需要 Docker 和 Compose v2）；Windows 用 PowerShell 安装脚本；Docker 是硬要求。\n怎么用起来：curl -fsSL https://decepticon.red/install | bash（Windows 用 install.ps1）→ 跑 decepticon onboard 填模型和 API Key → 在授权靶场或自有资产上指定目标开跑。未获授权的扫描渗透是违法行为，别拿去试公网站点。",
+"langbot-app/LangBot":"应用场景：想给自己的群、社区或者公司搭一个会答疑、干杂事的 AI 机器人，又不想为每个聊天平台单独开发一遍。\n主要功能：一处配置接入 Discord、Slack、Telegram、LINE、QQ、微信（企业微信/公众号）、飞书、钉钉、WhatsApp、Matrix 等；支持工作流、Agent、知识库、插件；能自动答群问题、搜内部文档、做定时提醒和告警转发；一个后台统一管理所有渠道；免费层自带 LangBot Models，不用自己的 API Key；Apache-2.0 可商用。\n适用平台：桌面 App（macOS/Windows）；Linux 用安装脚本或 Docker；Windows 也有脚本；也可用 Python 或 Docker 自部署。\n怎么用起来：新手直接下桌面 App，或跑官方安装脚本 / Docker Compose 起服务 → 浏览器打开管理后台 → 扫码或填 token 连上聊天平台 → 选模型（或先用内置免费额度）→ 建工作流或智能体发布到群里。",
+"thesysdev/openui":"应用场景：在做 AI 聊天应用、Copilot 或智能体产品，不想让模型只回一段 Markdown，而是回可交互的表格、表单、图表。\n主要功能：核心是 OpenUI Lang，一种流式优先的紧凑语言，模型边生成边渲染 UI；自带图表、表单、表格、布局等组件库；框架无关内核，提供 React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose、Python 服务等包；支持 LangChain/LangGraph；能把模型输出转成 Slack Block Kit、Teams Adaptive Cards、Discord Components、Telegram 富消息等原生卡片。\n适用平台：Web、iOS/macOS、Android，以及 Slack、Teams、Discord、Telegram、WhatsApp 等聊天平台；可以先去 openui.com 的 Playground 体验。\n怎么用起来：npx @openuidev/cli@latest create --name genui-chat-app 起项目，或 npm install @openuidev/react-lang @openuidev/react-ui → 用 OpenUI Lang 定义组件、写好提示词 → 接上自己的模型流式输出即可。文档在 openui.com。",
+"HKUDS/Game-Anything":"应用场景：想边玩游戏边学编程，或者让编码代理帮自己做一个真正能玩的小游戏、给已有游戏加一条真实规则 mod。\n主要功能：分三块——Learn by Playing（边玩边学）、Make Your Own Game（从需求、模板到多轮迭代做成游戏）、GameHub（21 款社区游戏、可复用可编辑组件、mod）；提供 ga start、ga next、ga mod、ga publish 等 CLI 工作流，可在 Claude Code、Codex、Cursor 等编码助手里用自然语言协作；用 requirements.json 记录每轮需求和反馈。\n适用平台：Node.js 20.10+ 与 npm；做出来的游戏主要是网页（Three.js 等），Windows、macOS、Linux 都能跑。\n怎么用起来：新建空文件夹 → npx --yes game-anything@latest init → 用支持的编码助手打开工作区 → 说要做什么游戏或学什么主题，按 ga next 走下一步；试玩用 node harness/cli/ga.mjs serve games/<游戏目录>，满意再 ga publish 分享。",
+"microsoft/FreeHand":"应用场景：想搞明白或自己搭一个 AI 编程代理的底子，不想读几十万行大工程；或者想用小框架驱动自己的模型做 Agent 实验。\n主要功能：整个 harness 就一个 bash 工具加约 200 词的系统提示词；上下文、记忆、代码编辑策略都由模型自己决定；带终端 UI、Web 界面和桌面应用；支持 OpenAI、Anthropic 等网关（见 docs/gateway.md）；配套论文在 arXiv（2612.02442）。\n适用平台：macOS、Linux；Windows 原生为预览版（x64 桌面 App，或装 Git Bash 后用 CLI/Web，不再依赖 WSL）。\n怎么用起来：macOS/Linux 跑 curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh，或 pip install freehand-ai（需 Python 3.10+）→ freehand doctor 检查环境 → 启动 CLI 或桌面应用，选模型、填 Key，让它在项目目录里干活。Windows 预览版先用桌面安装包最省事。",
+"NVIDIA/NOCA":"应用场景：想搭一个能自己操作电脑桌面、浏览器、终端的 AI Agent；或者需要一个在标准基准上可复现的电脑操作 Agent 参考实现。\n主要功能：NVIDIA Open Computer Agent，拆成 planner（提步骤）、executor（用电脑、浏览器、终端工具执行）、assessor（对照要求评估）三种角色；Agent 是 Python 包（基于 Pydantic AI，跑在 OpenShell 沙箱里）；VM 侧提供控制屏幕、浏览器、终端的 HTTPS 服务；仓库带可复现基准（README 报 OSWorld 1.0 88.1%、WebArena-Verified 76.4%）。\n适用平台：操作端 macOS、Linux（amd64/arm64）、Windows 需 WSL2；目标虚拟机要一台 Ubuntu 桌面，创建桌面还得装 Multipass；Apache-2.0，README 标注为实验性研究代码。\n怎么用起来：照官方 quickstart 准备操作端（Docker、Cosign、lsof 等）和目标 VM → 准备 NVIDIA API Key 与两个支持强制工具调用的模型 → 启动 ghcr.io/nvidia/noca 容器并配置 → 下发任务让它跑，或先跑自带 benchmark 复现。比较吃机器和 Key 额度，先读 quickstart 再动手。",
+"kalil0321/reverse-api-engineer":"应用场景：想抓某个网站的数据但人家没开放 API，又不想对着 DevTools 一条条抠请求；让它自己看一遍，把接口和参数整理出来。\n主要功能：让 Agent 浏览你指定的页面，读取页面背后的请求，逆向出接口、参数和返回结构，生成带类型的 API 客户端和 CLI；可以自己操作浏览器，也可以让 Agent 全自动探索；默认把识别到的凭证藏起来不发给模型；用 purge 可清掉录屏和对话记录；兼容 Claude Code、Codex、Cursor、OpenCode 等编码代理。\n适用平台：Python 工具，用 uv 安装；配合本机浏览器和编码代理使用。\n怎么用起来：uv tool install reverse-api-engineer → 在项目目录跑 reverse-api-engineer → 填目标网址并登录 → 跟着提示操作页面或让它自己探索 → 生成的客户端代码自己审一遍再跑。注意目标网站的服务条款和反爬，别碰需要授权的私有数据。",
 };
 /* 分类圆标配色 */
 const CAT_COLORS = {"AI 对话与写作":"#a371f7","AI 生成与图像":"#ff7b72","AI 模型与框架":"#d2a8ff","开发者工具":"#8250df","网页界面":"#d29922","后台服务":"#39c5cf","文件与系统":"#f78166","办公与效率":"#7ee787","网络与下载":"#58a6ff","安全与隐私":"#ffa657","影音与直播":"#ffb86c","手机 App":"#3fb950","游戏娱乐":"#f778ba","学编程":"#58a6ff"};

@@ -1654,6 +1654,205 @@
    "mine": true,
    "src": "community",
    "x": "走免费渠道，排队时慢；生成的图存在本地目录，别乱删。"
+  },
+  {
+   "n": "VoltAgent/awesome-design-md",
+   "zh": "DESIGN.md 样板",
+   "w": "一堆从真实网站提炼好的 DESIGN.md：把某个品牌的整套设计规范文档复制进项目，让 AI 照着写出风格一致的页面。",
+   "who": "想让 AI 生成的界面像某个品牌、或者有统一设计语言的人",
+   "p": [
+    "any"
+   ],
+   "u": "design",
+   "h": "list",
+   "x": "它是各品牌的设计规范文档模板，不是组件库；复制一份进项目根目录就行，但别指望像素级还原原站。",
+   "src": "community",
+   "s": 149149,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "shanraisshan/claude-code-best-practice",
+   "zh": "Claude Code 最佳实践",
+   "w": "把 Claude Code 的用法整理成一份手册：子代理、命令、技能、Hooks、编排工作流怎么写怎么配，还有一堆实用技巧。",
+   "who": "在用 Claude Code、但只会回车回车的人",
+   "p": [
+    "cc"
+   ],
+   "u": "list",
+   "h": "list",
+   "x": "是经验笔记加模板，不是官方文档；里面的技巧自己试过再放进正式项目。",
+   "src": "community",
+   "s": 77029,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "coreyhaines31/marketingskills",
+   "zh": "营销技能集",
+   "w": "给技术营销人和创业者的营销技能包：转化率优化、文案、SEO、分析、增长工程、冷邮件等。",
+   "who": "想让编码代理帮自己写落地页、做 SEO 和增长的独立开发者或创始人",
+   "p": [
+    "cc",
+    "codex",
+    "cursor",
+    "any"
+   ],
+   "u": "docs",
+   "h": "skill-dir",
+   "x": "它是营销方法和模板，不是一键涨粉；用 npx skills add coreyhaines31/marketingskills --all 安装会一次加入一大批技能。",
+   "src": "community",
+   "s": 69617,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "sickn33/agentic-awesome-skills",
+   "zh": "4000+ 技能大库",
+   "w": "4000 多个可安装的 AI 编码代理技能库，配 AAS Core 支持在聊天里挑技能、按需安装。",
+   "who": "想找现成技能、或者不知道要装哪个的人",
+   "p": [
+    "cc",
+    "codex",
+    "cursor",
+    "gemini",
+    "any"
+   ],
+   "u": "list",
+   "h": "list",
+   "x": "数量大不等于质量齐，不少是社区投稿；先按主题浏览目录，挑单个装并锁版本。",
+   "src": "community",
+   "s": 55964,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "mksglu/context-mode",
+   "zh": "Context Mode 省上下文",
+   "w": "本地插件：把命令输出挡在代理的上下文窗口之外，跑命令、读文件、查资料的结果留在本地 SQLite，需要时再检索，号称最多省 99% 字节。",
+   "who": "上下文经常被长日志和大文件撑爆的编码代理用户",
+   "p": [
+    "cc",
+    "codex",
+    "gemini",
+    "any"
+   ],
+   "u": "memory",
+   "h": "cc-plugin",
+   "x": "它是本地插件不是托管服务；官方另有一个独立的 Context Mode Gateway 订阅服务，别混为一谈。",
+   "src": "community",
+   "s": 45280,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "cursor/plugins",
+   "zh": "Cursor 官方插件库",
+   "w": "Cursor 官方维护的插件合集：教学、持续学习、团队协作、深度审查等开箱即用的插件，带规范的插件清单和模板。",
+   "who": "用 Cursor 写代码、想接官方或社区插件的人",
+   "p": [
+    "cursor"
+   ],
+   "u": "tool",
+   "h": "skill-dir",
+   "x": "这是多插件市场仓库，不是单个技能：按 README 的清单挑插件装，别整仓搬。",
+   "src": "official",
+   "s": 31694,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "MengTo/Skills",
+   "zh": "MengTo 设计技能",
+   "w": "DesignCode 作者 MengTo 开源的设计与前端技能：从落地页、3D 场景到游戏动画，把做作品时用的 SKILL.md 和可运行示例一起给你。",
+   "who": "做创意网页、3D 交互的设计师和前端",
+   "p": [
+    "cc",
+    "codex",
+    "cursor"
+   ],
+   "u": "design",
+   "h": "skill-dir",
+   "x": "每个技能都配了场景和代码例子，但 README 自己说 Codex/Cursor 的安装说明还没稳定，先手动把 SKILL.md 放进上下文最稳。",
+   "src": "community",
+   "s": 14688,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "openai/plugins",
+   "zh": "Codex 插件样例",
+   "w": "OpenAI 官方的 Codex 插件样例合集：figma、notion、建 iOS/macOS/Web 应用、Expo、Netlify、Remotion 等，展示插件目录该怎么写。",
+   "who": "给 Codex 写插件，或者想学官方插件结构的人",
+   "p": [
+    "codex"
+   ],
+   "u": "tool",
+   "h": "skill-dir",
+   "x": "是样例和清单不是一键安装包：每个插件有 .codex-plugin/plugin.json，按 README 的 marketplace 方式装或照样例自己写。",
+   "src": "official",
+   "s": 13624,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "DeadInternetStudios/100x-engineer-skill",
+   "zh": "100x 工程技能",
+   "w": "前 Cursor 工程师做的「把 demo 做成成品」技能加 CLI：不让代理只嘴上说修好了，而是真的跑检查、拿回执，把改动一步步验证到能用。",
+   "who": "AI 写出来的东西总停在 demo 阶段、想让它真正收尾的人",
+   "p": [
+    "cc",
+    "codex",
+    "any"
+   ],
+   "u": "code",
+   "h": "tool",
+   "x": "需要 Node 22+ 和 Git，安装要按固定版本 SHA-256 校验；100x 是名字，别指望字面提速。",
+   "src": "community",
+   "s": 12436,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "sergebulaev/linkedin-skills",
+   "zh": "LinkedIn 营销技能",
+   "w": "12 个给 Claude Code 和 Codex 的 LinkedIn 技能：按你的口吻写帖子、评论和回复，草拟内容并去掉 AI 腔。",
+   "who": "要在 LinkedIn 上发内容、做个人品牌或获客的人",
+   "p": [
+    "cc",
+    "codex"
+   ],
+   "u": "docs",
+   "h": "skill-dir",
+   "x": "只教你怎么写，不会替你登录发布；内容以英文语境为主。",
+   "src": "community",
+   "s": 9518,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "google-gemini/gemini-skills",
+   "zh": "Gemini API 技能库",
+   "w": "Google 官方的 Gemini API 技能库：教代理按当下最佳实践写 Gemini 调用代码，官方评测称加装后正确率 Gemini 3 Flash 87%、3.1 Pro 96%。",
+   "who": "用 Gemini API 或 SDK 写应用的开发者",
+   "p": [
+    "gemini",
+    "any"
+   ],
+   "u": "code",
+   "h": "skill-dir",
+   "x": "只补 Gemini API 相关的知识；如果你的代理本身不支持加载 SKILL.md，要先确认它能读这个目录。",
+   "src": "official",
+   "s": 8725,
+   "d": "2026-12-30"
+  },
+  {
+   "n": "wondelai/skills",
+   "zh": "书名技能集",
+   "w": "把《精益创业》《影响力》《设计心理学》等畅销书的方法论做成 67 个 agent 技能和 14 个引导项目，覆盖商业、营销、UX 和编程。",
+   "who": "想用经典方法论指导产品、营销和设计决策的人",
+   "p": [
+    "cc",
+    "codex",
+    "cursor",
+    "any"
+   ],
+   "u": "docs",
+   "h": "cc-plugin",
+   "x": "技能是按书提炼的方法，不是书籍全文；在 Claude Code 里可以按主题一组组装，别一次全装。",
+   "src": "community",
+   "s": 4731,
+   "d": "2026-12-30"
   }
  ]
 }
